@@ -733,7 +733,7 @@ git commit -m "Initial commit: CONNECT skill development and employment portal"
 Then create an empty repository on GitHub (no README, no .gitignore) and connect it:
 
 ```bash
-git remote add origin https://github.com/<your-username>/connect.git
+git remote add origin https://github.com/<your-username>/CONNECT.git
 git branch -M main
 git push -u origin main
 ```
@@ -772,26 +772,42 @@ netlify deploy --prod --dir=dist
 2. Framework preset: **Vite**; build command `npm run build`; output directory `dist`.
 3. Save and deploy.
 
-### 5. Deploy on GitHub Pages
+### 5. Deploy on GitHub Pages (free)
 
-1. If the site will live at `https://<user>.github.io/connect/`, set the base path in
-   `vite.config.ts`:
+This repository is already configured for GitHub Pages. `vite.config.ts` sets
+`base: '/CONNECT/'`, and `.github/workflows/deploy.yml` installs dependencies, builds the project and
+publishes `dist/` whenever `main` is updated.
 
-   ```ts
-   export default defineConfig({
-     plugins: [react()],
-     base: '/connect/',
-   })
-   ```
+1. The repository is named `CONNECT`, so the site lives at
+   `https://<your-username>.github.io/CONNECT/`. If you rename the repository (or fork it under another
+   name), change `base` in `vite.config.ts` to `'/<new-repository-name>/'` and push again.
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the workflow manually from the **Actions** tab →
+   *Deploy CONNECT to GitHub Pages* → **Run workflow**).
+4. The workflow's `deploy` job prints the published URL; it is also shown under **Settings → Pages**.
+5. First publish can take a minute. Subsequent builds keep the same URL.
 
-2. Build and publish the `dist` folder with the `gh-pages` package:
+What the workflow does:
 
-   ```bash
-   bun run build
-   npx gh-pages -d dist
-   ```
+| Step | Action |
+| --- | --- |
+| Checkout | `actions/checkout@v4` |
+| Toolchain | `oven-sh/setup-bun@v2` |
+| Install | `bun install --frozen-lockfile` |
+| Build | `bun run build` (`tsc --noEmit && vite build`) |
+| Package | `actions/upload-pages-artifact@v3` with `path: dist` |
+| Publish | `actions/deploy-pages@v4` with `pages: write` / `id-token: write` |
 
-3. In **Settings → Pages**, select the `gh-pages` branch as the source.
+Notes for Pages specifically:
+
+- Routing uses URL hashes, so no `404.html` or rewrite rules are required.
+- `dist/` and `node_modules/` stay out of Git (`.gitignore`); only sources and the workflow are committed.
+- The service worker is registered from `import.meta.env.BASE_URL` and its precache list is generated
+  with the same base, so installation and offline mode work under `/CONNECT/`.
+- GitHub Pages serves `sw.js` with a short cache lifetime and does not support custom headers, which is
+  fine: the worker checks for updates on every launch and each build bumps its cache version.
+- For a custom domain, add the domain in **Settings → Pages**, commit a `CNAME` file to `public/`, and
+  either keep `/CONNECT/` or switch `base` to `'/'` when the site is served from the domain root.
 
 ### 6. Configure environment variables
 
@@ -909,9 +925,10 @@ On Vercel, add the equivalent rules in `vercel.json`:
 }
 ```
 
-If you host under a sub-path (for example GitHub Pages at `/connect/`), set the same `base` in
-`vite.config.ts`. The manifest uses relative URLs and the worker is registered with
-`import.meta.env.BASE_URL`, so installation keeps working from that sub-path.
+If you host under a sub-path (for example GitHub Pages at `/CONNECT/`), set the same `base` in
+`vite.config.ts` — this project already uses `base: '/CONNECT/'`. The manifest uses relative URLs and
+the worker is registered with `import.meta.env.BASE_URL`, so installation keeps working from that
+sub-path. GitHub Pages ignores `public/_headers`; the other hosts read it.
 
 ---
 

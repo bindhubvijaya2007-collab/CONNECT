@@ -60,6 +60,10 @@ function connectServiceWorker(): Plugin {
 }
 
 export default defineConfig({
+  // Served from https://<user>.github.io/CONNECT/ on GitHub Pages. Vite rewrites
+  // asset URLs and import.meta.env.BASE_URL from this, so the manifest, icons
+  // and service worker all resolve under the same sub-path.
+  base: '/CONNECT/',
   plugins: [react(), connectServiceWorker()],
   server: { host: '127.0.0.1', port: 5173 },
 })
