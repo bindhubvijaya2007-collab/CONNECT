@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CONNECT">
+  <defs>
+    <linearGradient id="connect-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#266A63" />
+      <stop offset="1" stop-color="#113835" />
+    </linearGradient>
+    <radialGradient id="connect-glow" cx="0" cy="0" r="1" gradientTransform="translate(112 82) rotate(38) scale(330)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8F5EE" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#F8F5EE" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#connect-bg)" />
+  <rect width="512" height="512" fill="url(#connect-glow)" />
+  <g transform="rotate(-26 256 256)">
+    <path d="M358.1 322.8 A 122 122 0 1 1 358.1 189.2" fill="none" stroke="#F8F5EE" stroke-width="60" stroke-linecap="round" />
+    <circle cx="256" cy="256" r="32" fill="#9DB79A" />
+  </g>
+</svg>

@@ -1,0 +1,384 @@
+import { useMemo, useState } from 'react'
+import {
+  CATEGORIES,
+  CATEGORY_GROUPS,
+  DISTRICTS,
+  ELIGIBILITY_OPTIONS,
+  courseSearchText,
+} from '../data/courses'
+import { useApp } from '../lib/store'
+import { useRoute } from '../lib/router'
+import { CourseCard } from '../components/CourseCard'
+import { Icon } from '../components/Icons'
+
+type Sort = 'local' | 'rating' | 'shortest' | 'cheapest'
+
+export function CoursesPage() {
+  const { courses, user } = useApp()
+  const route = useRoute()
+  const params = route.query
+
+  const [q, setQ] = useState(params.get('q') ?? '')
+  const [category, setCategory] = useState(params.get('category') ?? 'All')
+  const [district, setDistrict] = useState(params.get('district') ?? '')
+  const [mode, setMode] = useState(params.get('mode') ?? 'All')
+  const [fee, setFee] = useState('All')
+  const [duration, setDuration] = useState('All')
+  const [level, setLevel] = useState('All')
+  const [eligibility, setEligibility] = useState('All')
+  const [certificateOnly, setCertificateOnly] = useState(false)
+  const [localOnly, setLocalOnly] = useState(false)
+  const [sort, setSort] = useState<Sort>('local')
+  const [showFilters, setShowFilters] = useState(false)
+
+  const idsParam = params.get('ids')
+  const ids = idsParam ? idsParam.split(',') : null
+
+  const published = courses.filter((c) => c.published)
+  const activeDistrict = district || user?.district || ''
+
+  const results = useMemo(() => {
+    const needle = q.trim().toLowerCase()
+    const filtered = published.filter((course) => {
+      if (ids && !ids.includes(course.id)) return false
+      if (category !== 'All' && course.category !== category) return false
+      if (mode !== 'All' && course.mode !== mode) return false
+      if (level !== 'All' && course.level !== level) return false
+      if (eligibility !== 'All' && course.eligibility !== eligibility) return false
+      if (certificateOnly && !course.certificate) return false
+      if (fee === 'Free' && course.fee !== 0) return false
+      if (fee === 'Paid' && course.fee === 0) return false
+      if (fee === 'Under ₹2,000' && course.fee > 2000) return false
+      if (duration === 'Under 4 weeks' && course.weeks >= 4) return false
+      if (duration === '4–8 weeks' && (course.weeks < 4 || course.weeks > 8)) return false
+      if (duration === '9–12 weeks' && (course.weeks < 9 || course.weeks > 12)) return false
+      if (duration === '12+ weeks' && course.weeks < 12) return false
+
+      if (localOnly && course.mode === 'Online') return false
+      const scope = district || (localOnly && user ? user.district : '')
+      if (scope && course.mode !== 'Online' && course.district !== scope) return false
+
+      if (!needle) return true
+      return courseSearchText(course).includes(needle)
+    })
+
+    return [...filtered].sort((a, b) => {
+      if (sort === 'rating') return b.rating - a.rating
+      if (sort === 'shortest') return a.weeks - b.weeks
+      if (sort === 'cheapest') return a.fee - b.fee
+      const aLocal = activeDistrict && a.district === activeDistrict && a.mode !== 'Online' ? 1 : 0
+      const bLocal = activeDistrict && b.district === activeDistrict && b.mode !== 'Online' ? 1 : 0
+      if (aLocal !== bLocal) return bLocal - aLocal
+      return b.rating - a.rating
+    })
+  }, [
+    published,
+    ids,
+    q,
+    category,
+    mode,
+    level,
+    eligibility,
+    certificateOnly,
+    fee,
+    duration,
+    activeDistrict,
+    district,
+    localOnly,
+    sort,
+    user,
+  ])
+
+  const localMatches = district
+    ? results.filter((c) => c.district === district && c.mode !== 'Online')
+    : []
+  const noLocal = district !== '' && localMatches.length === 0
+  const onlineAlternatives = published
+    .filter((c) => {
+      if (c.mode !== 'Online') return false
+      if (category !== 'All' && c.category !== category) return false
+      const needle = q.trim().toLowerCase()
+      return !needle || courseSearchText(c).includes(needle)
+    })
+    .slice(0, 3)
+  const filtered =
+    q.trim() !== '' ||
+    category !== 'All' ||
+    district !== '' ||
+    mode !== 'All' ||
+    fee !== 'All' ||
+    duration !== 'All' ||
+    level !== 'All' ||
+    eligibility !== 'All' ||
+    certificateOnly ||
+    localOnly ||
+    sort !== 'local' ||
+    ids !== null
+
+  function reset() {
+    setQ('')
+    setCategory('All')
+    setDistrict('')
+    setMode('All')
+    setFee('All')
+    setDuration('All')
+    setLevel('All')
+    setEligibility('All')
+    setCertificateOnly(false)
+    setLocalOnly(false)
+    setSort('local')
+  }
+
+  return (
+    <>
+      <section className="page-head">
+        <div className="wrap">
+          <p className="eyebrow">Objective 1 · Course discovery</p>
+          <div className="page-head-row">
+            <div>
+              <h1 className="page-title">Find a course near you.</h1>
+              <p className="lede">
+                Search {published.length} local and online courses across {CATEGORIES.length} skill areas.
+                Filter by what you can reach, afford and study — including vocational and traditional skills.
+              </p>
+            </div>
+            <dl className="head-stats">
+              <div>
+                <dt>Courses</dt>
+                <dd>{published.length}</dd>
+              </div>
+              <div>
+                <dt>Skill areas</dt>
+                <dd>{CATEGORIES.length}</dd>
+              </div>
+              <div>
+                <dt>No fee</dt>
+                <dd>{published.filter((c) => c.fee === 0).length}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="wrap">
+          <div className="filter-panel">
+            <div className="filter-search-row">
+              <div className="filter-search">
+                <Icon name="search" size={18} />
+                <input
+                  type="search"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Search course name, skill, provider or district"
+                  aria-label="Search courses"
+                />
+              </div>
+              <button
+                type="button"
+                className={`btn btn-ghost filter-toggle${showFilters ? ' is-on' : ''}`}
+                aria-expanded={showFilters}
+                onClick={() => setShowFilters((v) => !v)}
+              >
+                <Icon name="filter" size={16} /> Filters
+              </button>
+            </div>
+
+            <div className="filter-chips" role="group" aria-label="Course category">
+              <button
+                type="button"
+                className={`chip-btn${category === 'All' ? ' is-active' : ''}`}
+                onClick={() => setCategory('All')}
+              >
+                All categories
+              </button>
+              {CATEGORIES.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`chip-btn${category === item ? ' is-active' : ''}`}
+                  onClick={() => setCategory(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            <div className={`filter-controls filter-collapsible${showFilters ? ' is-open' : ''}`}>
+              <label className="field-inline">
+                <span>District</span>
+                <select value={district} onChange={(e) => setDistrict(e.target.value)}>
+                  <option value="">All districts</option>
+                  {DISTRICTS.map((d) => (
+                    <option key={d.name} value={d.name}>
+                      {d.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Mode</span>
+                <select value={mode} onChange={(e) => setMode(e.target.value)}>
+                  <option value="All">All modes</option>
+                  <option>Online</option>
+                  <option>Offline</option>
+                  <option>Hybrid</option>
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Fees</span>
+                <select value={fee} onChange={(e) => setFee(e.target.value)}>
+                  <option value="All">Any fee</option>
+                  <option>Free</option>
+                  <option>Paid</option>
+                  <option>Under ₹2,000</option>
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Duration</span>
+                <select value={duration} onChange={(e) => setDuration(e.target.value)}>
+                  <option value="All">Any duration</option>
+                  <option>Under 4 weeks</option>
+                  <option>4–8 weeks</option>
+                  <option>9–12 weeks</option>
+                  <option>12+ weeks</option>
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Difficulty</span>
+                <select value={level} onChange={(e) => setLevel(e.target.value)}>
+                  <option value="All">Any level</option>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Eligibility</span>
+                <select value={eligibility} onChange={(e) => setEligibility(e.target.value)}>
+                  <option value="All">Any eligibility</option>
+                  {ELIGIBILITY_OPTIONS.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Sort by</span>
+                <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+                  <option value="local">Closest to me first</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="shortest">Shortest duration</option>
+                  <option value="cheapest">Lowest fee</option>
+                </select>
+              </label>
+
+              <div className="filter-toggles">
+                <label className="check-inline">
+                  <input
+                    type="checkbox"
+                    checked={certificateOnly}
+                    onChange={(e) => setCertificateOnly(e.target.checked)}
+                  />
+                  <span>Certificate available</span>
+                </label>
+                <label className="check-inline">
+                  <input
+                    type="checkbox"
+                    checked={localOnly}
+                    onChange={(e) => setLocalOnly(e.target.checked)}
+                  />
+                  <span>Local / nearby only</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div className="results-bar">
+            <p>
+              <strong>{results.length}</strong> {results.length === 1 ? 'course' : 'courses'}
+              {category !== 'All' ? ` in ${category}` : ''}
+              {district ? ` · ${district}` : ''}
+            </p>
+            <div className="results-actions">
+              {user ? <span className="results-note">Your district: {user.district}</span> : null}
+              {filtered ? (
+                <button type="button" className="link-btn" onClick={reset}>
+                  Clear filters
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          {noLocal ? (
+            <div className="local-notice">
+              <Icon name="pin" size={18} />
+              <div>
+                <strong>No in-person course in {district} matches this search.</strong>
+                <p>
+                  {results.length > 0
+                    ? 'Online courses are available everywhere and are included in the results below.'
+                    : 'Try another district or clear the category filter to see all local options.'}
+                </p>
+              </div>
+            </div>
+          ) : null}
+
+          {results.length > 0 ? (
+            <div className="course-grid">
+              {results.map((course) => (
+                <CourseCard key={course.id} course={course} />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state">
+              <span className="empty-icon">
+                <Icon name="search" size={22} />
+              </span>
+              <h2>No courses match those filters.</h2>
+              <p>Try another district, a wider duration, or remove the local-only filter.</p>
+              <button type="button" className="btn btn-ghost" onClick={reset}>
+                Clear all filters
+              </button>
+            </div>
+          )}
+
+          <div className="category-browse">
+            <h2 className="panel-title">Browse by skill group</h2>
+            <div className="category-groups">
+              {CATEGORY_GROUPS.map((group) => (
+                <div key={group.name} className="category-group">
+                  <div className="category-group-head">
+                    <h3>{group.name}</h3>
+                    <span>{group.blurb}</span>
+                  </div>
+                  <div className="category-chips">
+                    {group.categories.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        className={`category-chip${category === item ? ' is-active' : ''}`}
+                        onClick={() => {
+                          setCategory(item)
+                          setShowFilters(true)
+                          window.scrollTo({ top: 0, behavior: 'smooth' })
+                        }}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

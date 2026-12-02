@@ -1,0 +1,20 @@
+# CONNECT — host headers for PWA delivery (Netlify, Cloudflare Pages).
+# The service worker must never be served from a long-lived HTTP cache,
+# otherwise a new build can be pinned to an old offline shell.
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/splash/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
