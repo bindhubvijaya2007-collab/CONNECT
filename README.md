@@ -82,7 +82,7 @@ CONNECT is a **location-aware, two-portal learning and employment companion** wi
 | 1 | **Course discovery** | Searchable catalogue of 104 demo courses: 88 in-person or hybrid courses spread across all 36 states and union territories and 52 districts, plus 16 online courses. Category, state, district, city, provider, fee, duration, level, mode, eligibility and certificate filters, detail pages, quick-view modals and local-first ranking. |
 | 2 | **Skill development** | Nine assessments scored on the server, three-band level classification, generated learning paths, lesson checklists, progress tracking and completion certificates. |
 | 3 | **Local skill promotion and community skill mapping** | 36 states/UTs and 783 districts in the database, vocational and traditional categories, learning paths for local trades, and district → state fallback for recommendations. |
-| 4 | **Employment, entrepreneurship and opportunity connection** | 97 demo opportunities (78 jobs and 19 internships), including 56 sample listings from the public LinkedIn India dataset and 14 from the Indeed India sample dataset, across 18 states plus remote roles. Career explorer, skill-match scoring, application tracking and a curated list of official entrepreneurship scheme links. |
+| 4 | **Employment, entrepreneurship and opportunity connection** | 191 demo opportunities (142 jobs and 49 internships), including 56 sample listings from the public LinkedIn India dataset, 14 from the Indeed India sample dataset, 40 from the Naukri.com sample dataset, 24 from the TimesJobs sample dataset and 30 from the Internshala sample dataset, across 21 states plus remote roles. Career explorer, skill-match scoring, application tracking and a curated list of official entrepreneurship scheme links. |
 
 ## Features
 
@@ -122,6 +122,7 @@ CONNECT is a **location-aware, two-portal learning and employment companion** wi
 - Dashboard with local opportunities, recommendations, saved jobs, applications and in-demand local skills.
 - Jobs and internships catalogue with kind, category, district, qualification, experience, employment type, work mode and salary filters.
 - Job detail with responsibilities, required skills, salary, deadline, application form and skill match.
+- Sample listings imported from public job-board datasets (LinkedIn, Indeed, Naukri.com, TimesJobs, Internshala) show a Source row and, when the source has one, a link to the original posting.
 - Job quick-view modal with a profile review, note, demo confirmation and database-backed application.
 - Career explorer with demand, salary range, qualifications, tools, growth path, entry roles and related courses.
 - Application tracker with the statuses **Submitted → Under Review → Shortlisted → Selected / Rejected**.
@@ -315,6 +316,7 @@ connect/
 │   ├── dev.ts                      # runs API + Vite together
 │   ├── api-test.ts                 # 44 end-to-end API checks
 │   ├── import-job-datasets.ts      # rebuilds the LinkedIn/Indeed sample opportunity files
+│   ├── import-portal-datasets.ts   # rebuilds the Naukri/TimesJobs/Internshala sample opportunity files
 │   └── generate-icons.py
 ├── server/
 │   ├── index.ts                    # Express app, static build, error handler
@@ -351,6 +353,9 @@ connect/
 | Courses, providers, jobs, employers, learners | **Labelled demonstration data written for this project** | Not real listings, not verified providers. |
 | LinkedIn sample opportunities (56 listings) | LinkedIn Jobs Dataset for India (Kaggle, `michellemiranda/linkedin-jobs-dataset-for-india`), a public sample of LinkedIn job postings | Titles, employers, cities, dates and descriptions come from the dataset. Cities are matched to real districts in `locations.ts`; salary is "Not disclosed" because the source has no pay field. Sample listings, not live vacancies; no apply URL existed in the source. |
 | Indeed sample opportunities (14 listings) | Indeed India job listing samples (Kaggle, `promptcloud/indeed-india-job-listing-dataset` and `promptcloud/indeed-job-listing-india`) | Titles, employers, cities, dates and descriptions come from the samples; original posting links where provided. Sample listings, not live vacancies. |
+| Naukri.com sample opportunities (40 listings) | Naukri.com tech job postings sample (Kaggle, `shree0910/india-tech-job-market-2026-23k-records`, CC BY-SA 4.0) | Titles, employers, cities, skills, descriptions, work mode, salary in LPA where disclosed, and original Naukri posting links come from the dataset. Cities are matched to real districts; sample listings, not live vacancies. |
+| TimesJobs sample opportunities (24 listings) | TimesJobs jobs sample (Kaggle, `bishop36/jobs-data`, Apache 2.0) | Titles, employers, cities, skills and descriptions come from the dataset. Cities are matched to real districts; salary is "Not disclosed" because the source has no pay field. Sample listings, not live vacancies. |
+| Internshala sample opportunities (30 listings) | Internshala internships sample (Kaggle, `ghosh153/internshala-internship-dataset`, CC0) | Role, employer, city, duration, stipend and the 2020 posting and apply dates come from the dataset. Work-from-home records are shown as remote; sample listings, not live vacancies. |
 | Learning resources | MDN, freeCodeCamp, Python, Java, React, Node.js, PostgreSQL, pandas, NPTEL, SWAYAM, Skill India Digital, NCS, DGT, NSDC, ICAR, FSSAI, NDDB, MNRE, Udyam, MUDRA and other official or established sites | Real public links with source name and update date; CONNECT does not host or endorse them. |
 | Assessment questions | Original questions written for this project | — |
 | Entrepreneurship schemes | Official Government of India portals (Udyam, MUDRA, PMEGP, Stand-Up India, Startup India, MSME, GeM, ONDC, NCS, Skill India Digital) | Links and summaries only; no invented amounts, deadlines or approvals. |

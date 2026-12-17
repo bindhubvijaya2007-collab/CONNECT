@@ -1,6 +1,9 @@
 import { INDIA_OPPORTUNITIES } from './indiaOpportunities'
 import { LINKEDIN_INDIA_JOBS } from './jobsLinkedInIndia'
 import { INDEED_INDIA_JOBS } from './jobsIndeedIndia'
+import { NAUKRI_INDIA_JOBS } from './jobsNaukriIndia'
+import { TIMESJOBS_INDIA_JOBS } from './jobsTimesJobsIndia'
+import { INTERNSHALA_INDIA_JOBS } from './jobsInternshalaIndia'
 
 export type OpportunityKind = 'job' | 'internship'
 export type WorkMode = 'On-site' | 'Remote' | 'Hybrid'
@@ -858,6 +861,9 @@ export const OPPORTUNITIES: Opportunity[] = [
   ...INDIA_OPPORTUNITIES,
   ...LINKEDIN_INDIA_JOBS,
   ...INDEED_INDIA_JOBS,
+  ...NAUKRI_INDIA_JOBS,
+  ...TIMESJOBS_INDIA_JOBS,
+  ...INTERNSHALA_INDIA_JOBS,
 ]
 
 export function opportunityById(list: Opportunity[], id: string): Opportunity | undefined {
