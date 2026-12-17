@@ -1,11 +1,14 @@
 import { useApp } from '../lib/store'
+import { useI18n } from '../lib/i18n'
 import { Icon } from '../components/Icons'
 import { navigate } from '../lib/router'
+import { GlobalSearch } from '../components/GlobalSearch'
 
 const PARTNER_COUNT = 16
 
 export function Landing() {
   const { user, courses, opportunities } = useApp()
+  const { t } = useI18n()
   const localCourses = courses.filter((c) => c.published).length
   const jobs = opportunities.filter((o) => o.kind === 'job' && o.published).length
   const internships = opportunities.filter((o) => o.kind === 'internship' && o.published).length
@@ -18,17 +21,26 @@ export function Landing() {
       <section className="home-hero">
         <div className="wrap home-hero-inner">
           <p className="hero-kicker">
-            <span className="kicker-dot" aria-hidden="true" /> Local Skill Development and Employment Information Portal
+            <span className="kicker-dot" aria-hidden="true" /> {t('app.tagline')}
           </p>
           <p className="hero-wordmark">CONNECT</p>
           <h1 className="home-title">
-            Connect to Skills.
-            <br />
-            <em>Connect to Opportunities.</em>
+            {(() => {
+              const [firstLine, secondLine] = t('home.title').split('. ')
+              if (!secondLine) return firstLine
+              return (
+                <>
+                  {firstLine}.
+                  <br />
+                  <em>{secondLine.trim()}</em>
+                </>
+              )
+            })()}
           </h1>
-          <p className="home-lede">
-            Discover local skills, learn new skills and connect with opportunities.
-          </p>
+          <p className="home-lede">{t('home.lede')}</p>
+          <div className="home-search">
+            <GlobalSearch variant="hero" />
+          </div>
           <div className="home-meta">
             <span>
               <Icon name="book" size={15} /> {localCourses} local &amp; online courses
@@ -53,11 +65,8 @@ export function Landing() {
                 </span>
                 <span className="portal-index">Portal 01</span>
               </div>
-              <h2>Skill Development Portal</h2>
-              <p>
-                Discover courses, local skills, assess your knowledge and follow a personalized
-                learning path.
-              </p>
+              <h2>{t('portal.skills')}</h2>
+              <p>{t('portal.skillsCopy')}</p>
               <ul className="portal-feature-list">
                 <li>
                   <Icon name="check" size={15} /> Search and filter {localCourses} local and online courses
@@ -70,7 +79,7 @@ export function Landing() {
                 </li>
               </ul>
               <button type="button" className="btn btn-primary btn-block" onClick={() => navigate(skillsHref)}>
-                Enter Skill Development <Icon name="arrow" size={16} />
+                {t('action.exploreSkills')} <Icon name="arrow" size={16} />
               </button>
               <a className="portal-sub-link" href="#/courses">
                 Or browse the course catalogue first
@@ -84,10 +93,8 @@ export function Landing() {
                 </span>
                 <span className="portal-index">Portal 02</span>
               </div>
-              <h2>Employment Information Portal</h2>
-              <p>
-                Explore local employment, internships, career options and required skills.
-              </p>
+              <h2>{t('portal.employment')}</h2>
+              <p>{t('portal.employmentCopy')}</p>
               <ul className="portal-feature-list">
                 <li>
                   <Icon name="check" size={15} /> {jobs} jobs and {internships} internships near you
@@ -100,7 +107,7 @@ export function Landing() {
                 </li>
               </ul>
               <button type="button" className="btn btn-primary btn-block" onClick={() => navigate(employmentHref)}>
-                Enter Employment Information <Icon name="arrow" size={16} />
+                {t('action.exploreEmployment')} <Icon name="arrow" size={16} />
               </button>
               <a className="portal-sub-link" href="#/careers">
                 Or explore career options first

@@ -6,6 +6,7 @@ import { ASSESSMENTS } from '../data/assessment'
 import { pathById } from '../data/paths'
 import { SignInPrompt } from './Auth'
 import { Icon } from '../components/Icons'
+import { PathModal } from '../components/PathModal'
 
 function certificateHtml(name: string, title: string, kind: string) {
   const date = new Date().toLocaleDateString('en-GB', {
@@ -53,6 +54,7 @@ export function LearningPage() {
   const [open, setOpen] = useState<string | null>(
     requestedCourse ? `course-${requestedCourse}` : null,
   )
+  const [pathOpen, setPathOpen] = useState(false)
 
   if (!user) {
     return (
@@ -316,9 +318,14 @@ export function LearningPage() {
                 Add a pathway in tailoring, agriculture, electrical work or another vocational skill —
                 the assessment adjusts the curriculum to your level.
               </p>
-              <a className="link-arrow" href="#/assessment">
-                Choose a skill assessment <Icon name="arrow" size={15} />
-              </a>
+              <div className="btn-row">
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => setPathOpen(true)}>
+                  Browse learning paths <Icon name="arrow" size={15} />
+                </button>
+                <a className="btn btn-ghost btn-sm" href="#/assessment">
+                  Skill assessment
+                </a>
+              </div>
               {latest?.skillId ? (
                 <p className="side-fine">
                   Latest path available: {pathById(latest.skillId)?.name ?? latest.skillId} · {latest.level}
@@ -328,6 +335,8 @@ export function LearningPage() {
           </div>
         </div>
       </section>
+
+      {pathOpen ? <PathModal onClose={() => setPathOpen(false)} /> : null}
     </>
   )
 }

@@ -1,3 +1,7 @@
+import { INDIA_OPPORTUNITIES } from './indiaOpportunities'
+import { LINKEDIN_INDIA_JOBS } from './jobsLinkedInIndia'
+import { INDEED_INDIA_JOBS } from './jobsIndeedIndia'
+
 export type OpportunityKind = 'job' | 'internship'
 export type WorkMode = 'On-site' | 'Remote' | 'Hybrid'
 export type EmploymentType = 'Full-time' | 'Part-time' | 'Internship'
@@ -25,6 +29,12 @@ export type Opportunity = {
   published: boolean
   skillId?: string
   relatedCourseIds: string[]
+  /** False for demo listings whose location is not confirmed. */
+  locationConfirmed?: boolean
+  /** Which public dataset a sample listing came from, when imported. */
+  source?: string
+  /** Link to the original posting on the source job board, when known. */
+  sourceUrl?: string
 }
 
 export const JOB_CATEGORIES = [
@@ -58,7 +68,7 @@ export const opportunity = (
   input: Omit<Opportunity, 'published'> & { published?: boolean },
 ): Opportunity => ({ published: true, ...input })
 
-export const OPPORTUNITIES: Opportunity[] = [
+const OPPORTUNITIES_RAW: Opportunity[] = [
   opportunity({
     id: 'junior-web-developer',
     kind: 'job',
@@ -832,6 +842,22 @@ export const OPPORTUNITIES: Opportunity[] = [
     skillId: 'graphic-design',
     relatedCourseIds: ['graphic-design', 'digital-marketing'],
   }),
+]
+
+/**
+ * Demo listings used invented place names before the India location dataset
+ * existed. Clear the location and flag it, so no fictional district appears.
+ */
+export const OPPORTUNITIES: Opportunity[] = [
+  ...OPPORTUNITIES_RAW.map((job) => ({
+    ...job,
+    district: '',
+    area: '',
+    locationConfirmed: false,
+  })),
+  ...INDIA_OPPORTUNITIES,
+  ...LINKEDIN_INDIA_JOBS,
+  ...INDEED_INDIA_JOBS,
 ]
 
 export function opportunityById(list: Opportunity[], id: string): Opportunity | undefined {

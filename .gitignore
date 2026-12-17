@@ -46,3 +46,9 @@ coverage/
 .vercel/
 .netlify/
 .wrangler/
+
+# Local API database and uploads
+server/data/
+*.db
+*.db-wal
+*.db-shm

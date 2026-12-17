@@ -1,3 +1,9 @@
+import { INDIA_COURSES, INDIA_PROVIDERS } from './coursesIndia'
+import { INDIA_STATES } from './locations'
+import { KARNATAKA_COURSES } from './coursesBengaluru'
+import { TECHNICAL_COURSES } from './coursesTechnical'
+import { UNCOVERED_STATE_COURSES } from './coursesUncovered'
+
 export type Level = 'Beginner' | 'Intermediate' | 'Advanced'
 export type Mode = 'Online' | 'Offline' | 'Hybrid'
 export type LessonKind = 'Reading' | 'Video' | 'Exercise' | 'Project'
@@ -19,6 +25,8 @@ export type Course = {
   title: string
   category: string
   provider: string
+  /** Present on India-located courses; otherwise derived from the district. */
+  state?: string
   district: string
   area: string
   mode: Mode
@@ -38,6 +46,8 @@ export type Course = {
   seats: number
   published: boolean
   skillId?: string
+  /** False for demo cards whose location is not confirmed. These never claim a district. */
+  locationConfirmed?: boolean
 }
 
 export const CATEGORY_GROUPS: { name: string; blurb: string; categories: string[] }[] = [
@@ -77,6 +87,26 @@ export const CATEGORY_GROUPS: { name: string; blurb: string; categories: string[
     ],
   },
   {
+    name: 'Livelihood, Energy and Services',
+    blurb: 'District trades, clean energy, transport, care and hospitality work.',
+    categories: [
+      'Handloom and Weaving',
+      'Fisheries',
+      'Poultry Farming',
+      'Sericulture',
+      'Solar and Renewable Energy',
+      'Automotive Repair',
+      'Hospitality and Tourism',
+      'Logistics and Warehousing',
+      'Construction',
+      'Childcare and Elderly Care',
+      'Leather Work',
+      'Jewellery Making',
+      'Yoga and Wellness',
+      'Photography and Video',
+    ],
+  },
+  {
     name: 'Other Skills',
     blurb: 'Workplace, business and care skills that travel across sectors.',
     categories: [
@@ -94,14 +124,20 @@ export const CATEGORIES = CATEGORY_GROUPS.flatMap((group) => group.categories)
 
 export const VOCATIONAL_CATEGORIES = CATEGORY_GROUPS[1].categories
 
-export const DISTRICTS: { name: string; areas: string[] }[] = [
-  { name: 'Northfield', areas: ['Civic Quarter', 'Northfield Central', 'Rosewood'] },
-  { name: 'Southbank', areas: ['Lake Road', 'Southbank Market', 'Meridian'] },
-  { name: 'Eastport', areas: ['Docklands', 'Industrial Estate', 'Harbour Colony'] },
-  { name: 'Riverside', areas: ['Riverside East', 'Old Market', 'Green Park'] },
-  { name: 'Hillcrest', areas: ['Hillcrest Village', 'Farm Belt', 'Upper Hill'] },
-  { name: 'Old Town', areas: ['Heritage Lane', 'Craft Quarter', 'Temple Street'] },
-]
+/**
+ * Every district in the shared India location dataset, with its state and
+ * mapped cities/towns. Dropdowns use this list so no fictional place can
+ * appear in the application.
+ */
+export type DistrictOption = { name: string; state: string; areas: string[] }
+
+export const DISTRICTS: DistrictOption[] = INDIA_STATES.flatMap((state) =>
+  state.districts.map((district) => ({
+    name: district.name,
+    state: state.name,
+    areas: district.cities,
+  })),
+)
 
 export const DISTRICT_NAMES = DISTRICTS.map((d) => d.name)
 
@@ -122,6 +158,7 @@ export const PROVIDERS = [
   'Old Town Woodworks',
   'Southbank Beauty Studio',
   'Eastport Food Collective',
+  ...INDIA_PROVIDERS,
 ]
 
 export const ELIGIBILITY_OPTIONS = [
@@ -138,7 +175,7 @@ const course = (input: Omit<Course, 'published'> & { published?: boolean }): Cou
   ...input,
 })
 
-export const COURSES: Course[] = [
+const DEMO_COURSES_RAW: Course[] = [
   course({
     id: 'computer-basics',
     title: 'Everyday Computer Basics',
@@ -1177,7 +1214,60 @@ export const COURSES: Course[] = [
   }),
 ]
 
+/**
+ * The original demo cards used invented place names. Each one is now placed
+ * in a real Indian state, district and city from the shared location dataset.
+ * Online courses stay location-free and are available across India.
+ */
+const LEGACY_COURSE_LOCATIONS: Record<string, { state: string; district: string; area: string }> = {
+  'computer-basics': { state: 'Kerala', district: 'Ernakulam', area: 'Kochi' },
+  'ms-office': { state: 'Maharashtra', district: 'Pune', area: 'Pune' },
+  'web-development': { state: 'Kerala', district: 'Ernakulam', area: 'Kochi' },
+  'data-analytics': { state: 'Telangana', district: 'Hyderabad', area: 'Hyderabad' },
+  'graphic-design': { state: 'Rajasthan', district: 'Jaipur', area: 'Jaipur' },
+  tailoring: { state: 'Kerala', district: 'Ernakulam', area: 'Kochi' },
+  'tailoring-advanced': { state: 'Kerala', district: 'Ernakulam', area: 'Kochi' },
+  embroidery: { state: 'Uttar Pradesh', district: 'Varanasi', area: 'Varanasi' },
+  handicrafts: { state: 'Gujarat', district: 'Surat', area: 'Surat' },
+  'organic-farming': { state: 'Karnataka', district: 'Mandya', area: 'Mandya' },
+  'dairy-farming': { state: 'Karnataka', district: 'Mandya', area: 'Mandya' },
+  'food-processing': { state: 'Bihar', district: 'Patna', area: 'Patna' },
+  'cooking-bakery': { state: 'Tamil Nadu', district: 'Coimbatore', area: 'Coimbatore' },
+  'electrical-repair': { state: 'Maharashtra', district: 'Pune', area: 'Pune' },
+  plumbing: { state: 'Jharkhand', district: 'Ranchi', area: 'Ranchi' },
+  welding: { state: 'Punjab', district: 'Ludhiana', area: 'Ludhiana' },
+  carpentry: { state: 'Maharashtra', district: 'Nagpur', area: 'Nagpur' },
+  'mobile-repair': { state: 'Bihar', district: 'Patna', area: 'Patna' },
+  'beauty-wellness': { state: 'Kerala', district: 'Thiruvananthapuram', area: 'Thiruvananthapuram' },
+  pottery: { state: 'Rajasthan', district: 'Jaipur', area: 'Jaipur' },
+  'traditional-crafts': { state: 'Kerala', district: 'Kollam', area: 'Kollam' },
+  communication: { state: 'West Bengal', district: 'Kolkata', area: 'Kolkata' },
+  'spoken-english': { state: 'West Bengal', district: 'Kolkata', area: 'Kolkata' },
+  entrepreneurship: { state: 'Gujarat', district: 'Ahmedabad', area: 'Ahmedabad' },
+  accounting: { state: 'Gujarat', district: 'Ahmedabad', area: 'Ahmedabad' },
+  'healthcare-assistance': { state: 'West Bengal', district: 'Kolkata', area: 'Kolkata' },
+  'retail-sales': { state: 'Assam', district: 'Kamrup Metropolitan', area: 'Guwahati' },
+}
+
+const DEMO_COURSES: Course[] = DEMO_COURSES_RAW.map((course) => {
+  const place = LEGACY_COURSE_LOCATIONS[course.id]
+  if (place) return { ...course, ...place, mode: course.mode, locationConfirmed: true }
+  if (course.mode === 'Online') {
+    return { ...course, district: '', area: '', state: undefined, locationConfirmed: true }
+  }
+  return { ...course, district: '', area: '', state: undefined, locationConfirmed: false }
+})
+
 export const FEATURED_COURSE_IDS = ['web-development', 'tailoring', 'organic-farming', 'graphic-design']
+
+/** Demo courses plus the India-located course catalogue. */
+export const COURSES: Course[] = [
+  ...DEMO_COURSES,
+  ...INDIA_COURSES,
+  ...KARNATAKA_COURSES,
+  ...TECHNICAL_COURSES,
+  ...UNCOVERED_STATE_COURSES,
+]
 
 export function courseById(list: Course[], id: string): Course | undefined {
   return list.find((c) => c.id === id)
@@ -1202,6 +1292,7 @@ export function courseSearchText(course: Course): string {
     course.title,
     course.category,
     course.provider,
+    course.state ?? '',
     course.district,
     course.area,
     course.summary,

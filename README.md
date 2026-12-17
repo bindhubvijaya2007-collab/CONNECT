@@ -1,220 +1,196 @@
 # CONNECT — Local Skill Development & Employment Information Portal
 
-[![Live Application](https://img.shields.io/badge/Live%20Application-Add%20your%20URL-1E5A55?style=for-the-badge)](#-live-application)
+[![Live Application](https://img.shields.io/badge/Live%20Application-GitHub%20Pages-1E5A55?style=for-the-badge)](https://bindhubvijaya2007-collab.github.io/CONNECT/)
 [![React](https://img.shields.io/badge/React-18-1E5A55?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-55765C?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5-7D93AC?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-E8DCC8?style=flat-square)](#-license)
+[![Express](https://img.shields.io/badge/Express-5-55765C?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-E8DCC8?style=flat-square)](#license)
 
 > **Connect to Skills. Connect to Opportunities.**
-> A single account, two connected portals, and local recommendations that start from where you live.
+> One account, two portals, and local recommendations that start from where you live.
 
 ---
 
-## 🔗 Live Application
+## Live application
 
-**Live Application:** [Insert deployed website URL here]
+| What | URL | Notes |
+| --- | --- | --- |
+| Static preview (UI only) | <https://bindhubvijaya2007-collab.github.io/CONNECT/> | GitHub Pages build. The API is not reachable there, so the app uses its browser demo database and shows a **Demo mode** badge. |
+| Full-stack app | `[Add your API deployment URL here]` | Needs the Node/Bun API and a database. See [Deployment](#deployment). |
 
-> ⚠️ **Deployment status:** This repository has **not** been deployed yet. The link above is a
-> placeholder — replace it with your real URL after following the
-> [deployment instructions](#-deployment). The badge at the top of this README should be updated
-> at the same time:
->
-> ```md
-> [![Live Application](https://img.shields.io/badge/Live%20Application-Visit%20CONNECT-1E5A55?style=for-the-badge)](https://your-deployed-url.example.com)
-> ```
->
-> CONNECT is a static React single-page application, so it can be hosted for free on Vercel,
-> Netlify, Cloudflare Pages or GitHub Pages. No server or database is required for the demo.
+A first visit to the Pages build loads the whole interface and demo dataset. Accounts, enrolments, assessments and applications are then stored in that browser only.
 
 ---
 
-## 📖 Table of Contents
+## Contents
 
-1. [Project Description](#-project-description)
-2. [Problem Statement](#-problem-statement)
-3. [Proposed Solution](#-proposed-solution)
-4. [Objectives](#-objectives)
-5. [Key Features](#-key-features)
-6. [Local Skill Discovery & Location-Based Recommendations](#-local-skill-discovery--location-based-recommendations)
-7. [Skill Assessment & Level Classification](#-skill-assessment--level-classification)
-8. [Personalised Learning Pathway Logic](#-personalised-learning-pathway-logic)
-9. [Employment & Internship Discovery](#-employment--internship-discovery)
-10. [Career-to-Course Connection](#-career-to-course-connection)
-11. [User Flow](#-user-flow)
-12. [Technology Stack](#-technology-stack)
-13. [Project Folder Structure](#-project-folder-structure)
-14. [Installation & Setup](#-installation--setup)
-15. [Running the Application](#-running-the-application)
-16. [Environment Variables](#-environment-variables--configuration)
-17. [Database Structure](#-database-structure--functionality)
-18. [Screenshots](#-screenshots)
-19. [Future Enhancements](#-future-enhancements)
-20. [Limitations & Demo Data](#-limitations--demo-data-disclaimer)
-21. [Team & Credits](#-team--project-credits)
-22. [License](#-license)
-23. [Deployment](#-deployment)
-24. [Progressive Web App (PWA)](#-progressive-web-app-pwa)
-
----
-
-## 🧭 Project Description
-
-**CONNECT** is an app-style web portal that brings local skill development and local employment
-information into one place. A learner creates one account, chooses their state, district and
-city/town/village, and immediately gets:
-
-- **Skill Development Portal** — a course catalogue, local and vocational skill discovery, skill
-  assessments, level-aware learning paths, lesson progress and saved courses.
-- **Employment Information Portal** — local jobs and internships, a career explorer, required-skill
-  information, and application tracking.
-
-The two portals share a single profile and a single demo database, so a course you finish and a job
-you apply for are connected by the same skill vocabulary.
-
-The interface is built as a modern **application**, not a brochure website: a persistent sidebar on
-desktop, an icon rail on tablet, a fixed bottom navigation bar on mobile, a dashboard with stat cards,
-notification and profile popovers, route transitions and skeleton loading states.
+1. [Problem statement](#problem-statement)
+2. [Proposed solution](#proposed-solution)
+3. [The four objectives](#the-four-objectives)
+4. [Features](#features)
+5. [Local skill mapping](#local-skill-mapping)
+6. [Indian location system](#indian-location-system)
+7. [Multilingual support](#multilingual-support)
+8. [Skill assessment logic](#skill-assessment-logic)
+9. [Personalised learning pathway logic](#personalised-learning-pathway-logic)
+10. [Skill-to-opportunity matching](#skill-to-opportunity-matching)
+11. [Technology stack](#technology-stack)
+12. [Architecture](#architecture)
+13. [Database structure](#database-structure)
+14. [Folder structure](#folder-structure)
+15. [Dataset sources and attribution](#dataset-sources-and-attribution)
+16. [Installation](#installation)
+17. [Environment variables](#environment-variables)
+18. [Running the application](#running-the-application)
+19. [Database setup](#database-setup)
+20. [API documentation](#api-documentation)
+21. [Testing](#testing)
+22. [Screenshots](#screenshots)
+23. [Deployment](#deployment)
+24. [Progressive Web App](#progressive-web-app)
+25. [Limitations and demo-data disclaimer](#limitations-and-demo-data-disclaimer)
+26. [Future enhancements](#future-enhancements)
+27. [Team and credits](#team-and-credits)
+28. [License](#license)
 
 ---
 
-## ❗ Problem Statement
+## Problem statement
 
-In many districts, skill development and employment information is scattered across notice boards,
-WhatsApp forwards, coaching-centre pamphlets and unrelated government pages. A learner who wants work
-faces several practical problems:
+In many districts, skill development and employment information is scattered across notice boards, WhatsApp forwards, coaching-centre pamphlets and unrelated government pages. A learner who wants work faces five practical problems:
 
 1. **Fragmented discovery** — courses, training centres, jobs and internships live in different places.
-2. **No local relevance** — online course lists rarely say whether training is available in the
-   learner's own district, block or town.
-3. **No starting point** — learners cannot tell whether they should begin at a beginner,
-   intermediate or advanced level.
-4. **No clear pathway** — there is little guidance on which course leads to which job, or what to
-   learn next.
-5. **Weak follow-through** — progress, saved courses and job applications are not tracked in one place.
+2. **No local relevance** — online lists rarely say whether training exists in the learner's own district or town.
+3. **No starting point** — learners cannot tell whether to begin at beginner, intermediate or advanced level.
+4. **No clear pathway** — little guidance on which course leads to which job, or what to learn next.
+5. **Weak follow-through** — progress, saved items and applications are not tracked in one place.
 
----
+## Proposed solution
 
-## 💡 Proposed Solution
+CONNECT is a **location-aware, two-portal learning and employment companion** with a real server and database:
 
-CONNECT addresses this with a **location-aware, two-portal learning and employment companion**:
+- One account stores the learner's **state, district, city/town and village/locality**.
+- The **Skill Development Portal** filters and ranks courses by that location, then uses a short assessment to place the learner at a level and build a learning path.
+- The **Employment Information Portal** surfaces local jobs and internships and shows the skills and courses that close each gap.
+- Recommended courses, saved items, lesson progress and applications are persisted in the database, not in the browser.
 
-- A single account stores the learner's **state, district and city/town/village**.
-- The **Skill Development Portal** filters and ranks courses by that location, then uses a short
-  assessment to place the learner at a level and build a learning path.
-- The **Employment Information Portal** surfaces local jobs and internships and shows the skills and
-  courses that lead to them.
-- Local discovery happens in the app shell, so the learner can move between the two portals without
-  returning to the homepage.
-- Everything is tracked in a small local database: enrolments, completed lessons, assessment results,
-  saved courses, saved jobs and applications.
+## The four objectives
 
----
+| # | Objective | What is delivered |
+| --- | --- | --- |
+| 1 | **Course discovery** | Searchable catalogue of 104 demo courses: 88 in-person or hybrid courses spread across all 36 states and union territories and 52 districts, plus 16 online courses. Category, state, district, city, provider, fee, duration, level, mode, eligibility and certificate filters, detail pages, quick-view modals and local-first ranking. |
+| 2 | **Skill development** | Nine assessments scored on the server, three-band level classification, generated learning paths, lesson checklists, progress tracking and completion certificates. |
+| 3 | **Local skill promotion and community skill mapping** | 36 states/UTs and 783 districts in the database, vocational and traditional categories, learning paths for local trades, and district → state fallback for recommendations. |
+| 4 | **Employment, entrepreneurship and opportunity connection** | 97 demo opportunities (78 jobs and 19 internships), including 56 sample listings from the public LinkedIn India dataset and 14 from the Indeed India sample dataset, across 18 states plus remote roles. Career explorer, skill-match scoring, application tracking and a curated list of official entrepreneurship scheme links. |
 
-## 🎯 Objectives
+## Features
 
-### Objective 1 — Course Discovery
-Provide a searchable, filterable catalogue of skill courses with category, mode (local/online),
-district, fee, duration, level, eligibility and certification filters — sorted so local options appear
-first.
+### Landing page and navigation
 
-### Objective 2 — Skill Development
-Help learners identify their current level through short skill assessments, then follow a structured
-learning pathway with modules, lessons, exercises and projects they can tick off as they progress.
+- Minimal landing page with exactly two portal cards: **Skill Development** and **Employment Information**.
+- App shell with a desktop sidebar, an icon rail on tablet and a fixed bottom navigation bar on mobile.
+- Portal switcher, notifications generated from real activity, profile menu, route transitions and skeleton loading.
+- Shared registration and login for both portals.
 
-### Local and Vocational Skills
-Give visible space to trades and local livelihoods — tailoring, embroidery, handicrafts, organic
-farming, dairy, food processing, electrical repair, plumbing, welding, carpentry, mobile repair,
-beauty and wellness, pottery and traditional crafts — alongside digital skills.
+### Registration, login and profile
 
-### Employment Information Portal
-Show jobs and internships near the learner, explain the skills and qualifications each role needs, and
-connect each role to relevant courses and learning paths so the learner can close the gap.
-
----
-
-## ✨ Key Features
-
-### Shared application shell
-| Feature | Description |
-| --- | --- |
-| Responsive sidebar | Full navigation on desktop, icon rail on tablet, hidden on mobile |
-| Bottom navigation | Five-tab mobile bar: Skills, Courses, Jobs, Profile, More |
-| Portal switcher | Jump between Skill Development and Employment in one click |
-| Dashboard | Greeting, location context, search, four stat cards, panels and recommendations |
-| Notifications | Popover generated from real local activity (assessment result, applications, saves) |
-| Profile menu | Account details, role badge, quick links and sign out |
-| Loading & transitions | Route progress bar, content fade and dashboard skeletons |
-| Installable PWA | Web app manifest, generated service worker, offline shell, branded splash and an **Install app** button |
-| Theme | Existing soft ivory, sage green, teal, dusty blue and beige palette |
+- Registration fields: full name, email, phone, password, confirm password, country (India only), state, district, city/town, village/locality, education, skills, interests and preferred language.
+- **Server-side validation** for every field, including state → district → city consistency checks against the database.
+- Passwords hashed with **argon2id** (`Bun.password`); never stored or returned in plain text.
+- Opaque session tokens in an **HttpOnly, SameSite=Lax** cookie, 7-day expiry, stored hashed in the `sessions` table; logout deletes the row.
+- Rate limiting on login, registration and password-reset requests.
+- Role-based access: `learner` and `admin`; all admin routes require the admin role.
+- Forgot-password flow is **integration-ready**: tokens and expiry are stored, but email delivery needs an SMTP provider.
+- Profile editing for name, phone, location, education, skills, interests and language.
 
 ### Skill Development Portal
-- Skill dashboard with enrolments, completed lessons, saved courses and latest assessment level.
-- Course catalogue with search, category chips, advanced filters and four sort orders.
-- Course detail pages with outcomes, syllabus, centre information, fees and enrolment.
-- Nine skill assessments that return a score, a level and per-area strengths/improvements.
-- Personalised learning pathways generated from the assessment level.
-- My Learning workspace with per-module lesson checklists and completion percentage.
+
+- Dashboard with greeting, location context, search, four stat cards, categories, continue-learning list, recommendations, local skills, recently viewed and assessment summary.
+- Course catalogue with text search, category chips, advanced filters (state, district, city, provider, fee, duration, level, eligibility, mode, certificate) and six sort orders.
+- **Global search** (`#/search`) across courses, local skills, jobs, internships, learning resources and entrepreneurship, with tabs, counts, autocomplete, recent searches, filters, load more and no-result guidance.
+- Course quick-view modal with syllabus, source note, save action and a two-step enrolment confirmation that waits for the database write.
+- Course detail with outcomes, syllabus modules, lessons, provider, fee, eligibility and enrolment.
+- Nine skill assessments in a dialog: one question at a time, Previous/Next, progress, submit, score, level, strengths, improvement areas and answer review.
+- Personalised learning pathways generated from the assessment level, and a learning-path dialog that previews modules, picks a level and saves the pathway.
+- Starting an assessment pathway saves both the result and the enrolment to the backend.
+- **My Learning**: lesson checklists, per-module progress, next lesson, completion percentage and a demo certificate.
 - Saved courses and recently viewed courses.
 
 ### Employment Information Portal
-- Employment dashboard with local opportunities, saved jobs, applications and shortlisted roles.
-- Jobs and internships catalogue with kind, category, district, qualification, experience,
-  employment type, work mode and salary filters.
-- Job detail pages with responsibilities, required skills, salary, deadline and apply flow.
-- Career explorer with demand, salary range, qualifications, tools, growth path and entry roles.
-- Applications tracker with status timeline and admin-controlled status updates.
 
-### Account & admin
-- Registration with cascading Country → State/UT → District → City/Town/Village selection, searchable
-  dropdowns and a manual village/locality fallback.
-- Profile editing for name, phone, location, education, skills and interests.
-- Admin console for publishing courses and jobs, reviewing learners and updating applications.
+- Dashboard with local opportunities, recommendations, saved jobs, applications and in-demand local skills.
+- Jobs and internships catalogue with kind, category, district, qualification, experience, employment type, work mode and salary filters.
+- Job detail with responsibilities, required skills, salary, deadline, application form and skill match.
+- Job quick-view modal with a profile review, note, demo confirmation and database-backed application.
+- Career explorer with demand, salary range, qualifications, tools, growth path, entry roles and related courses.
+- Application tracker with the statuses **Submitted → Under Review → Shortlisted → Selected / Rejected**.
+- Entrepreneurship section with official scheme references.
 
----
+### Admin console
 
-## 📍 Local Skill Discovery & Location-Based Recommendations
+- Statistics: users, learners, courses, local courses, enrolments, active learners, completed paths, local paths, jobs, internships, applications, assessments taken and location counts.
+- Add and edit courses and jobs in dialogs that save to the backend; hide or restore items.
+- User list with role changes.
+- Application list with status changes.
+- Assessment results list.
+- Dataset management tab with CSV/JSON import for courses, skills, jobs, internships, learning resources and entrepreneurship; field validation, real-district checks, duplicate detection, import errors, source names and import history.
+- Automated API-check records are deleted at server start and by the test script, so they never appear in a learner-facing catalogue.
+- Translation editing and JSON export.
 
-### Location data
-`src/data/locations.ts` contains all **28 Indian states and 8 union territories (36 entries)** and
-**783 districts**, each with a headquarters and a curated list of towns/cities. Helpers include
-`districtsForState`, `citiesForDistrict`, `validateLocation`, `formatLocation`, `isLocalTo` and
-`localRelevance`.
+### Local skill directory and entrepreneurship
 
-The registration and profile forms use the same reusable `LocationPicker` component:
-searchable state and district comboboxes, a city dropdown and a "enter my village/locality manually"
-option. Validation blocks a missing state, district or locality before saving.
+- Dedicated **Local skill directory** (`#/local-skills`) with 48 trades: description, local importance, materials, tools, learning duration, level, the states where the trade is common, and live counts of related courses and jobs.
+- Filters by state, district, category and search text; the state filter keeps all-India trades and hides trades that are not common there.
+- India-located courses are seeded at server start into real districts. In-person and hybrid courses cover all 36 states and union territories (52 districts), so the state, district and city filters return local results. Older databases get the new locations filled in on start without resetting learner data.
+- Counts run district first, then state, then online.
+- Dedicated **Entrepreneurship** page (`#/entrepreneurship`) with official scheme and resource links, business-course links and six practical steps.
+- No invented scheme amounts, deadlines or approvals.
 
-### How local relevance is scored
-Courses and opportunities are compared with the signed-in learner through `localRelevance()`:
+### Multilingual interface
 
-| Match | Score |
-| --- | --- |
-| Same district | +2 |
-| Same area / entered locality | +1 |
-| Same state | +1 |
-| No match | 0 |
+- Eight languages: English, Hindi, Kannada, Telugu, Tamil, Malayalam, Marathi and Bengali.
+- Selector in the navigation and in profile settings.
+- Choice stored in the browser and in the user's profile, so it survives refresh and sign-in.
+- English fallback when a string is missing.
+- Translation rows are also stored in the `translations` table and editable from the admin API.
 
-`isLocalTo()` returns true on the same district, the same state, or an exact area/locality match. It
-is used by:
+## Local skill mapping
 
-- the **Skill dashboard** to build the "Local skills near you" list and to boost course recommendations;
-- the **Employment dashboard** to count local opportunities, recommend roles and summarise in-demand
-  local skills;
-- the **course and job catalogues** to sort local results ahead of online or other-district results.
+- The **Local Skills Near You** panel and the employment **in-demand skills** list compare the learner's district, city and state with each course or job.
+- `localRelevance`-style scoring: same district **+3**, same city/locality **+2**, same state **+1**, online mode **+0.5**.
+- If no district-level course matches, state-level and online courses stay visible, so the learner is never shown an empty page.
+- Vocational and traditional categories have their own group: tailoring, embroidery, handicrafts, agriculture and organic farming, dairy, food processing, cooking and bakery, electrical repair, plumbing, welding, carpentry, mobile repair, beauty and wellness, pottery, and traditional crafts.
+- Vocational learning paths exist for tailoring, agriculture, electrical work, graphic design, computer basics, web development, data analytics and spoken English.
+- Course and job detail pages connect learning to work through related courses, related skills and "develop these skills" links.
 
-Because the demo seed data uses fictional district names, a real Indian district will still see online
-courses, remote roles and the full catalogue — local matches simply rank first when they exist.
+## Indian location system
 
----
+- **36 entries**: 28 states and 8 union territories, sorted and stored in the `states` table.
+- **783 districts** in the `districts` table, each linked to its state by a foreign key.
+- Cities and towns per district in the `cities` table (2 000+ rows), with unique constraints that prevent duplicates.
+- Cascading picker: India → State → District → City/Town → manual Village/Locality.
+- Searchable state and district comboboxes; manual locality entry always available.
+- The same picker is used in registration and profile editing.
+- The server validates the combination (`/api/auth/register`, `PATCH /api/auth/me`) and rejects a district that does not belong to the chosen state.
+- No foreign countries appear anywhere; `country` is fixed to India.
 
-## 🧪 Skill Assessment & Level Classification
+## Multilingual support
 
-Each assessment in `src/data/assessment.ts` contains multiple-choice questions grouped by skill area.
+- Catalogues live in `src/i18n/translations.ts`, the single source for the app and the database seed.
+- Covered today: navigation, page titles, landing page, portal cards, language labels and common actions.
+- Language choice is persisted with `PATCH /api/auth/me/language` and in `localStorage` (`connect.language`).
+- `document.documentElement.lang` is updated for assistive technology.
+- **Not covered yet:** long body copy, form labels inside every page and course descriptions. Those remain English and fall back cleanly. Official names, institutions and scheme titles are intentionally never translated.
 
-1. **Scoring** — one mark per correct answer.
-2. **Percentage** — `Math.round((correct / total) * 100)`.
-3. **Classification** — `classify(pct)`:
+## Skill assessment logic
+
+1. The learner picks a skill (nine are available).
+2. The API returns the questions **without** the correct answers (`GET /api/assessments/:id`).
+3. The learner answers one question at a time with Previous/Next and a progress indicator.
+4. `POST /api/assessments/:id/submit` re-scores on the server from the stored answer key. The browser cannot submit a score.
+5. Percentage = `round(correct / total × 100)`.
+6. Classification:
 
 | Percentage | Level |
 | --- | --- |
@@ -222,248 +198,239 @@ Each assessment in `src/data/assessment.ts` contains multiple-choice questions g
 | 41–75% | **Intermediate** |
 | 76–100% | **Advanced** |
 
-4. **Area feedback** — every skill area with at least 67% correct answers is listed as a strength;
-   the rest become improvement areas.
-5. **Persistence** — the result is saved to the learner's local database and the latest result is
-   shown on the dashboard, the assessment result page and the profile.
+7. Every skill area with at least 67% correct answers becomes a **strength**; the rest become **improvement areas**.
+8. The result is stored in `assessment_results` and shown on the dashboard, the result page and the profile.
+9. Retake is allowed; the ten most recent results are kept.
 
----
+## Personalised learning pathway logic
 
-## 🛤️ Personalised Learning Pathway Logic
+- Each path in `learning_paths` + `path_modules` + `path_lessons` is tagged Beginner, Intermediate or Advanced.
+- `pathFor(skillId, level)` selects modules: **Beginner** → all modules, **Intermediate** → everything except Beginner, **Advanced** → Advanced only.
+- Starting a path creates an enrolment with that level; starting it again at a new level replaces the level and resets nothing else.
+- Each lesson completed is a `lesson_progress` row (`module_index`, `lesson_index`).
+- Progress = completed lessons ÷ total lessons in the selected modules; the next unfinished lesson powers the **Continue** button.
+- When every lesson is complete the UI offers a demo completion certificate.
 
-`src/data/paths.ts` defines a pathway for each assessed skill. Every pathway has modules tagged
-**Beginner**, **Intermediate** or **Advanced**, and each module has lessons with an estimated duration.
+Example paths: Tailoring (machine safety → measurements → seams → fitting → finishing → costing → portfolio), Agriculture (soil → seeds → crop planning → compost → pests → irrigation → field project), Electrical (safety → components → circuits → testing → standards → handover → assessed project), Graphic Design, Computer Basics, Web Development, Data Analytics and Spoken English.
 
-`pathFor(skillId, level)` builds the pathway:
+## Skill-to-opportunity matching
 
-| Assessment level | Modules included |
-| --- | --- |
-| Beginner | All modules (foundation upward) |
-| Intermediate | Intermediate + Advanced modules |
-| Advanced | Advanced modules only |
+`GET /api/matching/:jobId` and the job detail page compare the learner's profile skills and interests with the skills a role asks for:
 
-Starting a pathway enrolls the learner in it. Lesson completion is stored as `m{module}l{lesson}`
-keys, so progress, the next unfinished lesson and the completion percentage can be calculated at any
-time. The same logic drives the "Continue learning" panel, My Learning page and course progress bars.
+- **Matched skills** — required skills the learner already lists (case-insensitive, partial match allowed).
+- **Missing skills** — the rest.
+- **Match percentage** — `round(matched ÷ required × 100)`.
+- **Recommended courses** — catalogue courses that teach a missing skill, ranked by overlap.
+- **Suggested path** — the learning path linked to the role.
 
----
+The percentage is always labelled **indicative**, not a hiring prediction.
 
-## 💼 Employment & Internship Discovery
+Example: Data Analyst requires Excel, SQL, Python and Data Visualization. A learner with Excel and Python sees Excel and Python as matched, SQL and Data Visualization as missing, 50% match, and SQL and Data Visualization courses.
 
-- 17 demo jobs and 6 demo internships across local employers.
-- Filters: job/internship, category, district, qualification, experience, employment type, work mode
-  and salary band.
-- Local roles are ranked first, then by salary.
-- Recommendation score for the employment dashboard:
-  - +4 for an interest/category match,
-  - +2 for the same district, +1 for the same area/locality or state,
-  - +3 when the learner already lists one of the job's required skills,
-  - +0.5 for internships.
-- Remote roles remain visible when a district filter is active.
-- Applications can be submitted with a short note and tracked through the statuses **Submitted →
-  Under Review → Shortlisted → Selected / Rejected**.
-
----
-
-## 🔗 Career-to-Course Connection
-
-Each career in `src/data/careers.ts` stores `relatedCourseIds` and a `skillId`. The career detail page
-turns that relationship into an actionable path:
-
-1. Explore the role — demand, salary range, qualifications, responsibilities and growth.
-2. See the required skills and tools.
-3. Take the matching assessment to find the starting level.
-4. Open the related courses or start the generated learning pathway.
-5. Search live opportunities for that role category.
-
-This closes the loop between **learning** and **earning** without duplicating content.
-
----
-
-## 🧭 User Flow
-
-```text
-Landing page
-   │
-   ├── Browse courses / jobs / careers as a guest
-   │
-   └── Create account  →  Country → State/UT → District → City/Town/Village
-                             │
-                             ▼
-                    Skill Development Dashboard
-                     ├── Search & filter courses
-                     ├── Take a skill assessment
-                     │      └── Level + strengths + improvements
-                     ├── Start a personalised learning path
-                     ├── Tick off lessons → progress updates
-                     └── Save / compare courses
-                             │
-                             ▼
-                    Employment Dashboard
-                     ├── Local jobs & internships
-                     ├── Career explorer → courses behind the role
-                     ├── Save opportunities
-                     └── Apply → track application status
-                             │
-                             ▼
-                    Profile (location, skills, interests)
-                     └── Feeds both portals' recommendations
-```
-
----
-
-## 🛠️ Technology Stack
+## Technology stack
 
 | Layer | Technology |
 | --- | --- |
-| UI library | **React 18.3** (function components and hooks) |
-| Language | **TypeScript 5.6** (strict checking via `tsc --noEmit`) |
-| Build tool | **Vite 5.4** with `@vitejs/plugin-react` |
-| Styling | Plain CSS with custom properties (no UI framework) |
-| Routing | Lightweight custom hash router (`src/lib/router.ts`) |
-| State | React Context + `useReducer`-style store in `src/lib/store.tsx` |
-| Persistence | Browser `localStorage` (demo database) |
-| Icons | Hand-built inline SVG icon set (`src/components/Icons.tsx`) |
-| Typography | Fraunces (display) and Inter (body) via Google Fonts |
-| Package manager | **Bun** (a `bun.lock` is committed); npm and pnpm also work |
-| PWA | Web app manifest, generated service worker, install prompt and splash screen (`vite.config.ts`, `pwa/`, `public/`, `src/lib/pwa.ts`) |
+| UI | **React 18.3** function components and hooks |
+| Language | **TypeScript 5.6**, strict, `tsc --noEmit` in the build |
+| Build | **Vite 5.4** with `@vitejs/plugin-react` |
+| Styling | Plain CSS with custom properties; no UI framework |
+| Routing | Lightweight hash router (`src/lib/router.ts`) |
+| API | **Express 5** on **Bun 1.4** (`server/`) |
+| Database | **SQLite** through `bun:sqlite` for the running app; **PostgreSQL 14+** DDL included in `server/db/schema.postgres.sql` |
+| Persistence layer | Hand-written SQL with foreign keys, unique constraints and indexes (no ORM) |
+| Authentication | `Bun.password` (argon2id) + opaque session tokens in HttpOnly cookies |
+| Icons | Hand-built inline SVG set |
+| Fonts | Fraunces (display) and Inter (body) via Google Fonts; Noto fallbacks for Indian scripts |
+| Package manager | Bun (`bun.lock` committed); npm also works |
 
-There is **no backend server, paid API, authentication provider or external database** in this demo,
-so there are no secret keys to leak.
+**Why SQLite locally:** the project must run on a student laptop with no database service. The schema is written once and provided in both dialects. The SQL layer is isolated in `server/db.ts`, so a PostgreSQL deployment swaps that file and keeps every route unchanged.
 
----
+## Architecture
 
-## 📁 Project Folder Structure
+```text
+Browser (React SPA, hash routing)
+   │  fetch /api/... , credentials: include, HttpOnly cookie
+   ▼
+Express API (server/index.ts)
+   ├── routes/auth.ts        register, login, logout, me, language, reset
+   ├── routes/catalog.ts     bootstrap, locations, courses, careers, translations
+   ├── routes/learning.ts    assessments, paths, enrolment, progress, saved
+   ├── routes/employment.ts  jobs, applications, matching, entrepreneurship
+   └── routes/admin.ts       statistics, CRUD, imports, translations, export
+   │
+   ▼
+SQLite (server/data/connect.db)  ← same tables as schema.postgres.sql
+```
+
+- `GET /api/bootstrap` returns the session user, that user's learner record and both catalogues in one request. Every mutation returns the updated learner record, so the UI never guesses.
+- In production the API also serves the built `dist/` under `/CONNECT/`, so cookies and API calls stay same-origin.
+- Vite dev proxies `/api` to `http://127.0.0.1:8787` (see `vite.config.ts`).
+- If the API is unreachable (for example the GitHub Pages build), the app switches to the labelled browser demo database and shows a **Demo mode** badge. The interface stays usable; no fake success is shown for server actions.
+
+## Database structure
+
+SQLite DDL: `server/db/schema.sql`. PostgreSQL DDL: `server/db/schema.postgres.sql`. Seed: `server/seed.ts`.
+
+| Table | Purpose | Key relationships |
+| --- | --- | --- |
+| `roles` | learner, admin | ← `users.role_id` |
+| `languages`, `translations` | UI catalogue per language | `translations.language → languages.code` |
+| `states`, `districts`, `cities` | Indian location dataset | district → state, city → district |
+| `categories`, `providers` | catalogue reference data | used by courses |
+| `users` | account, location, education, language, role | `role_id`; email unique |
+| `user_skills`, `user_interests` | profile lists | cascade on user delete |
+| `courses` | filterable columns + full `payload` JSON | indexed on state/district, category, fee |
+| `learning_paths`, `path_modules`, `path_lessons` | learning pathways | module → path, lesson → module |
+| `enrollments` | course or path enrolment per user | unique (user, type, ref) |
+| `lesson_progress` | completed lessons | PK (enrolment, module, lesson) |
+| `saved_courses`, `viewed_courses`, `saved_opportunities` | shortlists and history | cascade on user delete |
+| `assessments`, `assessment_questions` | question bank with answer key | question → assessment |
+| `assessment_results` | scores, level, strengths, improvements | indexed on (user, taken_at) |
+| `jobs` | filterable columns + full `payload` JSON | indexed on state/district, category, kind |
+| `organizations` | employers | names unique |
+| `applications` | status, note, date | unique (user, opportunity) |
+| `careers` | career explorer payload | — |
+| `local_skills` | local skill directory: description, importance, materials, tools, duration, level, and the `states` where the trade is common | indexed on category; seeded with 48 trades on every start |
+| `learning_resources` | tutorials, documentation, practice, video courses, government training and certification links with source and update date | indexed on category and topic; 47 seeded resources |
+| `dataset_imports` | import history: dataset, format, source, totals, duplicates and errors | indexed on created_at |
+| `entrepreneurship_resources` | official scheme references | — |
+| `sessions` | hashed session tokens with expiry | session → user |
+| `password_resets` | hashed reset tokens with expiry and used flag | reset → user |
+
+Indexes exist on every foreign key used for filtering. Every write is validated on the server.
+
+## Folder structure
 
 ```text
 connect/
-├── index.html                  # App shell HTML, fonts, PWA manifest, iOS meta and launch images
-├── package.json                # Scripts and dependencies
-├── bun.lock                    # Locked dependency versions (Bun)
-├── tsconfig.json               # TypeScript configuration
-├── vite.config.ts              # Vite + React plugin + service-worker build step
-├── .env.example                # Documented environment variables (no secrets)
-├── .gitignore                  # Ignores node_modules, dist, .env, logs, caches
-├── README.md
-├── pwa/
-│   └── service-worker.js       # Service worker template (build injects version + precache list)
+├── index.html
+├── package.json, bun.lock, tsconfig.json
+├── vite.config.ts                  # base path, /api proxy, service-worker plugin
+├── .env.example, .gitignore
+├── .github/workflows/deploy.yml    # static preview to GitHub Pages
+├── pwa/service-worker.js           # template, precache list injected at build
+├── public/                         # manifest, icons, splash images, _headers
 ├── scripts/
-│   └── generate-icons.py       # Dependency-free icon and splash-image generator
-├── public/
-│   ├── manifest.webmanifest    # Web app manifest (standalone, icons, shortcuts)
-│   ├── _headers                # PWA caching/content-type rules for Netlify & Cloudflare Pages
-│   ├── icons/                  # 192/512/maskable PNGs, Apple touch icon, SVG source
-│   └── splash/                 # iOS apple-touch-startup-image PNGs
+│   ├── dev.ts                      # runs API + Vite together
+│   ├── api-test.ts                 # 44 end-to-end API checks
+│   ├── import-job-datasets.ts      # rebuilds the LinkedIn/Indeed sample opportunity files
+│   └── generate-icons.py
+├── server/
+│   ├── index.ts                    # Express app, static build, error handler
+│   ├── db.ts                       # SQLite connection and query helpers
+│   ├── auth.ts                     # hashing, sessions, guards, rate limit
+│   ├── http.ts                     # validation helpers, errors
+│   ├── serialize.ts                # API shapes, learner record, skill match
+│   ├── seed.ts                     # idempotent seed from src/data
+│   ├── resources.ts                # entrepreneurship references
+│   ├── routes/                     # auth, catalog, learning, employment, admin
+│   ├── db/schema.sql
+│   └── db/schema.postgres.sql
 └── src/
-    ├── main.tsx                # React root, AppProvider, splash screen, PWA bootstrapping
-    ├── App.tsx                 # Route table + app shell / marketing chrome switch
-    ├── styles.css              # Imports the CSS layers in order
-    ├── base.css                # Design tokens, typography, buttons, forms, header, footer
-    ├── pages.css               # Page-level components (hero, cards, dashboard, auth, picker)
-    ├── portal.css              # Portal-specific UI (dashboards, learning, jobs, admin…)
-    ├── responsive.css          # Shared responsive rules
-    ├── app.css                 # Application shell (sidebar, topbar, bottom nav, loading)
-    ├── pwa.css                 # Splash screen, install UI, safe-area and standalone styles
-    ├── components/
-    │   ├── AppShell.tsx        # Sidebar, topbar, notifications, profile menu, mobile nav
-    │   ├── InstallApp.tsx      # Install button, iOS/Android instructions dialog
-    │   ├── SplashScreen.tsx    # Animated branded splash on cold start
-    │   ├── Chrome.tsx          # Marketing header, footer and CTA band
-    │   ├── CourseCard.tsx      # Reusable course card
-    │   ├── JobCard.tsx         # Reusable opportunity card
-    │   ├── LocationPicker.tsx  # Searchable cascading India location picker
-    │   ├── Skeletons.tsx       # Dashboard skeleton + initial-loading hook
-    │   ├── Toasts.tsx          # Toast notifications
-    │   └── Icons.tsx           # Inline SVG icon set + category icons
-    ├── data/
-    │   ├── courses.ts          # Courses, categories, modules, districts, helpers
-    │   ├── jobs.ts             # Jobs and internships + filter options
-    │   ├── assessment.ts       # Assessments, scoring and level classification
-    │   ├── paths.ts            # Learning pathways and level filtering
-    │   ├── careers.ts          # Career explorer data + related courses
-    │   └── locations.ts        # 28 states, 8 UTs, 783 districts, towns and validators
+    ├── main.tsx, App.tsx, styles.css, *.css
+    ├── components/                 # AppShell, cards, picker, install UI, language select
+    ├── data/                       # courses, jobs, assessments, paths, careers, locations
+    ├── i18n/translations.ts        # 8 languages, shared with the seed
     ├── lib/
-    │   ├── store.tsx           # App context, demo database, auth, enrolment, applications
-    │   ├── pwa.ts              # Install prompt capture, standalone detection, SW registration
-    │   ├── learning.ts         # Learning helpers shared by pages
-    │   ├── router.ts           # Hash routing (useRoute, navigate, isActive)
-    │   ├── storage.ts          # Safe localStorage read/write
-    │   └── uid.ts              # ID generation
-    └── pages/
-        ├── Landing.tsx         # Public landing page
-        ├── Auth.tsx            # Login, registration and sign-in prompt
-        ├── SkillDashboard.tsx  # Skill Development dashboard
-        ├── Courses.tsx         # Course catalogue
-        ├── CourseDetail.tsx    # Course detail + syllabus + enrolment
-        ├── Assessment.tsx      # Assessment list, quiz and results
-        ├── Learning.tsx        # My Learning workspace
-        ├── Employment.tsx      # Employment dashboard
-        ├── Jobs.tsx            # Jobs & internships catalogue
-        ├── JobDetail.tsx       # Job detail + apply flow
-        ├── Careers.tsx         # Career explorer
-        ├── CareerDetail.tsx    # Career detail + related courses
-        ├── Applications.tsx    # Application tracker
-        ├── Profile.tsx         # Profile & location editing
-        └── Admin.tsx           # Admin console
+    │   ├── api.ts                  # fetch client and /api/health probe
+    │   ├── appTypes.ts             # shared types, context, progress helpers
+    │   ├── store.tsx               # chooses server or browser data layer
+    │   ├── remote.tsx              # API-backed provider
+    │   ├── localStore.tsx          # browser demo provider
+    │   ├── i18n.tsx, pwa.ts, router.ts, storage.ts, learning.ts, uid.ts
+    └── pages/                      # landing, auth, dashboards, catalogue, jobs, admin
 ```
 
----
+## Dataset sources and attribution
 
-## ⚙️ Installation & Setup
+| Data | Source | Status |
+| --- | --- | --- |
+| States, union territories, districts, cities | Census of India (<https://censusindia.gov.in/>) and the Open Government Data Platform (<https://www.data.gov.in/>) structure | Curated in `src/data/locations.ts`; every state/UT and district is real. City lists are a starter set, not a full Census town list. |
+| Skill categories and course outlines | NSDC (<https://nsdcindia.org/>), Directorate General of Training (<https://dgt.gov.in/>), Skill India Digital (<https://www.skillindiadigital.gov.in/>) sector names | Used as terminology and curriculum structure. |
+| Courses, providers, jobs, employers, learners | **Labelled demonstration data written for this project** | Not real listings, not verified providers. |
+| LinkedIn sample opportunities (56 listings) | LinkedIn Jobs Dataset for India (Kaggle, `michellemiranda/linkedin-jobs-dataset-for-india`), a public sample of LinkedIn job postings | Titles, employers, cities, dates and descriptions come from the dataset. Cities are matched to real districts in `locations.ts`; salary is "Not disclosed" because the source has no pay field. Sample listings, not live vacancies; no apply URL existed in the source. |
+| Indeed sample opportunities (14 listings) | Indeed India job listing samples (Kaggle, `promptcloud/indeed-india-job-listing-dataset` and `promptcloud/indeed-job-listing-india`) | Titles, employers, cities, dates and descriptions come from the samples; original posting links where provided. Sample listings, not live vacancies. |
+| Learning resources | MDN, freeCodeCamp, Python, Java, React, Node.js, PostgreSQL, pandas, NPTEL, SWAYAM, Skill India Digital, NCS, DGT, NSDC, ICAR, FSSAI, NDDB, MNRE, Udyam, MUDRA and other official or established sites | Real public links with source name and update date; CONNECT does not host or endorse them. |
+| Assessment questions | Original questions written for this project | — |
+| Entrepreneurship schemes | Official Government of India portals (Udyam, MUDRA, PMEGP, Stand-Up India, Startup India, MSME, GeM, ONDC, NCS, Skill India Digital) | Links and summaries only; no invented amounts, deadlines or approvals. |
+| Education levels | NCERT / UDISE categories (<https://ncert.nic.in/>) | Used for the education dropdown. |
 
-### Prerequisites
+Official National Career Service, Skill India Digital and data.gov.in APIs are **not** called at runtime. The data layer is shaped so an API import can be added: the admin import endpoint already validates and stores external records with a `source` column and `updated_at`.
 
-- **Node.js 18+** (20 LTS recommended) **or** **Bun 1.1+**
-- A modern browser (Chrome, Edge, Firefox, Safari)
-- Git, if you plan to push the project to GitHub
+## Installation
 
-### 1. Clone or download
+### Requirements
+
+- **Bun 1.1+** (used by this project) **or** Node.js 20+ with npm
+- Git
+- Optional: PostgreSQL 14+ for a PostgreSQL deployment
 
 ```bash
-git clone https://github.com/<your-username>/connect.git
-cd connect
-```
-
-If you have not created the repository yet, see [Push to GitHub](#1-push-the-project-to-github).
-
-### 2. Install dependencies
-
-With Bun (matches the committed lockfile):
-
-```bash
+git clone https://github.com/bindhubvijaya2007-collab/CONNECT.git
+cd CONNECT
 bun install
 ```
 
-With npm:
+## Environment variables
 
-```bash
-npm install
-```
+Copy `.env.example` to `.env` only if you need to change a default. None are required locally.
 
-### 3. Start the app
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `API_PORT` | `8787` | API port (wins over `PORT` locally) |
+| `PORT` | — | Port used by hosting providers |
+| `NODE_ENV` | — | `production` adds `Secure` to the session cookie |
+| `CORS_ORIGIN` | — | Comma-separated origins, only for a separately hosted UI |
+| `DATABASE_FILE` | `server/data/connect.db` | SQLite file path |
+| `DATABASE_URL` | — | PostgreSQL connection string for a PostgreSQL build |
+| `VITE_API_BASE_URL` | — | API origin for a separately hosted frontend |
+| `EXPOSE_RESET_TOKEN` | `false` | Local demo only: return the reset token in the API response |
+| `SMTP_*`, `MAIL_FROM` | — | Reserved for password-reset email delivery |
+
+Never put a secret in a `VITE_` variable: Vite bundles it into the browser.
+
+## Running the application
+
+### Both servers in one command
 
 ```bash
 bun run dev
 ```
 
-The terminal prints the local URL, normally **http://127.0.0.1:5173**. Open it in your browser.
+- API → <http://127.0.0.1:8787/api/health>
+- App → <http://127.0.0.1:5173>
 
-> No environment variables or API keys are required for the demo. If you choose to add optional
-> values, copy `.env.example` to `.env` first.
+`bun run dev` starts the API and Vite together (`scripts/dev.ts`); Vite proxies `/api`.
 
-### Available scripts
+### Separate terminals
 
-| Command | What it does |
+```bash
+bun run dev:server    # Express API with watch mode
+bun run dev:web       # Vite dev server
+```
+
+### Production build served by the API
+
+```bash
+bun run build
+bun run start
+# open http://127.0.0.1:8787/CONNECT/
+```
+
+| Script | What it does |
 | --- | --- |
-| `bun run dev` | Start the Vite dev server on `127.0.0.1:5173` with hot reload |
-| `bun run build` | Type-check with `tsc --noEmit`, then build to `dist/` |
-| `bun run preview` | Serve the production build locally on `127.0.0.1:4173` |
-
-All three commands also work with `npm run …` or `pnpm …`.
+| `bun run dev` | API + Vite with hot reload |
+| `bun run dev:server` | API only, watch mode |
+| `bun run dev:web` | Vite only |
+| `bun run build` | `tsc --noEmit` then `vite build` (writes `dist/` and `sw.js`) |
+| `bun run start` | Express API + built app on one origin |
+| `bun run preview` | Vite preview of `dist/` (no API) |
+| `bun run check` | Type-check the app **and** the server |
+| `bun run typecheck:server` | Server type-check only |
+| `bun run test:api` | 37 end-to-end API checks against a running API |
 
 ### Demo accounts
-
-The app seeds three learner accounts and one admin account into `localStorage` on first run:
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -472,467 +439,252 @@ The app seeds three learner accounts and one admin account into `localStorage` o
 | Learner | `priya@connect.app` | `connect123` |
 | Admin | `admin@connect.app` | `admin123` |
 
-These are **demo credentials only**. They exist so the project can be demonstrated without a backend.
-To start fresh, clear the site's local storage (`connect.db.v2` and `connect.session.v2`).
+These are seed accounts for demonstration. Passwords are hashed at seed time.
 
----
+## Database setup
 
-## 🏃 Running the Application Locally
+### SQLite (default, nothing to install)
 
-1. Install dependencies once (`bun install`).
-2. Run `bun run dev`.
-3. Open `http://127.0.0.1:5173`.
-4. Sign in with a demo account or create a new one.
-5. To verify a production build, run:
+The API creates `server/data/connect.db` on first start, applies `server/db/schema.sql`, and seeds reference data, catalogue data, demo users and demo learner records once. Delete `server/data/` to reset.
 
 ```bash
-bun run build
-bun run preview
+rm -rf server/data
+bun run dev:server
 ```
 
-The typical route map:
+### PostgreSQL
 
-| Route | Page |
-| --- | --- |
-| `#/` | Landing page |
-| `#/skills` or `#/dashboard` | Skill Development dashboard |
-| `#/courses` / `#/courses/:id` | Catalogue / course detail |
-| `#/assessment` | Assessments, quiz and results |
-| `#/learning` | My Learning |
-| `#/employment` | Employment dashboard |
-| `#/jobs` / `#/jobs/:id` | Jobs & internships / detail |
-| `#/careers` / `#/careers/:id` | Career explorer / detail |
-| `#/applications` | My applications |
-| `#/profile` | Profile |
-| `#/admin` | Admin console (admin role only) |
-| `#/login`, `#/register` | Auth pages |
+```bash
+createdb connect
+psql connect -f server/db/schema.postgres.sql
+```
 
-Because routes are hash-based, **no server rewrite rules are needed** when hosting.
+Then run the same seed logic against PostgreSQL. The tables, keys and indexes match; `server/db.ts` is the only file that must change (swap `bun:sqlite` for a PostgreSQL driver such as `postgres`). The routes use the helpers in that file only.
 
----
+## API documentation
 
-## 🔐 Environment Variables & Configuration
+Base URL: `/api`. Authentication uses the `connect_session` HttpOnly cookie. JSON in, JSON out.
 
-The demo has **no required environment variables**. `.env.example` documents this and lists optional
-public values.
+### Authentication and profile
 
-| Variable | Required | Purpose |
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| `POST` | `/auth/register` | public | Create an account. Validates name, email, phone, password (8+), India, state → district → city, education, interests, skills, language. |
+| `POST` | `/auth/login` | public | Sign in. Rate limited. Returns user and learner record. |
+| `POST` | `/auth/logout` | session | Delete the session row and clear the cookie. |
+| `GET` | `/auth/me` | any | Current user and learner record (or nulls). |
+| `PATCH` | `/auth/me` | session | Update name, phone, location, education, skills, interests, language. |
+| `PATCH` | `/auth/me/language` | session | Save the preferred language. |
+| `POST` | `/auth/forgot-password` | public | Create a hashed reset token (30 min). Email delivery needs SMTP. |
+| `POST` | `/auth/reset-password` | public | Consume a token and set a new password; revokes sessions. |
+
+### Bootstrap, locations and catalogue
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/health` | public | Service check used by the frontend. |
+| `GET` | `/bootstrap` | any | User, learner record, courses, opportunities, categories, providers, languages. Admin also gets users and all learner records. |
+| `GET` | `/locations/states` | public | 36 states/UTs with district counts. |
+| `GET` | `/locations/states/:state/districts` | public | Districts of a state. |
+| `GET` | `/locations/districts/:district/cities` | public | Cities and towns of a district. |
+| `GET` | `/courses` | public | Filters: `q`, `category`, `state`, `district`, `city`, `mode`, `level`, `fee=free\|paid`, `certificate`, `eligibility`, `maxWeeks`, `sort=local\|fee\|duration\|title`. |
+| `GET` | `/courses/recommended` | session | Local and interest-ranked courses. |
+| `GET` | `/courses/:id` | public | One course. |
+| `POST` | `/courses/:id/enroll` | session | Enrol in a course. |
+| `POST` | `/courses/:id/view` | any | Record a view in `viewed_courses`. |
+| `GET` | `/categories`, `/providers` | public | Reference lists. |
+| `GET` | `/skills?state=&district=&category=&q=` | public | Local skill directory with district/state/online course counts. |
+| `GET` | `/skills/:id` | public | One local skill with materials, tools and applications. |
+| `GET` | `/entrepreneurship` | public | Scheme and resource references with official links. |
+| `GET` | `/careers`, `/careers/:id` | public | Career explorer content. |
+| `GET` | `/languages` | public | Supported languages. |
+| `GET` | `/translations/:language` | public | UI catalogue for one language. |
+
+### Learning
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/assessments` | public | Assessment list with question counts. |
+| `GET` | `/assessments/:id` | public | Questions **without** the correct answers. |
+| `POST` | `/assessments/:id/submit` | session | Server-side scoring, level, strengths, improvements; stores the result. |
+| `GET` | `/paths`, `/paths/:id?level=` | public | Learning paths and level-filtered modules. |
+| `POST` | `/learning/paths` | session | Start or re-level a path. |
+| `POST` | `/learning/progress` | session | Toggle a lesson (`refType`, `refId`, `moduleIndex`, `lessonIndex`). |
+| `POST` | `/saved/courses/:id` | session | Toggle a saved course. |
+| `POST` | `/saved/jobs/:id` | session | Toggle a saved opportunity. |
+| `GET` | `/saved` | session | The learner record (saved lists, enrolments, results, applications). |
+
+### Employment
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/jobs` | public | Filters: `q`, `kind`, `category`, `district`, `workMode`, `employment`, `qualification`, `experience`, `skill`, `minSalary`. |
+| `GET` | `/jobs/:id` | any | One opportunity plus the viewer's skill match. |
+| `GET` | `/applications` | session | The learner's applications with opportunity details. |
+| `POST` | `/applications` | session | Apply (one per opportunity). |
+| `PATCH` | `/applications/:id` | session | Learner may withdraw (`Rejected`); other statuses are admin-only. |
+| `POST` | `/matching/:jobId` | session | Matched and missing skills, percentage, recommended courses, linked path. |
+| `GET` | `/schemes` | public | Scheme subset only. |
+
+### Admin (all require the `admin` role)
+
+| Method | Path | Purpose |
 | --- | --- | --- |
-| `VITE_APP_NAME` | No | Public display name used for branding/documentation |
-| `VITE_PUBLIC_APP_URL` | No | Public deployed URL, if you want to display it in the UI |
-| `VITE_API_BASE_URL` | No | Only if you replace `localStorage` with a REST backend |
+| `GET` | `/admin/stats` | Dashboard statistics. |
+| `GET` | `/admin/users` | Users with learner records. |
+| `PATCH` | `/admin/users/:id/role` | Change a role. |
+| `GET` | `/admin/applications` | All applications. |
+| `PATCH` | `/admin/applications/:userId/:applicationId` | Change an application status. |
+| `GET` | `/admin/results` | All assessment results. |
+| `POST` | `/admin/courses` | Create and publish a course. |
+| `PATCH` | `/admin/courses/:id/publish` | Publish or hide. |
+| `DELETE` | `/admin/courses/:id` | Delete. |
+| `POST` | `/admin/jobs` | Create and publish an opportunity. |
+| `PATCH` | `/admin/jobs/:id/publish` | Publish or hide. |
+| `DELETE` | `/admin/jobs/:id` | Delete. |
+| `POST` | `/admin/import` | Import courses or jobs from a JSON array or CSV text (max 500 rows, duplicates skipped). |
+| `GET` | `/admin/locations` | Flat state / district / city export. |
+| `GET` | `/admin/translations?language=hi` | Translation rows. |
+| `PATCH` | `/admin/translations/:id` | Edit one translation. |
+| `GET` | `/admin/export?type=courses\|jobs` | JSON download. |
 
-Rules to keep the repository safe:
+Errors use `{ "error": "message" }` with 400 (validation), 401 (no session), 403 (role), 404 (missing), 409 (duplicate), 429 (rate limit) or 500.
 
-- Only variables prefixed with `VITE_` are exposed to the browser. **Never** put a private key in a
-  `VITE_` variable.
-- Keep real secrets in `.env` (git-ignored) or in your hosting provider's environment settings.
-- `.env.example` contains placeholders only and is safe to commit.
-- This project contains no passwords, API keys or tokens in source code; the demo passwords above are
-  seeded sample data, not real credentials.
+## Testing
 
----
-
-## 🗄️ Database Structure & Functionality
-
-The demo uses a **browser localStorage database** so it runs without a server. It is managed by
-`src/lib/store.tsx` and stored under two keys:
-
-### Keys
-
-| Key | Contents |
-| --- | --- |
-| `connect.db.v2` | Users, learners, custom courses, custom jobs and hidden content |
-| `connect.session.v2` | The signed-in user's id |
-
-### Shape
-
-```ts
-type DB = {
-  users: User[]
-  learners: Record<string, LearnerData>
-  customCourses: Course[]
-  customJobs: Opportunity[]
-  hiddenCourses: string[]
-  hiddenJobs: string[]
-}
-
-type User = {
-  id: string
-  name: string
-  email: string
-  password: string        // demo only — see the security note below
-  phone: string
-  country?: string
-  state?: string
-  location: string        // city / town / village
-  district: string
-  education: string
-  skills: string[]
-  interests: string[]
-  role: 'learner' | 'admin'
-  createdAt: number
-}
-
-type LearnerData = {
-  enrollments: { refId: string; refType: 'course' | 'path'; level?: SkillLevel; startedAt: number; completed: string[] }[]
-  results: { skillId: string; score: number; total: number; pct: number; level: SkillLevel; strengths: string[]; improvements: string[]; takenAt: number }[]
-  savedCourses: string[]
-  savedJobs: string[]
-  viewed: string[]
-  applications: { id: string; opportunityId: string; appliedAt: number; status: ApplicationStatus; note: string }[]
-}
+```bash
+bun run check          # app + server type-check
+bun run dev:server     # terminal A
+bun run test:api       # terminal B — 37 checks
 ```
 
-### Behaviour
+`scripts/api-test.ts` verifies: health, 36 states/UTs, Kerala districts and cities, demo login and cookie, bootstrap contents, learner/admin visibility, course filters, assessment questions without answers, server scoring and level bands, stored results, enrolment, lesson progress, saved courses, applications and duplicate refusal, skill matching, admin rejection for learners, Hindi translations, logout, registration, saved language, a district outside the selected state being rejected, admin login, statistics, admin course creation and dataset import.
 
-- Seed data is created on first load if the database key is absent.
-- Every mutation writes the whole database back with `saveJSON`, so a refresh keeps your state.
-- Search, filters, scoring and recommendations are computed in memory from the catalogue.
-- Admin publishing hides/unhides seed items and adds custom courses/jobs to the same catalogue.
-- `loadJSON`/`saveJSON` fail softly, so private-mode browsers still work for the session.
+Manual checks (after `bun run build && bun run start`, open `http://127.0.0.1:8787/CONNECT/`):
 
-> **Security note:** the demo stores demo passwords in `localStorage` because there is no backend.
-> This is acceptable for a college demonstration but is **not** production authentication. Before
-> using real accounts, replace this layer with a server-side auth provider and hashed passwords.
+1. Sign in as `arya@connect.app` — the dashboard shows 3 enrolments, saved courses and the saved assessment.
+2. Open **Course catalogue**, filter by district and fee, enrol, then confirm the course appears in **My learning**.
+3. Take the Tailoring assessment; the result page shows the server score and level.
+4. Open **My learning**, tick a lesson, reload — the progress is unchanged after refresh because it is in the database.
+5. Open **Jobs**, view a role, check the skill match, apply, then track it under **My applications**.
+6. Change the language in the sidebar; the navigation and the page title change and stay after refresh.
+7. Sign in as `admin@connect.app` — the admin console lists users, applications and statistics.
+8. Stop the API, reload: the app shows **Demo mode** and keeps working from the browser database.
 
-### Moving to a real database
+## Screenshots
 
-The store exposes a small API (`register`, `login`, `enrollCourse`, `applyToOpportunity`,
-`updateProfile`, …). To use Supabase, Firebase or your own API:
+Add your own images to `docs/screenshots/` and replace the list below.
 
-1. Create the same tables (users, learners, enrollments, results, applications, courses, jobs).
-2. Replace the `loadDB`/`saveJSON` calls in `src/lib/store.tsx` with API calls.
-3. Keep the context's function signatures unchanged so pages need no edits.
-4. Put only the public API URL/anon key in `.env`; keep service-role keys on the server.
-
----
-
-## 🖼️ Screenshots
-
-Add your own screenshots to `docs/screenshots/` and replace the paths below.
-
-Create a `docs/screenshots/` folder and drop your images in, then replace each code block below with
-an image reference (remove the backticks).
-
-| Screen | Markdown to paste |
+| Screen | File to add |
 | --- | --- |
-| Skill Development dashboard (desktop) | `` ![Skill dashboard](docs/screenshots/skill-dashboard.png) `` |
-| Employment dashboard (desktop) | `` ![Employment dashboard](docs/screenshots/employment-dashboard.png) `` |
-| Course catalogue & filters | `` ![Course catalogue](docs/screenshots/courses.png) `` |
-| Skill assessment result | `` ![Assessment result](docs/screenshots/assessment.png) `` |
-| Learning pathway progress | `` ![Learning path](docs/screenshots/learning.png) `` |
-| Jobs & internships | `` ![Jobs](docs/screenshots/jobs.png) `` |
-| Career explorer | `` ![Careers](docs/screenshots/careers.png) `` |
-| Mobile app view with bottom navigation | `` ![Mobile view](docs/screenshots/mobile.png) `` |
-| PWA splash screen / installed app | `` ![Splash screen](docs/screenshots/pwa-splash.png) `` |
+| Landing page with two portals | `docs/screenshots/landing.png` |
+| Skill dashboard | `docs/screenshots/skill-dashboard.png` |
+| Course catalogue and filters | `docs/screenshots/courses.png` |
+| Assessment result | `docs/screenshots/assessment.png` |
+| My Learning progress | `docs/screenshots/learning.png` |
+| Employment dashboard | `docs/screenshots/employment-dashboard.png` |
+| Skill match on a job | `docs/screenshots/skill-match.png` |
+| Admin console | `docs/screenshots/admin.png` |
+| Mobile view with bottom navigation | `docs/screenshots/mobile.png` |
 
-> Tip: take screenshots at 1440×900 for desktop and 390×844 for mobile, then commit them under
-> `docs/screenshots/`.
+Suggested sizes: 1440×900 desktop, 390×844 mobile.
 
----
+## Deployment
 
-## 🚀 Future Enhancements
+### Full stack (API + app, recommended)
 
-- Replace the localStorage layer with a real backend (Supabase/PostgreSQL or a REST API).
-- Server-side authentication with hashed passwords, email verification and password reset.
-- Real training-provider onboarding, course verification and centre geolocation.
-- Employer accounts for posting jobs, reviewing applications and shortlisting candidates.
-- Map view of nearby training centres and employers, with distance sorting.
-- SMS/email/WhatsApp notifications for deadlines, application updates and new local courses.
-- Certificates with verifiable IDs, plus downloadable PDF progress reports.
-- Regional-language UI (Hindi, Tamil, Telugu, Bengali, Kannada, Malayalam, Marathi…).
-- Push notifications for application updates and newly added local courses (the PWA shell is
-already offline-ready).
-- Analytics for skill demand gaps at district level.
-- Accessibility audit and full keyboard/screen-reader test pass.
-- Automated tests (unit tests for scoring/filters, Playwright for critical flows).
+The API serves the built app, so one service is enough.
 
----
+1. Push the repository to GitHub.
+2. Create a service on a host that runs Bun or Node (Render, Railway, Fly.io, a VPS).
+3. Build command `bun install && bun run build`; start command `bun run start`.
+4. Set `NODE_ENV=production`. Most hosts set `PORT` for you; the server honours it.
+5. For PostgreSQL: create the database, run `server/db/schema.postgres.sql`, set `DATABASE_URL`, and connect the PostgreSQL driver in `server/db.ts`.
+6. The app is then served at `https://<host>/CONNECT/`.
 
-## ⚠️ Limitations & Demo Data Disclaimer
+The session cookie is HttpOnly and `Secure` in production. If the UI is on another origin, set `CORS_ORIGIN` and `VITE_API_BASE_URL` and rebuild.
 
-- **All courses, jobs, employers, training centres, salaries and learner records are illustrative
-  demo data.** They are not live listings and should not be treated as real opportunities.
-- District names in the seeded course/job data are fictional (e.g. "Riverside", "Eastport"), while the
-  location picker uses real Indian states/districts. Online and remote items therefore still appear
-  for real locations; local matches rank first where they exist.
-- Authentication and the database are **client-side only**. Anyone with access to the browser can read
-  the stored demo data. Do not enter real personal information.
-- Passwords are stored in plain text in `localStorage` for demonstration purposes only.
-- Statuses, applications and notifications are simulated locally; no email or SMS is sent.
-- Notifications are generated from local activity, not from a push service.
-- The project is a college demonstration, not a production service.
+### Static preview (GitHub Pages, already configured)
 
----
+`vite.config.ts` sets `base: '/CONNECT/'` and `.github/workflows/deploy.yml` builds and publishes `dist/` on every push to `main`. In **Settings → Pages → Build and deployment**, the source must be **GitHub Actions**.
 
-## 👥 Team & Project Credits
+The Pages build has no API, so it runs in **Demo mode**: the interface works and data stays in the browser. To carry the API URL into that build, set the repository variable `VITE_API_BASE_URL` and pass it to the build step.
 
-> Replace the placeholders below with your own details before publishing.
+Other static hosts (Vercel, Netlify, Cloudflare Pages) work with build command `bun run build` and output directory `dist`; the same Demo mode applies. Change `base` if the site is not served from `/CONNECT/`.
+
+### Pushing to GitHub
+
+```bash
+git add .
+git commit -m "Add backend, database, API and multilingual interface"
+git push origin main
+```
+
+Check that `git status` shows no `node_modules/`, `dist/`, `.env` or `server/data/` — all are ignored.
+
+## Progressive Web App
+
+- Manifest: `public/manifest.webmanifest` (relative URLs, standalone display, app shortcuts).
+- Icons: 192/512, maskable 192/512, Apple touch icon and SVG in `public/icons/`.
+- Service worker: `pwa/service-worker.js` copied to `dist/sw.js` at build time, with the real hashed precache list and cache version injected by `vite.config.ts`.
+- Registration uses `import.meta.env.BASE_URL`, so it works under `/CONNECT/`.
+- Install button in the sidebar, profile menu, mobile sheet and landing page; iOS instructions dialog.
+- Branded splash screen (`src/components/SplashScreen.tsx`, `src/pwa.css`) and iOS startup images in `public/splash/`.
+- Navigations are network-first with a cached shell fallback. API responses are never precached; offline actions fail with a clear message rather than a fake success.
+
+Install on Android/desktop: open the HTTPS site → **Install app**. On iPhone/iPad: **Share → Add to Home Screen**.
+
+## Limitations and demo-data disclaimer
+
+- **Courses, providers, jobs, employers, salaries and learner records are illustrative demonstration data.** They are not live listings and are not verified.
+- Course and job districts use the project's demonstration district names (`Northfield`, `Riverside`, …), which are not real Indian districts. Real Indian states and districts drive the pickers; local matches therefore appear where demo items share a district, and online/remote items remain visible to everyone.
+- The running backend uses **SQLite**. The PostgreSQL schema is provided, but the PostgreSQL driver is not wired in `server/db.ts` yet.
+- Password-reset email is not sent: tokens are stored and the flow is ready for an SMTP provider.
+- Multilingual coverage is the application chrome (navigation, page titles, landing page, common actions). Long body copy and course descriptions remain in English and fall back cleanly.
+- The admin CSV import handles courses and jobs. Location records are seeded from the dataset and listed for export but are not imported from CSV.
+- The static GitHub Pages build has no API and runs in Demo mode with browser storage.
+- No push notifications, SMS, e-mail, payments or employer accounts.
+- Assessment and skill-match results are indicative educational signals, not certification or a hiring decision.
+
+## Future enhancements
+
+- Wire the PostgreSQL driver and run the same routes on a managed database.
+- Complete translations for page bodies, form labels and course descriptions; add a translation review screen.
+- A dedicated Local Skill Directory page with skill detail, materials, tools and trainer submissions.
+- Real training-provider and employer onboarding with verification.
+- SMTP email for password reset and application updates; SMS/WhatsApp notifications.
+- Push notifications for new local courses and application changes.
+- Map view of training centres and employers with distance sorting.
+- Verifiable certificate IDs and downloadable PDF progress reports.
+- Bulk location import from data.gov.in / Census releases, with a validation report.
+- Automated component tests (Vitest + Playwright) and an accessibility audit.
+
+## Team and credits
+
+> Replace the placeholder rows with your own details before submission.
 
 | Role | Name | Contact |
 | --- | --- | --- |
-| Project Lead / Developer | _Your Name_ | _your.email@example.com_ |
-| Frontend Developer | _Team member_ | _email_ |
-| UI/UX & Research | _Team member_ | _email_ |
-| Guide / Mentor | _Guide's name_ | _email_ |
+| Project lead and developer | _Your name_ | _your.email@example.com_ |
+| Frontend developer | _Team member_ | _email_ |
+| Backend and database | _Team member_ | _email_ |
+| UI/UX and research | _Team member_ | _email_ |
+| Guide / mentor | _Guide's name_ | _email_ |
 | Institution | _College / Department_ | — |
 
-**Acknowledgements:** the design uses the Fraunces and Inter typefaces (Google Fonts), and the
-interface icons are hand-built inline SVGs in the project.
+Acknowledgements: Fraunces and Inter typefaces (Google Fonts); terminology follows Skill India Digital, NSDC, DGT and the National Career Service; location structure follows Census of India and data.gov.in; scheme references point to the official Government of India portals listed in `server/resources.ts`.
 
----
+## License
 
-## 📄 License
+MIT License — Copyright (c) 2026 CONNECT project contributors.
 
-This project is released under the **MIT License**.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: the above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-```text
-MIT License
-
-Copyright (c) 2026 CONNECT project contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-You may also add a `LICENSE` file containing the same text.
-
----
-
-## 🌍 Deployment
-
-CONNECT is a **static single-page app**. `bun run build` produces a `dist/` folder that any static
-host can serve. Because routing uses URL hashes (`#/courses`), you do **not** need SPA rewrite rules.
-
-### 1. Push the project to GitHub
-
-A local Git repository may already be initialised. If not:
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial commit: CONNECT skill development and employment portal"
-```
-
-Then create an empty repository on GitHub (no README, no .gitignore) and connect it:
-
-```bash
-git remote add origin https://github.com/<your-username>/CONNECT.git
-git branch -M main
-git push -u origin main
-```
-
-Before pushing, confirm that `git status` does not show `node_modules/`, `dist/`, `.env` or `.tmp/`.
-They are already excluded by `.gitignore`.
-
-### 2. Deploy on Vercel (recommended)
-
-1. Sign in at [vercel.com](https://vercel.com) and choose **Add New → Project**.
-2. Import your GitHub repository.
-3. Framework preset: **Vite**. Build command: `npm run build` (or `bun run build`).
-   Output directory: `dist`.
-4. Add environment variables under **Settings → Environment Variables** (optional for this demo; see
-   `.env.example`).
-5. Click **Deploy**. Vercel provides a URL such as `https://connect-yourname.vercel.app`.
-6. Copy that URL into the **Live Application** section and badge at the top of this README.
-
-### 3. Deploy on Netlify
-
-1. **Add new site → Import an existing project**, choose GitHub and the repository.
-2. Build command: `npm run build`; publish directory: `dist`.
-3. Deploy and copy the generated URL.
-
-Or from the CLI:
-
-```bash
-npm install -g netlify-cli
-bun run build
-netlify deploy --prod --dir=dist
-```
-
-### 4. Deploy on Cloudflare Pages
-
-1. **Workers & Pages → Create → Pages → Connect to Git**.
-2. Framework preset: **Vite**; build command `npm run build`; output directory `dist`.
-3. Save and deploy.
-
-### 5. Deploy on GitHub Pages (free)
-
-This repository is already configured for GitHub Pages. `vite.config.ts` sets
-`base: '/CONNECT/'`, and `.github/workflows/deploy.yml` installs dependencies, builds the project and
-publishes `dist/` whenever `main` is updated.
-
-1. The repository is named `CONNECT`, so the site lives at
-   `https://<your-username>.github.io/CONNECT/`. If you rename the repository (or fork it under another
-   name), change `base` in `vite.config.ts` to `'/<new-repository-name>/'` and push again.
-2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow manually from the **Actions** tab →
-   *Deploy CONNECT to GitHub Pages* → **Run workflow**).
-4. The workflow's `deploy` job prints the published URL; it is also shown under **Settings → Pages**.
-5. First publish can take a minute. Subsequent builds keep the same URL.
-
-What the workflow does:
-
-| Step | Action |
-| --- | --- |
-| Checkout | `actions/checkout@v4` |
-| Toolchain | `oven-sh/setup-bun@v2` |
-| Install | `bun install --frozen-lockfile` |
-| Build | `bun run build` (`tsc --noEmit && vite build`) |
-| Package | `actions/upload-pages-artifact@v3` with `path: dist` |
-| Publish | `actions/deploy-pages@v4` with `pages: write` / `id-token: write` |
-
-Notes for Pages specifically:
-
-- Routing uses URL hashes, so no `404.html` or rewrite rules are required.
-- `dist/` and `node_modules/` stay out of Git (`.gitignore`); only sources and the workflow are committed.
-- The service worker is registered from `import.meta.env.BASE_URL` and its precache list is generated
-  with the same base, so installation and offline mode work under `/CONNECT/`.
-- GitHub Pages serves `sw.js` with a short cache lifetime and does not support custom headers, which is
-  fine: the worker checks for updates on every launch and each build bumps its cache version.
-- For a custom domain, add the domain in **Settings → Pages**, commit a `CNAME` file to `public/`, and
-  either keep `/CONNECT/` or switch `base` to `'/'` when the site is served from the domain root.
-
-### 6. Configure environment variables
-
-- This demo needs none. If you add optional `VITE_` values, set them in the hosting dashboard before
-  redeploying (Vite reads them at build time).
-- Never commit `.env` or put private keys in `VITE_` variables.
-- `.env.example` is the committed template; real values stay in the hosting provider.
-
-### 7. Connect the database
-
-The demo database lives in the visitor's browser (`localStorage`) — there is nothing to provision.
-To use a real database:
-
-1. Create a project on a backend provider (for example Supabase/PostgreSQL or Firebase).
-2. Create tables for users, learner data, enrollments, results, applications, courses and jobs.
-3. Replace the persistence calls in `src/lib/store.tsx` with API calls (keep the existing function
-   signatures so pages stay unchanged).
-4. Add only the public URL/anon key to the host's environment variables and keep service credentials
-   server-side.
-
-### 8. Obtain and add the deployed URL
-
-After the first successful deployment:
-
-1. Copy the production URL from the host dashboard.
-2. Replace `[Insert deployed website URL here]` under **Live Application**.
-3. Update the badge link next to the project title.
-4. Optionally set `VITE_PUBLIC_APP_URL` in the host's environment variables and redeploy.
-
-> Do not claim the application is deployed until the URL actually loads the app. This repository's
-> live link is intentionally a placeholder.
-
----
-
-## 📱 Progressive Web App (PWA)
-
-CONNECT is installable. The build ships a web app manifest, a generated service worker, professional
-app icons and a branded splash screen, so it launches full screen from a home screen on Android and
-iOS and keeps its shell available offline.
-
-### What is included
-
-| Piece | Where | What it does |
-| --- | --- | --- |
-| Web app manifest | `public/manifest.webmanifest` | Name, icons, `display: standalone`, theme/background colours and app shortcuts |
-| Icons | `public/icons/` | 192px and 512px, maskable 192/512, Apple touch icon and a scalable SVG |
-| Service worker | `pwa/service-worker.js` → `dist/sw.js` | Pre-caches the build, serves pages network-first with a cached/offline fallback |
-| Install button | `src/components/InstallApp.tsx` | Sidebar card, profile menu, mobile “More” sheet and a landing-page button |
-| Splash screen | `src/components/SplashScreen.tsx`, `src/pwa.css` | Animated branded splash on cold start, fading once the app mounts |
-| iOS launch images | `public/splash/` | `apple-touch-startup-image` PNGs for common iPhone and iPad sizes |
-| Registration | `src/lib/pwa.ts` | Captures `beforeinstallprompt`, detects standalone mode, registers the worker |
-
-### Install it
-
-**Android and desktop (Chrome, Edge, Brave)**
-
-1. Open the deployed site over **HTTPS** (or `http://localhost` / `127.0.0.1` while developing).
-2. Choose **Install app** in the sidebar, the landing-page button, or the install icon in the address
-   bar.
-3. Confirm — CONNECT opens in its own window and appears in your app list.
-
-**iPhone and iPad (Safari)**
-
-1. Open the site in Safari. iOS does not expose an install prompt to the page.
-2. Tap **Share → Add to Home Screen → Add**.
-3. CONNECT launches full screen from the home screen; the Install button explains these steps when
-   the browser cannot prompt directly.
-
-> Browsers only offer installation from a secure context. `vite dev` and `vite preview` on localhost
-> count as secure, and every hosting option above serves HTTPS automatically.
-
-### Offline behaviour
-
-- The first visit pre-caches the build: HTML, hashed JS/CSS, manifest, icons and splash images.
-- Navigations use network-first with the cached app shell as the fallback, so the app still opens
-  when the connection drops. Previously loaded screens and all `localStorage` data remain available.
-- Each build gets a new cache version and old caches are removed on activation.
-- `dev` intentionally does **not** register a service worker, so hot reload is unaffected. Test the
-  worker with `bun run build && bun run preview`.
-
-### Verify locally
-
-```bash
-bun run build
-bun run preview          # http://127.0.0.1:4173
-```
-
-1. Chrome DevTools → **Application → Manifest**: the name, icons and standalone display are detected.
-2. **Application → Service Workers**: `sw.js` is listed as *activated*.
-3. Click **Install app** (or the address-bar install icon) and confirm.
-4. Tick **Offline** under **Application → Service Workers** (or Network), reload, and the cached shell
-   still opens.
-5. DevTools → **Lighthouse → Progressive Web App** reports the app as installable.
-
-### Regenerate the icons and launch images
-
-The PNGs are produced from the same geometry as `public/icons/icon.svg` by a dependency-free script:
-
-```bash
-python scripts/generate-icons.py
-```
-
-### Hosting headers
-
-`public/_headers` is copied to `dist/` and tells Netlify and Cloudflare Pages to serve the manifest
-with the right content type, never HTTP-cache `sw.js`, and cache icons and splash images for a year.
-On Vercel, add the equivalent rules in `vercel.json`:
-
-```json
-{
-  "headers": [
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
-    { "source": "/manifest.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] }
-  ]
-}
-```
-
-If you host under a sub-path (for example GitHub Pages at `/CONNECT/`), set the same `base` in
-`vite.config.ts` — this project already uses `base: '/CONNECT/'`. The manifest uses relative URLs and
-the worker is registered with `import.meta.env.BASE_URL`, so installation keeps working from that
-sub-path. GitHub Pages ignores `public/_headers`; the other hosts read it.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ---
 
 <p align="center">
   <strong>CONNECT</strong> · Connect to Skills. Connect to Opportunities.<br />
-  Built as a college project with React, TypeScript and Vite.
+  React · TypeScript · Vite · Express · SQLite / PostgreSQL
 </p>

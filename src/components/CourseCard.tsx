@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import type { Course } from '../data/courses'
 import { useApp, progressOf } from '../lib/store'
 import { navigate } from '../lib/router'
 import { categoryIcon, Icon } from './Icons'
+import { CourseModal } from './CourseModal'
 
 export function courseHref(course: Course) {
   return `/courses/${course.id}`
@@ -13,6 +15,7 @@ function feeLabel(course: Course) {
 
 export function CourseCard({ course, compact = false }: { course: Course; compact?: boolean }) {
   const { learner, user, toggleSavedCourse, enrollmentFor, modulesFor, enrollCourse } = useApp()
+  const [quickOpen, setQuickOpen] = useState(false)
   const saved = learner.savedCourses.includes(course.id)
   const enrollment = enrollmentFor(course.id, 'course')
   const progress = enrollment ? progressOf(enrollment, modulesFor(enrollment)) : 0
@@ -26,7 +29,7 @@ export function CourseCard({ course, compact = false }: { course: Course; compac
       goToLogin()
       return
     }
-    enrollCourse(course.id)
+    void enrollCourse(course.id)
     navigate(`/learning?course=${course.id}`)
   }
 
@@ -59,7 +62,12 @@ export function CourseCard({ course, compact = false }: { course: Course; compac
 
       <ul className="course-facts">
         <li>
-          <Icon name="pin" size={14} /> {course.district} · {course.area}
+          <Icon name="pin" size={14} />{' '}
+          {course.district
+            ? `${course.district}${course.area && course.area !== course.district ? ` · ${course.area}` : ''}`
+            : course.mode === 'Online'
+              ? 'Online · available across India'
+              : 'Location not confirmed'}
         </li>
         <li>
           <Icon name="clock" size={14} /> {course.weeks} weeks
@@ -90,13 +98,15 @@ export function CourseCard({ course, compact = false }: { course: Course; compac
       )}
 
       <div className="card-actions">
-        <a className="btn btn-ghost btn-sm" href={`#${courseHref(course)}`}>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setQuickOpen(true)}>
           View details
-        </a>
+        </button>
         <button type="button" className="btn btn-primary btn-sm" onClick={handleEnrol}>
           {enrollment ? 'Continue' : 'Enrol'}
         </button>
       </div>
+
+      {quickOpen ? <CourseModal course={course} onClose={() => setQuickOpen(false)} /> : null}
     </article>
   )
 }

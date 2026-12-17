@@ -88,7 +88,12 @@ export function CourseDetailPage({ id }: { id: string }) {
                   <Icon name="clock" size={13} /> {course.weeks} weeks · {course.weeks * course.hoursPerWeek} hrs
                 </li>
                 <li className="chip">
-                  <Icon name="pin" size={13} /> {course.area}, {course.district}
+                  <Icon name="pin" size={13} />{' '}
+                  {course.district
+                    ? `${course.area}, ${course.district}`
+                    : course.mode === 'Online'
+                      ? 'Online · available across India'
+                      : 'Location not confirmed'}
                 </li>
                 <li className="chip">
                   <Icon name="award" size={13} /> {course.certificate ? 'Certificate' : 'No certificate'}

@@ -1,14 +1,17 @@
+import { useState } from 'react'
 import type { Opportunity } from '../data/jobs'
 import { useApp } from '../lib/store'
 import { navigate } from '../lib/router'
 import { Icon } from './Icons'
+import { JobModal } from './JobModal'
 
 export function jobHref(job: Opportunity) {
   return `/jobs/${job.id}`
 }
 
 export function JobCard({ job }: { job: Opportunity }) {
-  const { learner, user, toggleSavedJob, applyToOpportunity } = useApp()
+  const { learner, user, toggleSavedJob } = useApp()
+  const [quickOpen, setQuickOpen] = useState(false)
   const saved = learner.savedJobs.includes(job.id)
   const applied = learner.applications.find((a) => a.opportunityId === job.id)
 
@@ -25,7 +28,7 @@ export function JobCard({ job }: { job: Opportunity }) {
       navigate(`/login?next=${encodeURIComponent(jobHref(job))}`)
       return
     }
-    navigate(jobHref(job))
+    setQuickOpen(true)
   }
 
   return (
@@ -54,8 +57,10 @@ export function JobCard({ job }: { job: Opportunity }) {
 
       <ul className="job-facts">
         <li>
-          <Icon name="pin" size={14} /> {job.district}
-          {job.area && job.area !== job.district ? ` · ${job.area}` : ''}
+          <Icon name="pin" size={14} />{' '}
+          {job.district
+            ? `${job.district}${job.area && job.area !== job.district ? ` · ${job.area}` : ''}`
+            : 'Location not confirmed'}
         </li>
         <li>
           <Icon name={job.workMode === 'Remote' ? 'remote' : 'building'} size={14} /> {job.workMode}
@@ -82,9 +87,9 @@ export function JobCard({ job }: { job: Opportunity }) {
       </div>
 
       <div className="card-actions">
-        <a className="btn btn-ghost btn-sm" href={`#${jobHref(job)}`}>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setQuickOpen(true)}>
           View details
-        </a>
+        </button>
         {applied ? (
           <a className="btn btn-ghost btn-sm job-applied" href="#/applications">
             <Icon name="check" size={14} /> {applied.status}
@@ -96,6 +101,8 @@ export function JobCard({ job }: { job: Opportunity }) {
         )}
       </div>
       <p className="demo-flag">Demo listing for the CONNECT presentation</p>
+
+      {quickOpen ? <JobModal job={job} onClose={() => setQuickOpen(false)} /> : null}
     </article>
   )
 }

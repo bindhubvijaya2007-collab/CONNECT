@@ -5,6 +5,7 @@ import { useApp } from '../lib/store'
 import { SignInPrompt } from './Auth'
 import { Icon } from '../components/Icons'
 import { LocationPicker } from '../components/LocationPicker'
+import { LanguageSelect } from '../components/LanguageSelect'
 
 export function ProfilePage() {
   const { user, learner, updateProfile, courses } = useApp()
@@ -174,6 +175,13 @@ export function ProfilePage() {
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div className="profile-language">
+              <LanguageSelect />
+              <p className="field-hint">
+                Saved to your profile and kept after you sign out or refresh the page.
+              </p>
             </div>
 
             <div className="btn-row">

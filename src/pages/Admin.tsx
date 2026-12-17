@@ -1,74 +1,33 @@
 import { useState } from 'react'
-import {
-  CATEGORIES,
-  DISTRICTS,
-  ELIGIBILITY_OPTIONS,
-  PROVIDERS,
-  type Course,
-} from '../data/courses'
-import {
-  EXPERIENCE_LEVELS,
-  JOB_CATEGORIES,
-  QUALIFICATION_LEVELS,
-} from '../data/jobs'
+import { CATEGORIES, DISTRICTS, PROVIDERS, type Course } from '../data/courses'
+import type { Opportunity } from '../data/jobs'
 import {
   APPLICATION_STATUSES,
   progressOf,
   useApp,
   type ApplicationStatus,
-  type NewCourse,
-  type NewJob,
   type Role,
 } from '../lib/store'
 import { enrollmentModules, enrollmentTitle } from '../lib/learning'
 import { ASSESSMENTS } from '../data/assessment'
 import { SignInPrompt } from './Auth'
 import { Icon } from '../components/Icons'
+import { AdminCourseModal } from '../components/AdminCourseModal'
+import { AdminJobModal } from '../components/AdminJobModal'
+import { AdminDatasets } from './AdminDatasets'
 
-type Tab = 'overview' | 'courses' | 'jobs' | 'users' | 'enrolments' | 'applications' | 'assessments'
+type Tab = 'overview' | 'courses' | 'jobs' | 'datasets' | 'users' | 'enrolments' | 'applications' | 'assessments'
 
 const TABS: [Tab, string][] = [
   ['overview', 'Overview'],
   ['courses', 'Courses'],
   ['jobs', 'Jobs & internships'],
+  ['datasets', 'Datasets'],
   ['users', 'Users'],
   ['enrolments', 'Enrolments'],
   ['applications', 'Applications'],
   ['assessments', 'Assessments'],
 ]
-
-const emptyCourse: NewCourse = {
-  title: '',
-  category: CATEGORIES[0],
-  provider: PROVIDERS[0],
-  district: DISTRICTS[0].name,
-  area: DISTRICTS[0].areas[0],
-  mode: 'Offline',
-  fee: 0,
-  weeks: 8,
-  level: 'Beginner',
-  eligibility: 'No formal qualification',
-  summary: '',
-  skills: '',
-  topics: '',
-}
-
-const emptyJob: NewJob = {
-  title: '',
-  org: '',
-  kind: 'job',
-  category: JOB_CATEGORIES[0],
-  district: DISTRICTS[0].name,
-  workMode: 'On-site',
-  employment: 'Full-time',
-  salaryMin: 15000,
-  salaryLabel: '',
-  qualification: '12th pass',
-  experience: 'Fresher',
-  deadline: 'Open until filled',
-  summary: '',
-  skills: '',
-}
 
 export function AdminPage() {
   const {
@@ -79,19 +38,15 @@ export function AdminPage() {
     hiddenCourses,
     hiddenJobs,
     allLearners: learners,
-    addCourse,
     toggleCoursePublished,
-    addJob,
     toggleJobPublished,
     setUserRole,
     adminSetApplicationStatus,
     notify,
   } = useApp()
   const [tab, setTab] = useState<Tab>('overview')
-  const [courseForm, setCourseForm] = useState<NewCourse>(emptyCourse)
-  const [jobForm, setJobForm] = useState<NewJob>(emptyJob)
-  const [courseError, setCourseError] = useState('')
-  const [jobError, setJobError] = useState('')
+  const [courseModal, setCourseModal] = useState<{ open: boolean; course?: Course }>({ open: false })
+  const [jobModal, setJobModal] = useState<{ open: boolean; job?: Opportunity }>({ open: false })
 
   if (!user) {
     return (
@@ -168,40 +123,6 @@ export function AdminPage() {
     district: d.name,
     courses: catalogue.filter((c) => c.district === d.name && c.mode !== 'Online').length,
   }))
-
-  function submitCourse(e: React.FormEvent) {
-    e.preventDefault()
-    if (courseForm.title.trim().length < 4) {
-      setCourseError('Give the course a title of at least four characters.')
-      return
-    }
-    if (courseForm.summary.trim().length < 20) {
-      setCourseError('Add a summary of at least 20 characters.')
-      return
-    }
-    addCourse(courseForm)
-    setCourseForm(emptyCourse)
-    setCourseError('')
-  }
-
-  function submitJob(e: React.FormEvent) {
-    e.preventDefault()
-    if (jobForm.title.trim().length < 3) {
-      setJobError('Give the opportunity a title.')
-      return
-    }
-    if (jobForm.org.trim().length < 2) {
-      setJobError('Add the employer or organisation name.')
-      return
-    }
-    if (jobForm.summary.trim().length < 20) {
-      setJobError('Add a summary of at least 20 characters.')
-      return
-    }
-    addJob(jobForm)
-    setJobForm(emptyJob)
-    setJobError('')
-  }
 
   function changeUserRole(targetId: string, role: Role) {
     if (targetId === user!.id) {
@@ -282,6 +203,8 @@ export function AdminPage() {
             ))}
           </div>
 
+          {tab === 'datasets' ? <AdminDatasets /> : null}
+
           {tab === 'overview' ? (
             <div className="admin-overview">
               <div className="panel">
@@ -337,10 +260,18 @@ export function AdminPage() {
                 <div className="panel">
                   <h2 className="panel-title">Quick actions</h2>
                   <div className="quick-actions">
-                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTab('courses')}>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => setCourseModal({ open: true })}
+                    >
                       <Icon name="plus" size={14} /> Add a course
                     </button>
-                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTab('jobs')}>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => setJobModal({ open: true })}
+                    >
                       <Icon name="plus" size={14} /> Add a job
                     </button>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTab('applications')}>
@@ -368,12 +299,12 @@ export function AdminPage() {
                         <th>District</th>
                         <th>Fee</th>
                         <th>Visible</th>
+                        <th />
                       </tr>
                     </thead>
                     <tbody>
                       {catalogue.map((course) => {
-                        const visible =
-                          !hiddenCourses.includes(course.id) && course.published
+                        const visible = !hiddenCourses.includes(course.id) && course.published
                         return (
                           <tr key={course.id}>
                             <td>
@@ -399,6 +330,16 @@ export function AdminPage() {
                                 <span />
                               </button>
                             </td>
+                            <td>
+                              <button
+                                type="button"
+                                className="link-btn"
+                                onClick={() => setCourseModal({ open: true, course })}
+                                aria-label={`Edit ${course.title}`}
+                              >
+                                Edit
+                              </button>
+                            </td>
                           </tr>
                         )
                       })}
@@ -408,186 +349,24 @@ export function AdminPage() {
               </div>
 
               <div className="admin-side">
-                <form className="panel" onSubmit={submitCourse}>
-                  <h2 className="panel-title">Add a course</h2>
+                <div className="panel">
+                  <h2 className="panel-title">Course catalogue actions</h2>
                   <p className="side-copy">
-                    New courses are published immediately and appear in the public catalogue.
+                    Add a course or edit any record. Changes save to the database and the public
+                    catalogue updates at once.
                   </p>
-
-                  {courseError ? (
-                    <p className="form-error" role="alert">
-                      {courseError}
-                    </p>
-                  ) : null}
-
-                  <label className="field">
-                    <span>Course title</span>
-                    <input
-                      value={courseForm.title}
-                      onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })}
-                      placeholder="e.g. Bookkeeping for Small Shops"
-                      required
-                    />
-                  </label>
-
-                  <label className="field">
-                    <span>Category</span>
-                    <select
-                      value={courseForm.category}
-                      onChange={(e) => setCourseForm({ ...courseForm, category: e.target.value })}
-                    >
-                      {CATEGORIES.map((category) => (
-                        <option key={category}>{category}</option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <label className="field">
-                    <span>Provider</span>
-                    <select
-                      value={courseForm.provider}
-                      onChange={(e) => setCourseForm({ ...courseForm, provider: e.target.value })}
-                    >
-                      {PROVIDERS.map((provider) => (
-                        <option key={provider}>{provider}</option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <div className="field-pair">
-                    <label className="field">
-                      <span>District</span>
-                      <select
-                        value={courseForm.district}
-                        onChange={(e) => {
-                          const next = DISTRICTS.find((d) => d.name === e.target.value)
-                          setCourseForm({
-                            ...courseForm,
-                            district: e.target.value,
-                            area: next?.areas[0] ?? '',
-                          })
-                        }}
-                      >
-                        {DISTRICTS.map((d) => (
-                          <option key={d.name}>{d.name}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Area</span>
-                      <select
-                        value={courseForm.area}
-                        onChange={(e) => setCourseForm({ ...courseForm, area: e.target.value })}
-                      >
-                        {(DISTRICTS.find((d) => d.name === courseForm.district)?.areas ?? []).map((area) => (
-                          <option key={area}>{area}</option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-
-                  <div className="field-pair">
-                    <label className="field">
-                      <span>Mode</span>
-                      <select
-                        value={courseForm.mode}
-                        onChange={(e) =>
-                          setCourseForm({ ...courseForm, mode: e.target.value as Course['mode'] })
-                        }
-                      >
-                        <option>Offline</option>
-                        <option>Online</option>
-                        <option>Hybrid</option>
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Level</span>
-                      <select
-                        value={courseForm.level}
-                        onChange={(e) =>
-                          setCourseForm({ ...courseForm, level: e.target.value as Course['level'] })
-                        }
-                      >
-                        <option>Beginner</option>
-                        <option>Intermediate</option>
-                        <option>Advanced</option>
-                      </select>
-                    </label>
-                  </div>
-
-                  <div className="field-pair">
-                    <label className="field">
-                      <span>Weeks</span>
-                      <input
-                        type="number"
-                        min={1}
-                        max={52}
-                        value={courseForm.weeks}
-                        onChange={(e) =>
-                          setCourseForm({ ...courseForm, weeks: Number(e.target.value) })
-                        }
-                      />
-                    </label>
-                    <label className="field">
-                      <span>Fee (₹, 0 = free)</span>
-                      <input
-                        type="number"
-                        min={0}
-                        step={100}
-                        value={courseForm.fee}
-                        onChange={(e) =>
-                          setCourseForm({ ...courseForm, fee: Number(e.target.value) })
-                        }
-                      />
-                    </label>
-                  </div>
-
-                  <label className="field">
-                    <span>Eligibility</span>
-                    <select
-                      value={courseForm.eligibility}
-                      onChange={(e) => setCourseForm({ ...courseForm, eligibility: e.target.value })}
-                    >
-                      {ELIGIBILITY_OPTIONS.map((option) => (
-                        <option key={option}>{option}</option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <label className="field">
-                    <span>Summary</span>
-                    <textarea
-                      rows={3}
-                      value={courseForm.summary}
-                      onChange={(e) => setCourseForm({ ...courseForm, summary: e.target.value })}
-                      placeholder="What the learner will be able to do."
-                      required
-                    />
-                  </label>
-
-                  <label className="field">
-                    <span>Skills (comma separated)</span>
-                    <input
-                      value={courseForm.skills}
-                      onChange={(e) => setCourseForm({ ...courseForm, skills: e.target.value })}
-                      placeholder="Measurements, Machine stitching, Finishing"
-                    />
-                  </label>
-
-                  <label className="field">
-                    <span>Modules / topics (one per line)</span>
-                    <textarea
-                      rows={4}
-                      value={courseForm.topics}
-                      onChange={(e) => setCourseForm({ ...courseForm, topics: e.target.value })}
-                      placeholder={'Safety and tools\nCore technique\nGuided project'}
-                    />
-                  </label>
-
-                  <button type="submit" className="btn btn-primary btn-block">
-                    <Icon name="plus" size={16} /> Add course
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-block"
+                    onClick={() => setCourseModal({ open: true })}
+                  >
+                    <Icon name="plus" size={16} /> Add a course
                   </button>
-                </form>
+                  <p className="side-fine">
+                    {catalogue.length} courses · {localCourses} in-person ·{' '}
+                    {catalogue.filter((c) => c.mode === 'Online').length} online
+                  </p>
+                </div>
               </div>
             </div>
           ) : null}
@@ -608,6 +387,7 @@ export function AdminPage() {
                         <th>Type</th>
                         <th>District</th>
                         <th>Visible</th>
+                        <th />
                       </tr>
                     </thead>
                     <tbody>
@@ -636,6 +416,16 @@ export function AdminPage() {
                                 <span />
                               </button>
                             </td>
+                            <td>
+                              <button
+                                type="button"
+                                className="link-btn"
+                                onClick={() => setJobModal({ open: true, job })}
+                                aria-label={`Edit ${job.title}`}
+                              >
+                                Edit
+                              </button>
+                            </td>
                           </tr>
                         )
                       })}
@@ -645,191 +435,23 @@ export function AdminPage() {
               </div>
 
               <div className="admin-side">
-                <form className="panel" onSubmit={submitJob}>
-                  <h2 className="panel-title">Add an opportunity</h2>
+                <div className="panel">
+                  <h2 className="panel-title">Opportunity actions</h2>
                   <p className="side-copy">
-                    Demo listings are labelled as demo throughout the portal.
+                    Add a job or internship, or edit an existing listing. Demo listings stay
+                    labelled as demo throughout the portal.
                   </p>
-
-                  {jobError ? (
-                    <p className="form-error" role="alert">
-                      {jobError}
-                    </p>
-                  ) : null}
-
-                  <label className="field">
-                    <span>Job title</span>
-                    <input
-                      value={jobForm.title}
-                      onChange={(e) => setJobForm({ ...jobForm, title: e.target.value })}
-                      placeholder="e.g. Accounts Assistant"
-                      required
-                    />
-                  </label>
-
-                  <label className="field">
-                    <span>Organization</span>
-                    <input
-                      value={jobForm.org}
-                      onChange={(e) => setJobForm({ ...jobForm, org: e.target.value })}
-                      placeholder="Local employer name"
-                      required
-                    />
-                  </label>
-
-                  <div className="field-pair">
-                    <label className="field">
-                      <span>Kind</span>
-                      <select
-                        value={jobForm.kind}
-                        onChange={(e) =>
-                          setJobForm({
-                            ...jobForm,
-                            kind: e.target.value as NewJob['kind'],
-                            employment: e.target.value === 'internship' ? 'Internship' : 'Full-time',
-                          })
-                        }
-                      >
-                        <option value="job">Job</option>
-                        <option value="internship">Internship</option>
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Work mode</span>
-                      <select
-                        value={jobForm.workMode}
-                        onChange={(e) =>
-                          setJobForm({ ...jobForm, workMode: e.target.value as NewJob['workMode'] })
-                        }
-                      >
-                        <option>On-site</option>
-                        <option>Hybrid</option>
-                        <option>Remote</option>
-                      </select>
-                    </label>
-                  </div>
-
-                  <div className="field-pair">
-                    <label className="field">
-                      <span>Category</span>
-                      <select
-                        value={jobForm.category}
-                        onChange={(e) => setJobForm({ ...jobForm, category: e.target.value })}
-                      >
-                        {JOB_CATEGORIES.map((category) => (
-                          <option key={category}>{category}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>District</span>
-                      <select
-                        value={jobForm.district}
-                        onChange={(e) => setJobForm({ ...jobForm, district: e.target.value })}
-                      >
-                        {DISTRICTS.map((d) => (
-                          <option key={d.name}>{d.name}</option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-
-                  <div className="field-pair">
-                    <label className="field">
-                      <span>Employment type</span>
-                      <select
-                        value={jobForm.employment}
-                        onChange={(e) =>
-                          setJobForm({
-                            ...jobForm,
-                            employment: e.target.value as NewJob['employment'],
-                          })
-                        }
-                      >
-                        <option>Full-time</option>
-                        <option>Part-time</option>
-                        <option>Internship</option>
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Salary / stipend (₹ min)</span>
-                      <input
-                        type="number"
-                        min={0}
-                        step={500}
-                        value={jobForm.salaryMin}
-                        onChange={(e) =>
-                          setJobForm({ ...jobForm, salaryMin: Number(e.target.value) })
-                        }
-                      />
-                    </label>
-                  </div>
-
-                  <label className="field">
-                    <span>Salary label</span>
-                    <input
-                      value={jobForm.salaryLabel}
-                      onChange={(e) => setJobForm({ ...jobForm, salaryLabel: e.target.value })}
-                      placeholder="₹15,000–₹20,000 / month"
-                    />
-                  </label>
-
-                  <div className="field-pair">
-                    <label className="field">
-                      <span>Qualification</span>
-                      <select
-                        value={jobForm.qualification}
-                        onChange={(e) => setJobForm({ ...jobForm, qualification: e.target.value })}
-                      >
-                        {QUALIFICATION_LEVELS.map((option) => (
-                          <option key={option}>{option}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Experience</span>
-                      <select
-                        value={jobForm.experience}
-                        onChange={(e) => setJobForm({ ...jobForm, experience: e.target.value })}
-                      >
-                        {EXPERIENCE_LEVELS.map((option) => (
-                          <option key={option}>{option}</option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-
-                  <label className="field">
-                    <span>Application deadline</span>
-                    <input
-                      value={jobForm.deadline}
-                      onChange={(e) => setJobForm({ ...jobForm, deadline: e.target.value })}
-                    />
-                  </label>
-
-                  <label className="field">
-                    <span>Summary</span>
-                    <textarea
-                      rows={3}
-                      value={jobForm.summary}
-                      onChange={(e) => setJobForm({ ...jobForm, summary: e.target.value })}
-                      required
-                    />
-                  </label>
-
-                  <label className="field">
-                    <span>Skills (comma separated)</span>
-                    <input
-                      value={jobForm.skills}
-                      onChange={(e) => setJobForm({ ...jobForm, skills: e.target.value })}
-                      placeholder="Customer service, Billing"
-                    />
-                  </label>
-
-                  <button type="submit" className="btn btn-primary btn-block">
-                    <Icon name="plus" size={16} /> Add opportunity
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-block"
+                    onClick={() => setJobModal({ open: true })}
+                  >
+                    <Icon name="plus" size={16} /> Add an opportunity
                   </button>
-                </form>
+                  <p className="side-fine">
+                    {jobs.length} jobs · {internships.length} internships
+                  </p>
+                </div>
               </div>
             </div>
           ) : null}
@@ -1073,6 +695,13 @@ export function AdminPage() {
           ) : null}
         </div>
       </section>
+
+      {courseModal.open ? (
+        <AdminCourseModal course={courseModal.course} onClose={() => setCourseModal({ open: false })} />
+      ) : null}
+      {jobModal.open ? (
+        <AdminJobModal job={jobModal.job} onClose={() => setJobModal({ open: false })} />
+      ) : null}
     </>
   )
 }

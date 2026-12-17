@@ -10,6 +10,7 @@ export function JobDetailPage({ id }: { id: string }) {
   const [confirmed, setConfirmed] = useState(false)
   const [error, setError] = useState('')
   const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
 
   if (!job) {
     return (
@@ -42,14 +43,16 @@ export function JobDetailPage({ id }: { id: string }) {
     return true
   }
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (!requireUser()) return
     if (!confirmed) {
       setError('Confirm that this is a demo application before submitting.')
       return
     }
-    const result = applyToOpportunity(job!.id, note.trim())
+    setBusy(true)
+    const result = await applyToOpportunity(job!.id, note.trim())
+    setBusy(false)
     if (!result.ok) {
       setError(result.error ?? 'Could not submit the application.')
       return
@@ -88,7 +91,8 @@ export function JobDetailPage({ id }: { id: string }) {
                   <Icon name="building" size={13} /> {job.org}
                 </li>
                 <li className="chip">
-                  <Icon name="pin" size={13} /> {job.area}, {job.district}
+                  <Icon name="pin" size={13} />{' '}
+                  {job.district ? `${job.area}, ${job.district}` : 'Location not confirmed'}
                 </li>
                 <li className="chip">
                   <Icon name="remote" size={13} /> {job.workMode}
@@ -217,8 +221,8 @@ export function JobDetailPage({ id }: { id: string }) {
                       <span>I understand this is a demo application for the college presentation.</span>
                     </label>
                     <div className="btn-row">
-                      <button type="submit" className="btn btn-primary">
-                        Submit application
+                      <button type="submit" className="btn btn-primary" disabled={busy}>
+                        {busy ? 'Submitting…' : 'Submit application'}
                       </button>
                       <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>
                         Cancel
@@ -272,6 +276,22 @@ export function JobDetailPage({ id }: { id: string }) {
                     <dt>Deadline</dt>
                     <dd>{job.deadline}</dd>
                   </div>
+                  {job.source ? (
+                    <div>
+                      <dt>Source</dt>
+                      <dd>
+                        {job.source}
+                        {job.sourceUrl ? (
+                          <>
+                            {' · '}
+                            <a href={job.sourceUrl} target="_blank" rel="noreferrer noopener">
+                              Original posting
+                            </a>
+                          </>
+                        ) : null}
+                      </dd>
+                    </div>
+                  ) : null}
                 </dl>
               </div>
 

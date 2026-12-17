@@ -1,17 +1,12 @@
 import { useMemo, useState } from 'react'
-import {
-  CATEGORIES,
-  CATEGORY_GROUPS,
-  DISTRICTS,
-  ELIGIBILITY_OPTIONS,
-  courseSearchText,
-} from '../data/courses'
+import { CATEGORIES, CATEGORY_GROUPS, ELIGIBILITY_OPTIONS, courseSearchText } from '../data/courses'
+import { stateOfDistrict } from '../data/locations'
 import { useApp } from '../lib/store'
 import { useRoute } from '../lib/router'
 import { CourseCard } from '../components/CourseCard'
 import { Icon } from '../components/Icons'
 
-type Sort = 'local' | 'rating' | 'shortest' | 'cheapest'
+type Sort = 'local' | 'rating' | 'shortest' | 'cheapest' | 'newest' | 'beginner'
 
 export function CoursesPage() {
   const { courses, user } = useApp()
@@ -20,7 +15,10 @@ export function CoursesPage() {
 
   const [q, setQ] = useState(params.get('q') ?? '')
   const [category, setCategory] = useState(params.get('category') ?? 'All')
+  const [stateFilter, setStateFilter] = useState(params.get('state') ?? '')
   const [district, setDistrict] = useState(params.get('district') ?? '')
+  const [city, setCity] = useState('')
+  const [provider, setProvider] = useState('')
   const [mode, setMode] = useState(params.get('mode') ?? 'All')
   const [fee, setFee] = useState('All')
   const [duration, setDuration] = useState('All')
@@ -42,6 +40,11 @@ export function CoursesPage() {
     const filtered = published.filter((course) => {
       if (ids && !ids.includes(course.id)) return false
       if (category !== 'All' && course.category !== category) return false
+      if (provider && course.provider !== provider) return false
+      const courseState = course.state ?? stateOfDistrict(course.district) ?? ''
+      if (stateFilter && courseState !== stateFilter && course.mode !== 'Online') return false
+      if (district && course.district !== district && course.mode !== 'Online') return false
+      if (city && course.area !== city && course.mode !== 'Online') return false
       if (mode !== 'All' && course.mode !== mode) return false
       if (level !== 'All' && course.level !== level) return false
       if (eligibility !== 'All' && course.eligibility !== eligibility) return false
@@ -57,6 +60,7 @@ export function CoursesPage() {
       if (localOnly && course.mode === 'Online') return false
       const scope = district || (localOnly && user ? user.district : '')
       if (scope && course.mode !== 'Online' && course.district !== scope) return false
+      if (stateFilter && course.mode === 'Online') return true
 
       if (!needle) return true
       return courseSearchText(course).includes(needle)
@@ -66,6 +70,11 @@ export function CoursesPage() {
       if (sort === 'rating') return b.rating - a.rating
       if (sort === 'shortest') return a.weeks - b.weeks
       if (sort === 'cheapest') return a.fee - b.fee
+      if (sort === 'newest') return b.id.localeCompare(a.id)
+      if (sort === 'beginner') {
+        const rank = (level: string) => (level === 'Beginner' ? 0 : level === 'Intermediate' ? 1 : 2)
+        return rank(a.level) - rank(b.level) || b.rating - a.rating
+      }
       const aLocal = activeDistrict && a.district === activeDistrict && a.mode !== 'Online' ? 1 : 0
       const bLocal = activeDistrict && b.district === activeDistrict && b.mode !== 'Online' ? 1 : 0
       if (aLocal !== bLocal) return bLocal - aLocal
@@ -76,6 +85,9 @@ export function CoursesPage() {
     ids,
     q,
     category,
+    provider,
+    stateFilter,
+    city,
     mode,
     level,
     eligibility,
@@ -88,6 +100,36 @@ export function CoursesPage() {
     sort,
     user,
   ])
+
+  const districtOptions = useMemo(() => {
+    const names = Array.from(
+      new Set([...published.map((course) => course.district), user?.district ?? ''].filter(Boolean)),
+    ).sort((a, b) => a.localeCompare(b))
+    return names.map((name) => ({ name, state: stateOfDistrict(name) }))
+  }, [published, user?.district])
+
+  const stateOptions = useMemo(() => {
+    const names = new Set<string>()
+    published.forEach((course) => {
+      const name = course.state ?? stateOfDistrict(course.district)
+      if (name) names.add(name)
+    })
+    if (user?.state) names.add(user.state)
+    return Array.from(names).sort((a, b) => a.localeCompare(b))
+  }, [published, user?.state])
+
+  const cityOptions = useMemo(() => {
+    const names = new Set<string>()
+    published.forEach((course) => {
+      if (course.district === district && course.area) names.add(course.area)
+    })
+    return Array.from(names).sort((a, b) => a.localeCompare(b))
+  }, [published, district])
+
+  const providerOptions = useMemo(
+    () => Array.from(new Set(published.map((course) => course.provider))).sort((a, b) => a.localeCompare(b)),
+    [published],
+  )
 
   const localMatches = district
     ? results.filter((c) => c.district === district && c.mode !== 'Online')
@@ -104,6 +146,9 @@ export function CoursesPage() {
   const filtered =
     q.trim() !== '' ||
     category !== 'All' ||
+    stateFilter !== '' ||
+    provider !== '' ||
+    city !== '' ||
     district !== '' ||
     mode !== 'All' ||
     fee !== 'All' ||
@@ -118,7 +163,10 @@ export function CoursesPage() {
   function reset() {
     setQ('')
     setCategory('All')
+    setStateFilter('')
     setDistrict('')
+    setCity('')
+    setProvider('')
     setMode('All')
     setFee('All')
     setDuration('All')
@@ -206,13 +254,58 @@ export function CoursesPage() {
 
             <div className={`filter-controls filter-collapsible${showFilters ? ' is-open' : ''}`}>
               <label className="field-inline">
+                <span>State / UT</span>
+                <select
+                  value={stateFilter}
+                  onChange={(e) => {
+                    setStateFilter(e.target.value)
+                    setDistrict('')
+                    setCity('')
+                  }}
+                >
+                  <option value="">All states and UTs</option>
+                  {stateOptions.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="field-inline">
                 <span>District</span>
-                <select value={district} onChange={(e) => setDistrict(e.target.value)}>
+                <select
+                  value={district}
+                  onChange={(e) => {
+                    setDistrict(e.target.value)
+                    setCity('')
+                  }}
+                >
                   <option value="">All districts</option>
-                  {DISTRICTS.map((d) => (
-                    <option key={d.name} value={d.name}>
-                      {d.name}
-                    </option>
+                  {districtOptions
+                    .filter((option) => !stateFilter || option.state === stateFilter)
+                    .map((option) => (
+                      <option key={`${option.state}-${option.name}`} value={option.name}>
+                        {option.state ? `${option.name} — ${option.state}` : option.name}
+                      </option>
+                    ))}
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>City / town</span>
+                <select value={city} onChange={(e) => setCity(e.target.value)} disabled={!district}>
+                  <option value="">All cities</option>
+                  {cityOptions.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Provider</span>
+                <select value={provider} onChange={(e) => setProvider(e.target.value)}>
+                  <option value="">All providers</option>
+                  {providerOptions.map((name) => (
+                    <option key={name}>{name}</option>
                   ))}
                 </select>
               </label>
@@ -271,7 +364,9 @@ export function CoursesPage() {
               <label className="field-inline">
                 <span>Sort by</span>
                 <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-                  <option value="local">Closest to me first</option>
+                  <option value="local">Most relevant — closest first</option>
+                  <option value="newest">Recently added</option>
+                  <option value="beginner">Beginner friendly</option>
                   <option value="rating">Highest rated</option>
                   <option value="shortest">Shortest duration</option>
                   <option value="cheapest">Lowest fee</option>

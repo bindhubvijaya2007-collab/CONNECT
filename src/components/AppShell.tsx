@@ -1,39 +1,50 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { isActive, navigate, useRoute } from '../lib/router'
 import { useApp } from '../lib/store'
+import { useI18n } from '../lib/i18n'
+import type { MessageKey } from '../i18n/translations'
 import { ASSESSMENTS } from '../data/assessment'
 import { Icon, type IconName } from './Icons'
 import { InstallApp } from './InstallApp'
+import { LanguageSelect } from './LanguageSelect'
+import { GlobalSearch } from './GlobalSearch'
 
-type NavItem = { href: string; label: string; icon: IconName; soon?: boolean }
+type NavItem = { href: string; labelKey: MessageKey; icon: IconName; soon?: boolean }
 
 const SKILL_NAV: NavItem[] = [
-  { href: '/skills', label: 'Dashboard', icon: 'grid' },
-  { href: '/courses', label: 'Course catalogue', icon: 'book' },
-  { href: '/assessment', label: 'Skill assessments', icon: 'award' },
-  { href: '/learning', label: 'My learning', icon: 'layers' },
+  { href: '/skills', labelKey: 'nav.dashboard', icon: 'grid' },
+  { href: '/search', labelKey: 'action.search', icon: 'search' },
+  { href: '/courses', labelKey: 'nav.courses', icon: 'book' },
+  { href: '/local-skills', labelKey: 'nav.localSkills', icon: 'compass' },
+  { href: '/assessment', labelKey: 'nav.assessments', icon: 'award' },
+  { href: '/learning', labelKey: 'nav.learning', icon: 'layers' },
 ]
 
 const WORK_NAV: NavItem[] = [
-  { href: '/employment', label: 'Dashboard', icon: 'grid' },
-  { href: '/jobs', label: 'Jobs & internships', icon: 'briefcase' },
-  { href: '/careers', label: 'Career explorer', icon: 'compass' },
-  { href: '/applications', label: 'My applications', icon: 'download' },
+  { href: '/employment', labelKey: 'nav.dashboard', icon: 'grid' },
+  { href: '/search', labelKey: 'action.search', icon: 'search' },
+  { href: '/jobs', labelKey: 'nav.jobs', icon: 'briefcase' },
+  { href: '/careers', labelKey: 'nav.careers', icon: 'compass' },
+  { href: '/entrepreneurship', labelKey: 'nav.entrepreneurship', icon: 'building' },
+  { href: '/applications', labelKey: 'nav.applications', icon: 'download' },
 ]
 
-const TITLES: Record<string, string> = {
-  skills: 'Skill dashboard',
-  dashboard: 'Skill dashboard',
-  courses: 'Course catalogue',
-  assessment: 'Skill assessments',
-  assessments: 'Skill assessments',
-  learning: 'My learning',
-  employment: 'Employment dashboard',
-  jobs: 'Jobs & internships',
-  careers: 'Career explorer',
-  applications: 'My applications',
-  profile: 'Profile',
-  admin: 'Admin console',
+const TITLES: Record<string, MessageKey> = {
+  skills: 'nav.dashboard',
+  dashboard: 'nav.dashboard',
+  courses: 'nav.courses',
+  'local-skills': 'nav.localSkills',
+  entrepreneurship: 'nav.entrepreneurship',
+  assessment: 'nav.assessments',
+  assessments: 'nav.assessments',
+  learning: 'nav.learning',
+  employment: 'nav.dashboard',
+  jobs: 'nav.jobs',
+  careers: 'nav.careers',
+  applications: 'nav.applications',
+  profile: 'nav.profile',
+  admin: 'nav.admin',
+  search: 'action.search',
 }
 
 function initials(name: string) {
@@ -98,22 +109,24 @@ function PortalSwitch() {
 
 function NavGroup({ title, items }: { title: string; items: NavItem[] }) {
   const { path } = useRoute()
+  const { t } = useI18n()
   return (
     <div className="app-nav-group">
       <p className="app-nav-title">{title}</p>
       <ul>
         {items.map((item) => {
           const active = isActive(path, item.href)
+          const label = t(item.labelKey)
           return (
             <li key={item.href}>
               <a
                 href={`#${item.href}`}
                 className={`app-nav-link${active ? ' is-active' : ''}`}
                 aria-current={active ? 'page' : undefined}
-                title={item.label}
+                title={label}
               >
                 <Icon name={item.icon} size={18} />
-                <span className="app-nav-label">{item.label}</span>
+                <span className="app-nav-label">{label}</span>
                 {item.soon ? <span className="app-nav-soon">soon</span> : null}
                 {active ? <span className="app-nav-dot" aria-hidden="true" /> : null}
               </a>
@@ -128,7 +141,8 @@ function NavGroup({ title, items }: { title: string; items: NavItem[] }) {
 export function AppShell({ children }: { children: ReactNode }) {
   const route = useRoute()
   const { path } = route
-  const { user, learner, logout } = useApp()
+  const { user, learner, logout, backend } = useApp()
+  const { t } = useI18n()
   const [menuOpen, setMenuOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
@@ -175,7 +189,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   }, [menuOpen, notifOpen])
 
-  const section = TITLES[route.parts[0] ?? ''] ?? 'CONNECT'
+  const titleKey = TITLES[route.parts[0] ?? '']
+  const section = titleKey ? t(titleKey) : 'CONNECT'
 
   const notifications = (() => {
     if (!user) {
@@ -274,6 +289,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="app-sidebar-foot">
+          <LanguageSelect />
           <InstallApp variant="sidebar" />
           {user ? (
             <div className="app-user-card">
@@ -317,9 +333,17 @@ export function AppShell({ children }: { children: ReactNode }) {
               /
             </span>
             <span className="app-context-page">{section}</span>
+            {backend === 'browser' ? (
+              <span className="app-mode-chip" title="The CONNECT API is not reachable, so this session uses the browser demo database.">
+                Demo mode
+              </span>
+            ) : null}
           </div>
 
           <div className="app-topbar-actions">
+            <div className="app-topbar-search">
+              <GlobalSearch />
+            </div>
             <div className="app-mobile-portals">
               <a href="#/skills" className={`app-icon-btn${isActive(path, '/skills') ? ' is-active' : ''}`} aria-label="Skill portal" title="Skill portal">
                 <Icon name="graduation" size={17} />
@@ -489,7 +513,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <p className="app-nav-title">Skill development</p>
               {SKILL_NAV.map((item) => (
                 <a key={item.href} href={`#${item.href}`} className="app-sheet-link">
-                  <Icon name={item.icon} size={17} /> {item.label}
+                  <Icon name={item.icon} size={17} /> {t(item.labelKey)}
                 </a>
               ))}
             </div>
@@ -497,11 +521,12 @@ export function AppShell({ children }: { children: ReactNode }) {
               <p className="app-nav-title">Employment</p>
               {WORK_NAV.map((item) => (
                 <a key={item.href} href={`#${item.href}`} className="app-sheet-link">
-                  <Icon name={item.icon} size={17} /> {item.label}
+                  <Icon name={item.icon} size={17} /> {t(item.labelKey)}
                 </a>
               ))}
             </div>
             <div className="app-sheet-actions">
+              <LanguageSelect />
               <InstallApp variant="sheet" />
               <a className="btn btn-ghost btn-sm" href="#/">
                 Public home

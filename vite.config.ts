@@ -65,5 +65,13 @@ export default defineConfig({
   // and service worker all resolve under the same sub-path.
   base: '/CONNECT/',
   plugins: [react(), connectServiceWorker()],
-  server: { host: '127.0.0.1', port: 5173 },
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    // The API runs on 8787 (see server/index.ts). Proxying keeps the browser on
+    // one origin, which is what the HttpOnly session cookie expects.
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8787', changeOrigin: false },
+    },
+  },
 })

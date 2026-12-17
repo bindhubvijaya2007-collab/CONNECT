@@ -3,8 +3,10 @@ import { CATEGORIES } from '../data/courses'
 import { COUNTRY_NAME, validateLocation } from '../data/locations'
 import { navigate } from '../lib/router'
 import { useApp } from '../lib/store'
+import { useI18n } from '../lib/i18n'
 import { Icon } from '../components/Icons'
 import { LocationPicker } from '../components/LocationPicker'
+import { MESSAGES, type LanguageCode } from '../i18n/translations'
 
 type Mode = 'login' | 'register'
 
@@ -52,13 +54,13 @@ export function LoginPage({ next }: { next: string | null }) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (!email.trim() || !password) {
       setError('Enter both your email address and password.')
       return
     }
-    const result = login(email, password)
+    const result = await login(email, password)
     if (!result.ok) {
       setError(result.error ?? 'Could not sign in.')
       return
@@ -120,8 +122,8 @@ export function LoginPage({ next }: { next: string | null }) {
       <div className="demo-box">
         <p className="demo-title">Demo accounts</p>
         <p className="demo-copy">
-          Accounts are stored in this browser for the presentation. Use a button to fill the form,
-          then press Sign in.
+          Use a button to fill the form, then press Sign in. The CONNECT API checks the password
+          against its hashed record.
         </p>
         <div className="demo-actions">
           <button type="button" className="demo-btn" onClick={() => useDemo('arya@connect.app', 'connect123')}>
@@ -141,7 +143,7 @@ export function LoginPage({ next }: { next: string | null }) {
         <a href={`#/register${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Create one</a>
       </p>
       <p className="auth-fine">
-        Demo authentication runs locally in this browser. Do not use a real password.
+        Demo accounts only. Passwords are hashed on the server when the CONNECT API is running.
       </p>
     </AuthShell>
   )
@@ -159,7 +161,9 @@ export function RegisterPage({ next }: { next: string | null }) {
   const [state, setState] = useState('')
   const [education, setEducation] = useState('12th pass')
   const [interests, setInterests] = useState<string[]>([])
+  const [language, setLanguage] = useState<LanguageCode>('en')
   const [error, setError] = useState('')
+  const { languages } = useI18n()
 
   function toggleInterest(category: string) {
     setInterests((prev) =>
@@ -167,7 +171,7 @@ export function RegisterPage({ next }: { next: string | null }) {
     )
   }
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (name.trim().length < 2) {
       setError('Enter your full name.')
@@ -191,15 +195,15 @@ export function RegisterPage({ next }: { next: string | null }) {
       setError(locationError)
       return
     }
-    if (password.length < 6) {
-      setError('Use at least 6 characters for your password.')
+    if (password.length < 8) {
+      setError('Use at least 8 characters for your password.')
       return
     }
     if (password !== confirm) {
       setError('The two passwords do not match.')
       return
     }
-    const result = register({
+    const result = await register({
       name,
       email,
       password,
@@ -208,8 +212,10 @@ export function RegisterPage({ next }: { next: string | null }) {
       state,
       location,
       district,
+      village: location,
       education,
       interests,
+      language,
     })
     if (!result.ok) {
       setError(result.error ?? 'Could not create the account.')
@@ -286,6 +292,18 @@ export function RegisterPage({ next }: { next: string | null }) {
           </select>
         </label>
 
+        <label className="field">
+          <span>Preferred language</span>
+          <select value={language} onChange={(e) => setLanguage(e.target.value as LanguageCode)}>
+            {languages.map((item) => (
+              <option key={item.code} value={item.code}>
+                {item.nativeName} ({MESSAGES[item.code]['common.language']})
+              </option>
+            ))}
+          </select>
+          <p className="field-hint">The interface and your recommendations use this language.</p>
+        </label>
+
         <div className="field-pair">
           <label className="field">
             <span>Password</span>
@@ -294,7 +312,7 @@ export function RegisterPage({ next }: { next: string | null }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
-              placeholder="At least 6 characters"
+              placeholder="At least 8 characters"
               required
             />
           </label>
@@ -355,7 +373,8 @@ export function RegisterPage({ next }: { next: string | null }) {
         <a href={`#/login${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Sign in</a>
       </p>
       <p className="auth-fine">
-        Registration is a local demonstration: accounts and passwords are saved in this browser only.
+        Your password is hashed on the server. If the API is not running, the app falls back to a
+        browser-only demo database.
       </p>
     </AuthShell>
   )

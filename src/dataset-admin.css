@@ -1,0 +1,92 @@
+/* Dataset management and small-screen modal rules */
+
+.dataset-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dataset-count {
+  padding: 14px 16px;
+  background: var(--sage-soft);
+  border-radius: 14px;
+  display: grid;
+  gap: 2px;
+}
+
+.dataset-count span {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--sage-deep);
+}
+
+.dataset-count strong {
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.dataset-count small {
+  color: var(--ink-2);
+  font-size: 0.72rem;
+}
+
+.dataset-form {
+  display: grid;
+  gap: 14px;
+}
+
+.dataset-help {
+  padding: 12px 14px;
+  background: var(--sage-soft);
+  border-radius: 12px;
+  font-size: 0.82rem;
+}
+
+.dataset-help ul {
+  padding-left: 18px;
+  margin: 8px 0;
+  display: grid;
+  gap: 4px;
+}
+
+.import-result {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.import-result ul {
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  color: #8a2b1f;
+  padding-left: 18px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .modal-facts,
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .app-topbar-search {
+    display: none;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-height: 92vh;
+  }
+}

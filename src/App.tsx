@@ -7,6 +7,7 @@ import { useRoute } from './lib/router'
 import { Landing } from './pages/Landing'
 import { SkillDashboardPage } from './pages/SkillDashboard'
 import { CoursesPage } from './pages/Courses'
+import { LocalSkillsPage } from './pages/LocalSkills'
 import { CourseDetailPage } from './pages/CourseDetail'
 import { AssessmentPage } from './pages/Assessment'
 import { LearningPage } from './pages/Learning'
@@ -15,15 +16,19 @@ import { JobsPage } from './pages/Jobs'
 import { JobDetailPage } from './pages/JobDetail'
 import { ApplicationsPage } from './pages/Applications'
 import { CareersPage } from './pages/Careers'
+import { EntrepreneurshipPage } from './pages/Entrepreneurship'
 import { CareerDetailPage } from './pages/CareerDetail'
 import { ProfilePage } from './pages/Profile'
 import { LoginPage, RegisterPage } from './pages/Auth'
 import { AdminPage } from './pages/Admin'
+import { SearchPage } from './pages/Search'
 
 const SHELL_ROUTES = [
   'skills',
   'dashboard',
   'courses',
+  'local-skills',
+  'entrepreneurship',
   'assessment',
   'assessments',
   'learning',
@@ -33,6 +38,7 @@ const SHELL_ROUTES = [
   'careers',
   'profile',
   'admin',
+  'search',
 ]
 
 function NotFound() {
@@ -70,8 +76,11 @@ export default function App() {
 
   if (route.path === '/') page = <Landing />
   else if (first === 'skills' || first === 'dashboard') page = <SkillDashboardPage />
+  else if (first === 'search') page = <SearchPage />
   else if (first === 'courses' && second) page = <CourseDetailPage id={second} />
   else if (first === 'courses') page = <CoursesPage />
+  else if (first === 'local-skills') page = <LocalSkillsPage />
+  else if (first === 'entrepreneurship') page = <EntrepreneurshipPage />
   else if (first === 'assessment' || first === 'assessments') page = <AssessmentPage />
   else if (first === 'learning') page = <LearningPage />
   else if (first === 'employment') page = <EmploymentPage />
