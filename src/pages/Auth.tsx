@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES } from '../data/courses'
 import { COUNTRY_NAME, validateLocation } from '../data/locations'
 import { navigate } from '../lib/router'
@@ -163,7 +163,12 @@ export function RegisterPage({ next }: { next: string | null }) {
   const [interests, setInterests] = useState<string[]>([])
   const [language, setLanguage] = useState<LanguageCode>('en')
   const [error, setError] = useState('')
+  const errorRef = useRef<HTMLParagraphElement | null>(null)
   const { languages } = useI18n()
+
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }, [error])
 
   function toggleInterest(category: string) {
     setInterests((prev) =>
@@ -234,7 +239,7 @@ export function RegisterPage({ next }: { next: string | null }) {
 
       <form onSubmit={submit} className="auth-form" noValidate>
         {error ? (
-          <p className="form-error" role="alert">
+          <p className="form-error" role="alert" ref={errorRef}>
             {error}
           </p>
         ) : null}

@@ -95,6 +95,7 @@ export default function App() {
   else if (first === 'admin') page = <AdminPage />
 
   const inShell = Boolean(first && SHELL_ROUTES.includes(first))
+  const isAuthPage = first === 'login' || first === 'register'
 
   if (inShell) {
     return (
@@ -115,7 +116,7 @@ export default function App() {
         {page}
       </main>
       <Footer />
-      <InstallApp variant="floating" />
+      {isAuthPage ? null : <InstallApp variant="floating" />}
       <Toasts />
     </div>
   )

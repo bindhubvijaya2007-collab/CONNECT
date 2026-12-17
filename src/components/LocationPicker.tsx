@@ -69,6 +69,13 @@ function SearchCombo({
     setOpen(false)
   }
 
+  function handleBlur() {
+    const typed = query.trim()
+    if (!typed) return
+    const match = options.find((option) => option.toLowerCase() === typed.toLowerCase())
+    if (match) choose(match)
+  }
+
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'ArrowDown') {
       event.preventDefault()
@@ -122,6 +129,7 @@ function SearchCombo({
             setQuery('')
           }}
           onKeyDown={handleKeyDown}
+          onBlur={handleBlur}
           onClick={() => setOpen(true)}
         />
         <span className="loc-icon" aria-hidden="true">
