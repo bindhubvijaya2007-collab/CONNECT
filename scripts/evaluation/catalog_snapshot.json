@@ -1,0 +1,8587 @@
+{
+  "country": "India",
+  "courses": [
+    {
+      "id": "computer-basics",
+      "title": "Everyday Computer Basics",
+      "category": "Computer Basics",
+      "provider": "Sage Institute of Technology",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "area": "Kochi",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 4,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Typing",
+        "Files and folders",
+        "Email",
+        "Safe browsing"
+      ]
+    },
+    {
+      "id": "digital-literacy-online",
+      "title": "Digital Literacy for Beginners",
+      "category": "Computer Basics",
+      "provider": "Sage Institute of Technology",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 0,
+      "weeks": 3,
+      "hoursPerWeek": 4,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Typing",
+        "Files and folders",
+        "Email",
+        "Internet basics"
+      ]
+    },
+    {
+      "id": "ms-office",
+      "title": "MS Office for Office Work",
+      "category": "MS Office",
+      "provider": "Northfield Business School",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "area": "Pune",
+      "mode": "Hybrid",
+      "fee": 1400,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Word documents",
+        "Excel formulas",
+        "PowerPoint",
+        "Printing and sharing"
+      ]
+    },
+    {
+      "id": "python-programming",
+      "title": "Python Programming Starter",
+      "category": "Programming",
+      "provider": "Sage Institute of Technology",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 2200,
+      "weeks": 8,
+      "hoursPerWeek": 5,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Python syntax",
+        "Problem solving",
+        "Functions",
+        "Small scripts"
+      ]
+    },
+    {
+      "id": "web-development",
+      "title": "Web Development Foundations",
+      "category": "Web Development",
+      "provider": "Sage Institute of Technology",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "area": "Kochi",
+      "mode": "Hybrid",
+      "fee": 0,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Git and deployment"
+      ]
+    },
+    {
+      "id": "fullstack-web",
+      "title": "Full-Stack Web Development",
+      "category": "Web Development",
+      "provider": "Sage Institute of Technology",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 4500,
+      "weeks": 14,
+      "hoursPerWeek": 8,
+      "level": "Advanced",
+      "eligibility": "Graduate",
+      "certificate": true,
+      "skills": [
+        "React",
+        "Node.js",
+        "SQL",
+        "Authentication"
+      ]
+    },
+    {
+      "id": "ai-data-science",
+      "title": "AI & Data Science Primer",
+      "category": "AI and Data Science",
+      "provider": "Sage Institute of Technology",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 3200,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "Graduate",
+      "certificate": true,
+      "skills": [
+        "Python for data",
+        "Data cleaning",
+        "Model evaluation",
+        "AI ethics"
+      ]
+    },
+    {
+      "id": "data-analytics",
+      "title": "Data Analytics with Spreadsheets",
+      "category": "Data Analytics",
+      "provider": "Riverside Community College",
+      "state": "Telangana",
+      "district": "Hyderabad",
+      "area": "Hyderabad",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 5,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Spreadsheet formulas",
+        "Pivot tables",
+        "Charts",
+        "SQL basics"
+      ]
+    },
+    {
+      "id": "graphic-design",
+      "title": "Graphic Design with Canva",
+      "category": "Graphic Design",
+      "provider": "Riverside Community College",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "area": "Jaipur",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Layout",
+        "Colour",
+        "Typography",
+        "Canva"
+      ]
+    },
+    {
+      "id": "digital-marketing",
+      "title": "Digital Marketing for Small Business",
+      "category": "Digital Marketing",
+      "provider": "Northfield Business School",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 5,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Content planning",
+        "Social media",
+        "Copywriting",
+        "Analytics"
+      ]
+    },
+    {
+      "id": "tailoring",
+      "title": "Tailoring & Stitching",
+      "category": "Tailoring and Stitching",
+      "provider": "Sakhi Tailoring Centre",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "area": "Kochi",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 12,
+      "hoursPerWeek": 9,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Measurements",
+        "Machine stitching",
+        "Pattern reading",
+        "Garment finishing"
+      ]
+    },
+    {
+      "id": "tailoring-advanced",
+      "title": "Advanced Tailoring & Boutique Business",
+      "category": "Tailoring and Stitching",
+      "provider": "Sakhi Tailoring Centre",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "area": "Kochi",
+      "mode": "Offline",
+      "fee": 2200,
+      "weeks": 14,
+      "hoursPerWeek": 8,
+      "level": "Advanced",
+      "eligibility": "Any",
+      "certificate": true,
+      "skills": [
+        "Pattern drafting",
+        "Fitting",
+        "Boutique finishing",
+        "Order management"
+      ]
+    },
+    {
+      "id": "embroidery",
+      "title": "Embroidery & Surface Ornamentation",
+      "category": "Embroidery",
+      "provider": "Weaver's Craft Collective",
+      "state": "Uttar Pradesh",
+      "district": "Varanasi",
+      "area": "Varanasi",
+      "mode": "Offline",
+      "fee": 900,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Hand stitches",
+        "Motif design",
+        "Colour selection",
+        "Product finishing"
+      ]
+    },
+    {
+      "id": "handicrafts",
+      "title": "Handicrafts & Natural Dyeing",
+      "category": "Handicrafts",
+      "provider": "Weaver's Craft Collective",
+      "state": "Gujarat",
+      "district": "Surat",
+      "area": "Surat",
+      "mode": "Offline",
+      "fee": 1200,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Natural dyeing",
+        "Fibre craft",
+        "Product design",
+        "Market pricing"
+      ]
+    },
+    {
+      "id": "organic-farming",
+      "title": "Organic Farming Essentials",
+      "category": "Agriculture and Organic Farming",
+      "provider": "Krishi Kendra",
+      "state": "Karnataka",
+      "district": "Mandya",
+      "area": "Mandya",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 12,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Soil health",
+        "Seed selection",
+        "Composting",
+        "Organic pest control"
+      ]
+    },
+    {
+      "id": "dairy-farming",
+      "title": "Dairy Farming & Animal Care",
+      "category": "Dairy Farming",
+      "provider": "Krishi Kendra",
+      "state": "Karnataka",
+      "district": "Mandya",
+      "area": "Mandya",
+      "mode": "Offline",
+      "fee": 800,
+      "weeks": 8,
+      "hoursPerWeek": 7,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Animal care",
+        "Feeding plans",
+        "Milk hygiene",
+        "Record keeping"
+      ]
+    },
+    {
+      "id": "food-processing",
+      "title": "Food Processing & Packaging",
+      "category": "Food Processing",
+      "provider": "Eastport Food Collective",
+      "state": "Bihar",
+      "district": "Patna",
+      "area": "Patna",
+      "mode": "Offline",
+      "fee": 1500,
+      "weeks": 8,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Food safety",
+        "Preservation",
+        "Packaging",
+        "Costing"
+      ]
+    },
+    {
+      "id": "cooking-bakery",
+      "title": "Cooking & Bakery",
+      "category": "Cooking and Bakery",
+      "provider": "Sunrise Bakery & Catering",
+      "state": "Tamil Nadu",
+      "district": "Coimbatore",
+      "area": "Coimbatore",
+      "mode": "Offline",
+      "fee": 2400,
+      "weeks": 10,
+      "hoursPerWeek": 9,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Baking",
+        "Kitchen hygiene",
+        "Catering",
+        "Costing"
+      ]
+    },
+    {
+      "id": "electrical-repair",
+      "title": "Electrical Repair & Wiring",
+      "category": "Electrical Repair",
+      "provider": "GreenGrid Skill Centre",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "area": "Pune",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 11,
+      "hoursPerWeek": 12,
+      "level": "Intermediate",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Wiring",
+        "Safety isolation",
+        "Testing",
+        "Fault finding"
+      ]
+    },
+    {
+      "id": "plumbing",
+      "title": "Plumbing & Sanitation",
+      "category": "Plumbing",
+      "provider": "GreenGrid Skill Centre",
+      "state": "Jharkhand",
+      "district": "Ranchi",
+      "area": "Ranchi",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 10,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Pipe fitting",
+        "Leak repair",
+        "Drainage",
+        "Tool safety"
+      ]
+    },
+    {
+      "id": "welding",
+      "title": "Welding & Fabrication",
+      "category": "Welding",
+      "provider": "GreenGrid Skill Centre",
+      "state": "Punjab",
+      "district": "Ludhiana",
+      "area": "Ludhiana",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 12,
+      "hoursPerWeek": 12,
+      "level": "Intermediate",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Arc welding",
+        "Cutting",
+        "Fabrication",
+        "Drawing reading"
+      ]
+    },
+    {
+      "id": "carpentry",
+      "title": "Carpentry & Furniture Making",
+      "category": "Carpentry",
+      "provider": "Old Town Woodworks",
+      "state": "Maharashtra",
+      "district": "Nagpur",
+      "area": "Nagpur",
+      "mode": "Offline",
+      "fee": 1200,
+      "weeks": 12,
+      "hoursPerWeek": 9,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Hand tools",
+        "Joinery",
+        "Finishing",
+        "Workshop safety"
+      ]
+    },
+    {
+      "id": "mobile-repair",
+      "title": "Mobile Phone Repair",
+      "category": "Mobile Repair",
+      "provider": "City Mobile Care",
+      "state": "Bihar",
+      "district": "Patna",
+      "area": "Patna",
+      "mode": "Offline",
+      "fee": 1800,
+      "weeks": 6,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Diagnostics",
+        "Screen replacement",
+        "Battery repair",
+        "Customer pricing"
+      ]
+    },
+    {
+      "id": "beauty-wellness",
+      "title": "Beauty & Wellness Basics",
+      "category": "Beauty and Wellness",
+      "provider": "Southbank Beauty Studio",
+      "state": "Kerala",
+      "district": "Thiruvananthapuram",
+      "area": "Thiruvananthapuram",
+      "mode": "Offline",
+      "fee": 2000,
+      "weeks": 8,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Facials",
+        "Threading",
+        "Makeup",
+        "Salon hygiene"
+      ]
+    },
+    {
+      "id": "pottery",
+      "title": "Pottery & Ceramics",
+      "category": "Pottery",
+      "provider": "Clay & Co Studio",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "area": "Jaipur",
+      "mode": "Offline",
+      "fee": 1500,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Wheel throwing",
+        "Hand building",
+        "Glazing",
+        "Kiln basics"
+      ]
+    },
+    {
+      "id": "traditional-crafts",
+      "title": "Traditional Coconut & Screwpine Crafts",
+      "category": "Traditional and Local Crafts",
+      "provider": "Weaver's Craft Collective",
+      "state": "Kerala",
+      "district": "Kollam",
+      "area": "Kollam",
+      "mode": "Offline",
+      "fee": 600,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Coir work",
+        "Weaving",
+        "Bamboo craft",
+        "Product finishing"
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Workplace Communication",
+      "category": "Communication",
+      "provider": "Northfield Business School",
+      "state": "West Bengal",
+      "district": "Kolkata",
+      "area": "Kolkata",
+      "mode": "Hybrid",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 4,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Clear speaking",
+        "Professional writing",
+        "Listening",
+        "Confidence"
+      ]
+    },
+    {
+      "id": "spoken-english",
+      "title": "Spoken English for Work",
+      "category": "Spoken English",
+      "provider": "Northfield Business School",
+      "state": "West Bengal",
+      "district": "Kolkata",
+      "area": "Kolkata",
+      "mode": "Hybrid",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 4,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Speaking confidence",
+        "Interview English",
+        "Phone calls",
+        "Pronunciation"
+      ]
+    },
+    {
+      "id": "entrepreneurship",
+      "title": "Small Business Entrepreneurship",
+      "category": "Entrepreneurship",
+      "provider": "Northfield Business School",
+      "state": "Gujarat",
+      "district": "Ahmedabad",
+      "area": "Ahmedabad",
+      "mode": "Hybrid",
+      "fee": 1200,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Costing",
+        "Customer research",
+        "Pricing",
+        "Business planning"
+      ]
+    },
+    {
+      "id": "accounting",
+      "title": "Accounting & Tally Basics",
+      "category": "Accounting",
+      "provider": "Riverside Community College",
+      "state": "Gujarat",
+      "district": "Ahmedabad",
+      "area": "Ahmedabad",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Bookkeeping",
+        "Tally",
+        "Invoicing",
+        "Reconciliation"
+      ]
+    },
+    {
+      "id": "healthcare-assistance",
+      "title": "Healthcare Assistance",
+      "category": "Healthcare Assistance",
+      "provider": "Meridian Health Training Centre",
+      "state": "West Bengal",
+      "district": "Kolkata",
+      "area": "Kolkata",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 14,
+      "hoursPerWeek": 10,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Patient care",
+        "Infection control",
+        "Vital signs",
+        "Communication"
+      ]
+    },
+    {
+      "id": "retail-sales",
+      "title": "Retail & Sales Skills",
+      "category": "Retail and Sales",
+      "provider": "Northfield Business School",
+      "state": "Assam",
+      "district": "Kamrup Metropolitan",
+      "area": "Guwahati",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 5,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Customer service",
+        "Billing",
+        "Stock display",
+        "Upselling"
+      ]
+    },
+    {
+      "id": "india-handloom-kolkata",
+      "title": "Handloom Weaving Basics",
+      "category": "Handloom and Weaving",
+      "provider": "Bengal Handloom Room",
+      "state": "West Bengal",
+      "district": "Kolkata",
+      "area": "Kolkata",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Loom setting",
+        "Warping",
+        "Weaving",
+        "Cloth finishing"
+      ]
+    },
+    {
+      "id": "india-kantha-embroidery-kolkata",
+      "title": "Kantha and Hand Embroidery",
+      "category": "Embroidery",
+      "provider": "Bengal Handloom Room",
+      "state": "West Bengal",
+      "district": "Kolkata",
+      "area": "Kolkata",
+      "mode": "Offline",
+      "fee": 600,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Running stitch",
+        "Motif transfer",
+        "Layering",
+        "Finishing"
+      ]
+    },
+    {
+      "id": "india-tailoring-ernakulam",
+      "title": "Tailoring and Boutique Finishing",
+      "category": "Tailoring and Stitching",
+      "provider": "Kerala Coastal Skills Centre",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "area": "Kochi",
+      "mode": "Offline",
+      "fee": 1500,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Measurements",
+        "Pattern drafting",
+        "Machine stitching",
+        "Garment finishing"
+      ]
+    },
+    {
+      "id": "india-tailoring-jaipur",
+      "title": "Tailoring for Home Orders",
+      "category": "Tailoring and Stitching",
+      "provider": "Rajasthan Craft Academy",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "area": "Sanganer",
+      "mode": "Offline",
+      "fee": 1200,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Alterations",
+        "Pattern use",
+        "Pricing",
+        "Customer handling"
+      ]
+    },
+    {
+      "id": "india-pottery-jaipur",
+      "title": "Wheel Pottery and Glazing",
+      "category": "Pottery",
+      "provider": "Rajasthan Craft Academy",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "area": "Amber",
+      "mode": "Offline",
+      "fee": 2000,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Clay wedging",
+        "Wheel throwing",
+        "Trimming",
+        "Glazing",
+        "Kiln loading"
+      ]
+    },
+    {
+      "id": "india-cane-guwahati",
+      "title": "Cane and Bamboo Furniture",
+      "category": "Handicrafts",
+      "provider": "Northeast Bamboo Studio",
+      "state": "Assam",
+      "district": "Kamrup Metropolitan",
+      "area": "Guwahati",
+      "mode": "Offline",
+      "fee": 800,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Bamboo treatment",
+        "Splitting",
+        "Joinery",
+        "Finishing"
+      ]
+    },
+    {
+      "id": "india-bamboo-aizawl",
+      "title": "Bamboo Utility Products",
+      "category": "Traditional and Local Crafts",
+      "provider": "Northeast Bamboo Studio",
+      "state": "Mizoram",
+      "district": "Aizawl",
+      "area": "Aizawl",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Bamboo selection",
+        "Weaving",
+        "Product finish",
+        "Costing"
+      ]
+    },
+    {
+      "id": "india-organic-mandya",
+      "title": "Organic Crop Practice",
+      "category": "Agriculture and Organic Farming",
+      "provider": "Krishi Kendra",
+      "state": "Karnataka",
+      "district": "Mandya",
+      "area": "Maddur",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 16,
+      "hoursPerWeek": 10,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Composting",
+        "Seed selection",
+        "Irrigation",
+        "Pest scouting",
+        "Record keeping"
+      ]
+    },
+    {
+      "id": "india-organic-kottayam",
+      "title": "Terrace and Homestead Farming",
+      "category": "Agriculture and Organic Farming",
+      "provider": "Krishi Kendra",
+      "state": "Kerala",
+      "district": "Kottayam",
+      "area": "Pala",
+      "mode": "Offline",
+      "fee": 600,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Potting mix",
+        "Nursery raising",
+        "Water management",
+        "Safe pest control"
+      ]
+    },
+    {
+      "id": "india-dairy-mysuru",
+      "title": "Small Dairy Unit Management",
+      "category": "Dairy Farming",
+      "provider": "Karnataka Dairy Training Unit",
+      "state": "Karnataka",
+      "district": "Mysuru",
+      "area": "Hunsur",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Animal feeding",
+        "Clean milking",
+        "Milk handling",
+        "Record keeping"
+      ]
+    },
+    {
+      "id": "india-poultry-kolhapur",
+      "title": "Backyard Poultry Enterprise",
+      "category": "Poultry Farming",
+      "provider": "Maharashtra Technical Institute",
+      "state": "Maharashtra",
+      "district": "Kolhapur",
+      "area": "Ichalkaranji",
+      "mode": "Offline",
+      "fee": 900,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Shed preparation",
+        "Chick care",
+        "Feed planning",
+        "Biosecurity"
+      ]
+    },
+    {
+      "id": "india-fisheries-ernakulam",
+      "title": "Coastal Fisheries and Fish Handling",
+      "category": "Fisheries",
+      "provider": "Kerala Coastal Skills Centre",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "area": "Kochi",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Net repair",
+        "Catch handling",
+        "Ice storage",
+        "Hygiene"
+      ]
+    },
+    {
+      "id": "india-food-processing-patna",
+      "title": "Fruit and Vegetable Processing",
+      "category": "Food Processing",
+      "provider": "Bihar Food Processing Room",
+      "state": "Bihar",
+      "district": "Patna",
+      "area": "Patna",
+      "mode": "Offline",
+      "fee": 700,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Grading",
+        "Drying",
+        "Pickling",
+        "Packaging",
+        "Labelling"
+      ]
+    },
+    {
+      "id": "india-millet-bakery-coimbatore",
+      "title": "Millet Bakery and Snacks",
+      "category": "Cooking and Bakery",
+      "provider": "Sunrise Bakery & Catering",
+      "state": "Tamil Nadu",
+      "district": "Coimbatore",
+      "area": "Coimbatore",
+      "mode": "Offline",
+      "fee": 1400,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Millet flour blends",
+        "Baking",
+        "Hygiene",
+        "Costing",
+        "Packing"
+      ]
+    },
+    {
+      "id": "india-spice-kozhikode",
+      "title": "Spice Blending and Packing",
+      "category": "Food Processing",
+      "provider": "Kerala Coastal Skills Centre",
+      "state": "Kerala",
+      "district": "Kozhikode",
+      "area": "Kozhikode",
+      "mode": "Offline",
+      "fee": 900,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Cleaning and drying",
+        "Roasting",
+        "Grinding",
+        "Blending",
+        "Labelling"
+      ]
+    },
+    {
+      "id": "india-electrical-pune",
+      "title": "Domestic Electrical Wiring",
+      "category": "Electrical Repair",
+      "provider": "Maharashtra Technical Institute",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "area": "Pune",
+      "mode": "Offline",
+      "fee": 3000,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Safety isolation",
+        "Cable selection",
+        "Earthing",
+        "Circuit testing"
+      ]
+    },
+    {
+      "id": "india-solar-bhopal",
+      "title": "Solar Panel Installation Assistant",
+      "category": "Solar and Renewable Energy",
+      "provider": "GreenGrid Skill Centre",
+      "state": "Madhya Pradesh",
+      "district": "Bhopal",
+      "area": "Bhopal",
+      "mode": "Offline",
+      "fee": 2500,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Panel mounting",
+        "DC wiring",
+        "Shading checks",
+        "Safety",
+        "Maintenance"
+      ]
+    },
+    {
+      "id": "india-plumbing-ranchi",
+      "title": "Plumbing and Sanitary Fitting",
+      "category": "Plumbing",
+      "provider": "Maharashtra Technical Institute",
+      "state": "Jharkhand",
+      "district": "Ranchi",
+      "area": "Ranchi",
+      "mode": "Offline",
+      "fee": 1800,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Pipe cutting",
+        "Jointing",
+        "Tap fitting",
+        "Leak testing"
+      ]
+    },
+    {
+      "id": "india-welding-ludhiana",
+      "title": "Arc Welding and Fabrication",
+      "category": "Welding",
+      "provider": "Punjab Industrial Training Room",
+      "state": "Punjab",
+      "district": "Ludhiana",
+      "area": "Ludhiana",
+      "mode": "Offline",
+      "fee": 3500,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Joint preparation",
+        "Arc welding",
+        "Grinding",
+        "Finishing",
+        "Safety"
+      ]
+    },
+    {
+      "id": "india-carpentry-nagpur",
+      "title": "Carpentry and Modular Fittings",
+      "category": "Carpentry",
+      "provider": "Old Town Woodworks",
+      "state": "Maharashtra",
+      "district": "Nagpur",
+      "area": "Nagpur",
+      "mode": "Offline",
+      "fee": 2500,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Measurement",
+        "Joinery",
+        "Assembly",
+        "Fittings",
+        "Polishing"
+      ]
+    },
+    {
+      "id": "india-masonry-raipur",
+      "title": "Masonry and Site Work",
+      "category": "Construction",
+      "provider": "Maharashtra Technical Institute",
+      "state": "Chhattisgarh",
+      "district": "Raipur",
+      "area": "Raipur",
+      "mode": "Offline",
+      "fee": 1500,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Brick laying",
+        "Mortar mixing",
+        "Plastering",
+        "Site safety"
+      ]
+    },
+    {
+      "id": "india-auto-indore",
+      "title": "Two-Wheeler Service Technician",
+      "category": "Automotive Repair",
+      "provider": "City Mobile Care",
+      "state": "Madhya Pradesh",
+      "district": "Indore",
+      "area": "Indore",
+      "mode": "Offline",
+      "fee": 4000,
+      "weeks": 16,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Engine basics",
+        "Brake service",
+        "Electrical faults",
+        "Customer handover"
+      ]
+    },
+    {
+      "id": "india-mobile-patna",
+      "title": "Mobile Phone Repair",
+      "category": "Mobile Repair",
+      "provider": "City Mobile Care",
+      "state": "Bihar",
+      "district": "Patna",
+      "area": "Patna",
+      "mode": "Offline",
+      "fee": 2200,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Disassembly",
+        "Screen replacement",
+        "Battery service",
+        "Software reset"
+      ]
+    },
+    {
+      "id": "india-beauty-thiruvananthapuram",
+      "title": "Salon Skills and Home Service",
+      "category": "Beauty and Wellness",
+      "provider": "Southbank Beauty Studio",
+      "state": "Kerala",
+      "district": "Thiruvananthapuram",
+      "area": "Thiruvananthapuram",
+      "mode": "Offline",
+      "fee": 1800,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Hygiene",
+        "Threading",
+        "Facial basics",
+        "Client booking"
+      ]
+    },
+    {
+      "id": "india-hospitality-goa",
+      "title": "Hospitality and Guest Service",
+      "category": "Hospitality and Tourism",
+      "provider": "Lakeside Hospitality Academy",
+      "state": "Goa",
+      "district": "North Goa",
+      "area": "Panaji",
+      "mode": "Offline",
+      "fee": 5000,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Front desk",
+        "Housekeeping",
+        "Food service",
+        "Guest communication"
+      ]
+    },
+    {
+      "id": "india-logistics-thane",
+      "title": "Warehouse and Logistics Operations",
+      "category": "Logistics and Warehousing",
+      "provider": "Harbour Logistics Institute",
+      "state": "Maharashtra",
+      "district": "Thane",
+      "area": "Navi Mumbai",
+      "mode": "Offline",
+      "fee": 2500,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Stock receiving",
+        "Picking and packing",
+        "Stock counts",
+        "Scanner use"
+      ]
+    },
+    {
+      "id": "india-healthcare-ernakulam",
+      "title": "Healthcare Assistant Essentials",
+      "category": "Healthcare Assistance",
+      "provider": "Meridian Health Training Centre",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "area": "Kochi",
+      "mode": "Offline",
+      "fee": 3000,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Patient handling",
+        "Hygiene",
+        "Vital signs",
+        "Safe transfer"
+      ]
+    },
+    {
+      "id": "india-childcare-thrissur",
+      "title": "Child and Elderly Care",
+      "category": "Childcare and Elderly Care",
+      "provider": "Meridian Health Training Centre",
+      "state": "Kerala",
+      "district": "Thrissur",
+      "area": "Thrissur",
+      "mode": "Offline",
+      "fee": 2000,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Care routines",
+        "Feeding support",
+        "Hygiene",
+        "Safe movement"
+      ]
+    },
+    {
+      "id": "india-jewellery-jaipur",
+      "title": "Silver Jewellery Making",
+      "category": "Jewellery Making",
+      "provider": "Rajasthan Craft Academy",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "area": "Jaipur",
+      "mode": "Offline",
+      "fee": 3500,
+      "weeks": 12,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Design",
+        "Sawing and filing",
+        "Soldering",
+        "Polishing",
+        "Costing"
+      ]
+    },
+    {
+      "id": "india-block-printing-jaipur",
+      "title": "Block Printing on Fabric",
+      "category": "Traditional and Local Crafts",
+      "provider": "Rajasthan Craft Academy",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "area": "Sanganer",
+      "mode": "Offline",
+      "fee": 1600,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Fabric preparation",
+        "Dye mixing",
+        "Block registration",
+        "Washing"
+      ]
+    },
+    {
+      "id": "india-coir-kollam",
+      "title": "Coir and Natural Fibre Products",
+      "category": "Traditional and Local Crafts",
+      "provider": "Kerala Coastal Skills Centre",
+      "state": "Kerala",
+      "district": "Kollam",
+      "area": "Kollam",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Fibre extraction",
+        "Spinning",
+        "Mat weaving",
+        "Product finish"
+      ]
+    },
+    {
+      "id": "india-sericulture-tumakuru",
+      "title": "Sericulture and Silk Reeling",
+      "category": "Sericulture",
+      "provider": "Karnataka Dairy Training Unit",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "area": "Tumakuru",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Mulberry care",
+        "Worm rearing",
+        "Cocoon handling",
+        "Reeling"
+      ]
+    },
+    {
+      "id": "india-digital-jaipur",
+      "title": "Digital Skills for Local Business",
+      "category": "Computer Basics",
+      "provider": "Sage Institute of Technology",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "area": "Jaipur",
+      "mode": "Hybrid",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Typing",
+        "Digital payments",
+        "Online listings",
+        "Safe browsing"
+      ]
+    },
+    {
+      "id": "india-photography-mumbai",
+      "title": "Photography and Video for Events",
+      "category": "Photography and Video",
+      "provider": "Northfield Business School",
+      "state": "Maharashtra",
+      "district": "Mumbai Suburban",
+      "area": "Andheri",
+      "mode": "Offline",
+      "fee": 6000,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Camera settings",
+        "Lighting",
+        "Framing",
+        "Editing"
+      ]
+    },
+    {
+      "id": "india-accounting-ahmedabad",
+      "title": "Bookkeeping for Small Shops",
+      "category": "Accounting",
+      "provider": "Northfield Business School",
+      "state": "Gujarat",
+      "district": "Ahmedabad",
+      "area": "Ahmedabad",
+      "mode": "Offline",
+      "fee": 2500,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Day book",
+        "Cash book",
+        "Stock records",
+        "GST basics"
+      ]
+    },
+    {
+      "id": "ka-bengaluru-fullstack",
+      "title": "Full-Stack Web Development Bootcamp",
+      "category": "Web Development",
+      "provider": "Bengaluru Digital Skills Hub",
+      "state": "Karnataka",
+      "district": "Bengaluru Urban",
+      "area": "Bengaluru",
+      "mode": "Hybrid",
+      "fee": 3500,
+      "weeks": 16,
+      "hoursPerWeek": 10,
+      "level": "Intermediate",
+      "eligibility": "Graduate",
+      "certificate": true,
+      "skills": [
+        "React",
+        "Node.js",
+        "SQL",
+        "Git",
+        "Deployment"
+      ]
+    },
+    {
+      "id": "ka-bengaluru-data-analytics",
+      "title": "Data Analytics with Python and SQL",
+      "category": "Data Analytics",
+      "provider": "Bengaluru Digital Skills Hub",
+      "state": "Karnataka",
+      "district": "Bengaluru Urban",
+      "area": "Bengaluru",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Python basics",
+        "SQL",
+        "Data cleaning",
+        "Charts",
+        "Dashboards"
+      ]
+    },
+    {
+      "id": "ka-bengaluru-cyber",
+      "title": "Cybersecurity Essentials for Small Organisations",
+      "category": "Cybersecurity",
+      "provider": "Bengaluru Digital Skills Hub",
+      "state": "Karnataka",
+      "district": "Bengaluru Urban",
+      "area": "Bengaluru",
+      "mode": "Online",
+      "fee": 1800,
+      "weeks": 6,
+      "hoursPerWeek": 5,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Password management",
+        "Phishing awareness",
+        "Backups",
+        "Device safety"
+      ]
+    },
+    {
+      "id": "ka-mysuru-tailoring",
+      "title": "Tailoring and Boutique Finishing",
+      "category": "Tailoring and Stitching",
+      "provider": "Mysuru Women's Skill Centre",
+      "state": "Karnataka",
+      "district": "Mysuru",
+      "area": "Mysuru",
+      "mode": "Offline",
+      "fee": 700,
+      "weeks": 12,
+      "hoursPerWeek": 9,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Measurements",
+        "Machine stitching",
+        "Pattern reading",
+        "Garment finishing"
+      ]
+    },
+    {
+      "id": "ka-mandya-organic",
+      "title": "Organic Farming and Soil Health",
+      "category": "Agriculture and Organic Farming",
+      "provider": "Mandya Krishi Training Centre",
+      "state": "Karnataka",
+      "district": "Mandya",
+      "area": "Mandya",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 12,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Soil health",
+        "Composting",
+        "Seed selection",
+        "Organic pest control"
+      ]
+    },
+    {
+      "id": "ka-hubballi-welding",
+      "title": "Welding and Fabrication Practice",
+      "category": "Welding",
+      "provider": "North Karnataka Industrial Training Centre",
+      "state": "Karnataka",
+      "district": "Dharwad",
+      "area": "Hubballi",
+      "mode": "Offline",
+      "fee": 1200,
+      "weeks": 10,
+      "hoursPerWeek": 12,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Arc welding",
+        "Gas welding",
+        "Joint preparation",
+        "Workshop safety"
+      ]
+    },
+    {
+      "id": "tech-dsa-python",
+      "title": "Data Structures and Algorithms with Python",
+      "category": "Programming",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Arrays and lists",
+        "Stacks and queues",
+        "Trees",
+        "Graphs",
+        "Sorting",
+        "Searching"
+      ]
+    },
+    {
+      "id": "tech-java",
+      "title": "Java Programming Foundations",
+      "category": "Programming",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 1800,
+      "weeks": 8,
+      "hoursPerWeek": 5,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Java syntax",
+        "Classes and objects",
+        "Collections",
+        "Exceptions",
+        "File access"
+      ]
+    },
+    {
+      "id": "tech-c-cpp",
+      "title": "C and C++ Programming Basics",
+      "category": "Programming",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 5,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "C syntax",
+        "Pointers",
+        "Functions",
+        "Structures",
+        "C++ classes"
+      ]
+    },
+    {
+      "id": "tech-dbms",
+      "title": "Database Management and SQL",
+      "category": "Data Analytics",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 1500,
+      "weeks": 7,
+      "hoursPerWeek": 5,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Relational modelling",
+        "SQL queries",
+        "Joins",
+        "Indexes",
+        "Transactions"
+      ]
+    },
+    {
+      "id": "tech-networks",
+      "title": "Computer Networks Essentials",
+      "category": "Computer Networks",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 4,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "IP addressing",
+        "DNS",
+        "HTTP",
+        "Routing",
+        "Troubleshooting"
+      ]
+    },
+    {
+      "id": "tech-cloud",
+      "title": "Cloud Computing Foundations",
+      "category": "Cloud Computing",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 2200,
+      "weeks": 8,
+      "hoursPerWeek": 5,
+      "level": "Intermediate",
+      "eligibility": "Graduate",
+      "certificate": true,
+      "skills": [
+        "Virtual machines",
+        "Cloud storage",
+        "Networking",
+        "Identity and access",
+        "Cost control"
+      ]
+    },
+    {
+      "id": "tech-ml",
+      "title": "Machine Learning Basics",
+      "category": "AI and Data Science",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 2500,
+      "weeks": 9,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "Graduate",
+      "certificate": true,
+      "skills": [
+        "Data preparation",
+        "Regression",
+        "Classification",
+        "Model evaluation",
+        "Responsible AI"
+      ]
+    },
+    {
+      "id": "tech-data-science",
+      "title": "Data Science with Python",
+      "category": "AI and Data Science",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 2800,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "Graduate",
+      "certificate": true,
+      "skills": [
+        "pandas",
+        "Data cleaning",
+        "Visualisation",
+        "Statistics",
+        "Reporting"
+      ]
+    },
+    {
+      "id": "tech-react",
+      "title": "React Frontend Development",
+      "category": "Web Development",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 2000,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "React components",
+        "State",
+        "Forms",
+        "Data fetching",
+        "Deployment"
+      ]
+    },
+    {
+      "id": "tech-node",
+      "title": "Node.js Backend Development",
+      "category": "Web Development",
+      "provider": "CONNECT Online Skills",
+      "state": "",
+      "district": "",
+      "area": "",
+      "mode": "Online",
+      "fee": 2000,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "SQL",
+        "Authentication"
+      ]
+    },
+    {
+      "id": "india-solar-visakhapatnam",
+      "title": "Solar Panel Installation Assistant",
+      "category": "Solar and Renewable Energy",
+      "provider": "Andhra Coastal Skills Centre",
+      "state": "Andhra Pradesh",
+      "district": "Visakhapatnam",
+      "area": "Visakhapatnam",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Panel mounting",
+        "DC cabling",
+        "Safety harness",
+        "Multimeter checks"
+      ]
+    },
+    {
+      "id": "india-bamboo-itanagar",
+      "title": "Bamboo and Cane Craft",
+      "category": "Traditional and Local Crafts",
+      "provider": "Arunachal Craft Collective",
+      "state": "Arunachal Pradesh",
+      "district": "Itanagar Capital Complex",
+      "area": "Itanagar",
+      "mode": "Offline",
+      "fee": 500,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Bamboo splitting",
+        "Weaving",
+        "Joining",
+        "Finishing"
+      ]
+    },
+    {
+      "id": "india-data-entry-delhi",
+      "title": "Data Entry and Office Support",
+      "category": "Computer Basics",
+      "provider": "Delhi Office Skills Academy",
+      "state": "Delhi",
+      "district": "New Delhi",
+      "area": "New Delhi",
+      "mode": "Offline",
+      "fee": 1500,
+      "weeks": 4,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Typing",
+        "Spreadsheets",
+        "File management",
+        "Email"
+      ]
+    },
+    {
+      "id": "india-logistics-gurugram",
+      "title": "Warehouse and Logistics Operations",
+      "category": "Logistics and Warehousing",
+      "provider": "Haryana Logistics Training Hub",
+      "state": "Haryana",
+      "district": "Gurugram",
+      "area": "Gurugram",
+      "mode": "Offline",
+      "fee": 1800,
+      "weeks": 6,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Stock receiving",
+        "Order picking",
+        "Packing",
+        "Scanner use"
+      ]
+    },
+    {
+      "id": "india-hospitality-shimla",
+      "title": "Hospitality and Guest Service",
+      "category": "Hospitality and Tourism",
+      "provider": "Himachal Hospitality School",
+      "state": "Himachal Pradesh",
+      "district": "Shimla",
+      "area": "Shimla",
+      "mode": "Offline",
+      "fee": 1200,
+      "weeks": 6,
+      "hoursPerWeek": 7,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Guest welcome",
+        "Room checks",
+        "Booking records",
+        "Local guidance"
+      ]
+    },
+    {
+      "id": "india-handloom-srinagar",
+      "title": "Handloom and Carpet Weaving",
+      "category": "Handloom and Weaving",
+      "provider": "Kashmir Weavers Studio",
+      "state": "Jammu and Kashmir",
+      "district": "Srinagar",
+      "area": "Srinagar",
+      "mode": "Offline",
+      "fee": 600,
+      "weeks": 10,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Loom setup",
+        "Weaving",
+        "Design reading",
+        "Finishing"
+      ]
+    },
+    {
+      "id": "india-solar-leh",
+      "title": "Solar and Passive Heating Technician",
+      "category": "Solar and Renewable Energy",
+      "provider": "Ladakh Clean Energy Centre",
+      "state": "Ladakh",
+      "district": "Leh",
+      "area": "Leh",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 6,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Panel mounting",
+        "Wiring safety",
+        "Solar water heaters",
+        "Fault finding"
+      ]
+    },
+    {
+      "id": "india-handloom-imphal",
+      "title": "Handloom Weaving and Finishing",
+      "category": "Handloom and Weaving",
+      "provider": "Manipur Weavers Cooperative",
+      "state": "Manipur",
+      "district": "Imphal West",
+      "area": "Imphal",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Loom setting",
+        "Weaving",
+        "Border patterns",
+        "Finishing"
+      ]
+    },
+    {
+      "id": "india-tourism-shillong",
+      "title": "Local Tourist Guide and Homestay Host",
+      "category": "Hospitality and Tourism",
+      "provider": "Meghalaya Tourism Skills Room",
+      "state": "Meghalaya",
+      "district": "East Khasi Hills",
+      "area": "Shillong",
+      "mode": "Offline",
+      "fee": 900,
+      "weeks": 4,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Route planning",
+        "Local narration",
+        "Guest safety",
+        "Homestay records"
+      ]
+    },
+    {
+      "id": "india-bamboo-kohima",
+      "title": "Bamboo Utility Products",
+      "category": "Traditional and Local Crafts",
+      "provider": "Nagaland Craft Works",
+      "state": "Nagaland",
+      "district": "Kohima",
+      "area": "Kohima",
+      "mode": "Offline",
+      "fee": 700,
+      "weeks": 8,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Bamboo splitting",
+        "Weaving",
+        "Finishing",
+        "Pricing"
+      ]
+    },
+    {
+      "id": "india-healthcare-bhubaneswar",
+      "title": "Healthcare Assistant Essentials",
+      "category": "Healthcare Assistance",
+      "provider": "Odisha Care Training Centre",
+      "state": "Odisha",
+      "district": "Khordha",
+      "area": "Bhubaneswar",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "12th pass",
+      "certificate": true,
+      "skills": [
+        "Patient care",
+        "Infection control",
+        "Mobility support",
+        "Handover notes"
+      ]
+    },
+    {
+      "id": "india-childcare-puducherry",
+      "title": "Child and Elderly Care",
+      "category": "Childcare and Elderly Care",
+      "provider": "Puducherry Care Skills Centre",
+      "state": "Puducherry",
+      "district": "Puducherry",
+      "area": "Puducherry",
+      "mode": "Offline",
+      "fee": 800,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Daily care",
+        "Safe play",
+        "Medication reminders",
+        "Fall prevention"
+      ]
+    },
+    {
+      "id": "india-organic-gangtok",
+      "title": "Organic Farming and Terrace Crops",
+      "category": "Agriculture and Organic Farming",
+      "provider": "Sikkim Organic Training Farm",
+      "state": "Sikkim",
+      "district": "Gangtok",
+      "area": "Gangtok",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 8,
+      "hoursPerWeek": 7,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Composting",
+        "Seed raising",
+        "Crop care",
+        "Organic pest control"
+      ]
+    },
+    {
+      "id": "india-ac-hyderabad",
+      "title": "AC and Refrigeration Service",
+      "category": "Electrical Repair",
+      "provider": "Telangana Technical Training Room",
+      "state": "Telangana",
+      "district": "Hyderabad",
+      "area": "Hyderabad",
+      "mode": "Offline",
+      "fee": 2500,
+      "weeks": 12,
+      "hoursPerWeek": 8,
+      "level": "Intermediate",
+      "eligibility": "ITI / Diploma",
+      "certificate": true,
+      "skills": [
+        "AC installation",
+        "Gas charging",
+        "Leak detection",
+        "Preventive service"
+      ]
+    },
+    {
+      "id": "india-tailoring-agartala",
+      "title": "Tailoring and Stitching",
+      "category": "Tailoring and Stitching",
+      "provider": "Tripura Stitching Centre",
+      "state": "Tripura",
+      "district": "West Tripura",
+      "area": "Agartala",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Measurements",
+        "Machine stitching",
+        "Pattern reading",
+        "Finishing"
+      ]
+    },
+    {
+      "id": "india-mobile-lucknow",
+      "title": "Mobile Phone Repair",
+      "category": "Mobile Repair",
+      "provider": "Awadh Mobile Care Centre",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "area": "Lucknow",
+      "mode": "Offline",
+      "fee": 2000,
+      "weeks": 8,
+      "hoursPerWeek": 7,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Screen replacement",
+        "Battery testing",
+        "Charging faults",
+        "Software reset"
+      ]
+    },
+    {
+      "id": "india-yoga-dehradun",
+      "title": "Yoga and Community Wellness",
+      "category": "Yoga and Wellness",
+      "provider": "Dehradun Wellness School",
+      "state": "Uttarakhand",
+      "district": "Dehradun",
+      "area": "Dehradun",
+      "mode": "Offline",
+      "fee": 1500,
+      "weeks": 10,
+      "hoursPerWeek": 6,
+      "level": "Intermediate",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Asana practice",
+        "Breathing practice",
+        "Class planning",
+        "Safety cues"
+      ]
+    },
+    {
+      "id": "india-fisheries-portblair",
+      "title": "Fisheries and Fish Handling",
+      "category": "Fisheries",
+      "provider": "Island Fisheries Skills Room",
+      "state": "Andaman and Nicobar Islands",
+      "district": "South Andaman",
+      "area": "Port Blair",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 4,
+      "hoursPerWeek": 7,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Fish handling",
+        "Icing",
+        "Grading",
+        "Net repair"
+      ]
+    },
+    {
+      "id": "india-beauty-chandigarh",
+      "title": "Beauty and Wellness Basics",
+      "category": "Beauty and Wellness",
+      "provider": "Chandigarh Salon Skills Studio",
+      "state": "Chandigarh",
+      "district": "Chandigarh",
+      "area": "Chandigarh",
+      "mode": "Offline",
+      "fee": 2200,
+      "weeks": 6,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "Salon hygiene",
+        "Facial routine",
+        "Threading",
+        "Client handling"
+      ]
+    },
+    {
+      "id": "india-electrical-silvassa",
+      "title": "Electrical Repair & Wiring",
+      "category": "Electrical Repair",
+      "provider": "Vapi Industrial Skills Room",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "district": "Dadra and Nagar Haveli",
+      "area": "Silvassa",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 10,
+      "hoursPerWeek": 8,
+      "level": "Beginner",
+      "eligibility": "10th pass",
+      "certificate": true,
+      "skills": [
+        "House wiring",
+        "Switchboards",
+        "Earthing",
+        "Fault finding"
+      ]
+    },
+    {
+      "id": "india-fisheries-kavaratti",
+      "title": "Coastal Fisheries and Fish Handling",
+      "category": "Fisheries",
+      "provider": "Lakshadweep Coastal Skills Centre",
+      "state": "Lakshadweep",
+      "district": "Lakshadweep",
+      "area": "Kavaratti",
+      "mode": "Offline",
+      "fee": 0,
+      "weeks": 4,
+      "hoursPerWeek": 6,
+      "level": "Beginner",
+      "eligibility": "No formal qualification",
+      "certificate": true,
+      "skills": [
+        "Fish handling",
+        "Chilling",
+        "Packing",
+        "Gear care"
+      ]
+    }
+  ],
+  "categoryGroups": [
+    {
+      "name": "Digital Skills",
+      "categories": [
+        "Computer Basics",
+        "MS Office",
+        "Programming",
+        "Web Development",
+        "AI and Data Science",
+        "Data Analytics",
+        "Graphic Design",
+        "Digital Marketing"
+      ]
+    },
+    {
+      "name": "Vocational & Local Skills",
+      "categories": [
+        "Tailoring and Stitching",
+        "Embroidery",
+        "Handicrafts",
+        "Agriculture and Organic Farming",
+        "Dairy Farming",
+        "Food Processing",
+        "Cooking and Bakery",
+        "Electrical Repair",
+        "Plumbing",
+        "Welding",
+        "Carpentry",
+        "Mobile Repair",
+        "Beauty and Wellness",
+        "Pottery",
+        "Traditional and Local Crafts"
+      ]
+    },
+    {
+      "name": "Livelihood, Energy and Services",
+      "categories": [
+        "Handloom and Weaving",
+        "Fisheries",
+        "Poultry Farming",
+        "Sericulture",
+        "Solar and Renewable Energy",
+        "Automotive Repair",
+        "Hospitality and Tourism",
+        "Logistics and Warehousing",
+        "Construction",
+        "Childcare and Elderly Care",
+        "Leather Work",
+        "Jewellery Making",
+        "Yoga and Wellness",
+        "Photography and Video"
+      ]
+    },
+    {
+      "name": "Other Skills",
+      "categories": [
+        "Communication",
+        "Spoken English",
+        "Entrepreneurship",
+        "Accounting",
+        "Healthcare Assistance",
+        "Retail and Sales"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "Andhra Pradesh",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Alluri Sitharama Raju",
+          "cities": [
+            "Alluri Sitharama Raju"
+          ]
+        },
+        {
+          "name": "Anakapalli",
+          "cities": [
+            "Anakapalli"
+          ]
+        },
+        {
+          "name": "Anantapur",
+          "cities": [
+            "Anantapur"
+          ]
+        },
+        {
+          "name": "Annamayya",
+          "cities": [
+            "Annamayya"
+          ]
+        },
+        {
+          "name": "Bapatla",
+          "cities": [
+            "Bapatla"
+          ]
+        },
+        {
+          "name": "Chittoor",
+          "cities": [
+            "Chittoor"
+          ]
+        },
+        {
+          "name": "Dr. B.R. Ambedkar Konaseema",
+          "cities": [
+            "Dr. B.R. Ambedkar Konaseema"
+          ]
+        },
+        {
+          "name": "East Godavari",
+          "cities": [
+            "East Godavari",
+            "Rajahmundry",
+            "Peddapuram",
+            "Amalapuram"
+          ]
+        },
+        {
+          "name": "Eluru",
+          "cities": [
+            "Eluru"
+          ]
+        },
+        {
+          "name": "Guntur",
+          "cities": [
+            "Guntur",
+            "Tenali",
+            "Mangalagiri"
+          ]
+        },
+        {
+          "name": "Kakinada",
+          "cities": [
+            "Kakinada",
+            "Pithapuram",
+            "Samalkot"
+          ]
+        },
+        {
+          "name": "Krishna",
+          "cities": [
+            "Krishna",
+            "Machilipatnam",
+            "Gudivada"
+          ]
+        },
+        {
+          "name": "Kurnool",
+          "cities": [
+            "Kurnool",
+            "Adoni",
+            "Yemmiganur"
+          ]
+        },
+        {
+          "name": "Nandyal",
+          "cities": [
+            "Nandyal",
+            "Dhone",
+            "Atmakur"
+          ]
+        },
+        {
+          "name": "NTR",
+          "cities": [
+            "NTR",
+            "Vijayawada",
+            "Jaggayyapeta"
+          ]
+        },
+        {
+          "name": "Palnadu",
+          "cities": [
+            "Palnadu",
+            "Narasaraopet",
+            "Sattenapalle"
+          ]
+        },
+        {
+          "name": "Parvathipuram Manyam",
+          "cities": [
+            "Parvathipuram Manyam"
+          ]
+        },
+        {
+          "name": "Prakasam",
+          "cities": [
+            "Prakasam",
+            "Ongole",
+            "Chirala",
+            "Markapur"
+          ]
+        },
+        {
+          "name": "Sri Potti Sriramulu Nellore",
+          "cities": [
+            "Sri Potti Sriramulu Nellore",
+            "Nellore",
+            "Kavali",
+            "Gudur"
+          ]
+        },
+        {
+          "name": "Sri Sathya Sai",
+          "cities": [
+            "Sri Sathya Sai",
+            "Puttaparthi",
+            "Dharmavaram"
+          ]
+        },
+        {
+          "name": "Srikakulam",
+          "cities": [
+            "Srikakulam",
+            "Srikakulam",
+            "Palasa"
+          ]
+        },
+        {
+          "name": "Tirupati",
+          "cities": [
+            "Tirupati",
+            "Tirupati",
+            "Srikalahasti",
+            "Renigunta"
+          ]
+        },
+        {
+          "name": "Visakhapatnam",
+          "cities": [
+            "Visakhapatnam",
+            "Visakhapatnam",
+            "Gajuwaka",
+            "Bheemunipatnam"
+          ]
+        },
+        {
+          "name": "Vizianagaram",
+          "cities": [
+            "Vizianagaram",
+            "Vizianagaram",
+            "Bobbili"
+          ]
+        },
+        {
+          "name": "West Godavari",
+          "cities": [
+            "West Godavari",
+            "Bhimavaram",
+            "Tadepalligudem",
+            "Eluru"
+          ]
+        },
+        {
+          "name": "YSR Kadapa",
+          "cities": [
+            "YSR Kadapa",
+            "Kadapa",
+            "Proddatur",
+            "Badvel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Anjaw",
+          "cities": [
+            "Anjaw"
+          ]
+        },
+        {
+          "name": "Changlang",
+          "cities": [
+            "Changlang",
+            "Changlang",
+            "Miao"
+          ]
+        },
+        {
+          "name": "Dibang Valley",
+          "cities": [
+            "Dibang Valley"
+          ]
+        },
+        {
+          "name": "East Kameng",
+          "cities": [
+            "East Kameng"
+          ]
+        },
+        {
+          "name": "East Siang",
+          "cities": [
+            "East Siang",
+            "Pasighat"
+          ]
+        },
+        {
+          "name": "Itanagar Capital Complex",
+          "cities": [
+            "Itanagar Capital Complex",
+            "Itanagar",
+            "Naharlagun"
+          ]
+        },
+        {
+          "name": "Kamle",
+          "cities": [
+            "Kamle"
+          ]
+        },
+        {
+          "name": "Kra Daadi",
+          "cities": [
+            "Kra Daadi"
+          ]
+        },
+        {
+          "name": "Kurung Kumey",
+          "cities": [
+            "Kurung Kumey"
+          ]
+        },
+        {
+          "name": "Lepa Rada",
+          "cities": [
+            "Lepa Rada"
+          ]
+        },
+        {
+          "name": "Lohit",
+          "cities": [
+            "Lohit",
+            "Tezu"
+          ]
+        },
+        {
+          "name": "Longding",
+          "cities": [
+            "Longding"
+          ]
+        },
+        {
+          "name": "Lower Dibang Valley",
+          "cities": [
+            "Lower Dibang Valley",
+            "Roing"
+          ]
+        },
+        {
+          "name": "Lower Siang",
+          "cities": [
+            "Lower Siang"
+          ]
+        },
+        {
+          "name": "Lower Subansiri",
+          "cities": [
+            "Lower Subansiri",
+            "Ziro"
+          ]
+        },
+        {
+          "name": "Namsai",
+          "cities": [
+            "Namsai"
+          ]
+        },
+        {
+          "name": "Pakke Kessang",
+          "cities": [
+            "Pakke Kessang"
+          ]
+        },
+        {
+          "name": "Papum Pare",
+          "cities": [
+            "Papum Pare",
+            "Yupia",
+            "Doimukh"
+          ]
+        },
+        {
+          "name": "Shi Yomi",
+          "cities": [
+            "Shi Yomi"
+          ]
+        },
+        {
+          "name": "Siang",
+          "cities": [
+            "Siang"
+          ]
+        },
+        {
+          "name": "Tawang",
+          "cities": [
+            "Tawang",
+            "Tawang"
+          ]
+        },
+        {
+          "name": "Tirap",
+          "cities": [
+            "Tirap",
+            "Khonsa"
+          ]
+        },
+        {
+          "name": "Upper Siang",
+          "cities": [
+            "Upper Siang"
+          ]
+        },
+        {
+          "name": "Upper Subansiri",
+          "cities": [
+            "Upper Subansiri"
+          ]
+        },
+        {
+          "name": "West Kameng",
+          "cities": [
+            "West Kameng",
+            "Bomdila"
+          ]
+        },
+        {
+          "name": "West Siang",
+          "cities": [
+            "West Siang",
+            "Aalo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Assam",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Bajali",
+          "cities": [
+            "Bajali",
+            "Pathsala"
+          ]
+        },
+        {
+          "name": "Baksa",
+          "cities": [
+            "Baksa",
+            "Mushalpur"
+          ]
+        },
+        {
+          "name": "Barpeta",
+          "cities": [
+            "Barpeta",
+            "Barpeta",
+            "Howly"
+          ]
+        },
+        {
+          "name": "Biswanath",
+          "cities": [
+            "Biswanath",
+            "Biswanath Chariali"
+          ]
+        },
+        {
+          "name": "Bongaigaon",
+          "cities": [
+            "Bongaigaon",
+            "Bongaigaon"
+          ]
+        },
+        {
+          "name": "Cachar",
+          "cities": [
+            "Cachar",
+            "Silchar"
+          ]
+        },
+        {
+          "name": "Charaideo",
+          "cities": [
+            "Charaideo",
+            "Sonari"
+          ]
+        },
+        {
+          "name": "Chirang",
+          "cities": [
+            "Chirang",
+            "Kajalgaon"
+          ]
+        },
+        {
+          "name": "Darrang",
+          "cities": [
+            "Darrang",
+            "Mangaldoi"
+          ]
+        },
+        {
+          "name": "Dhemaji",
+          "cities": [
+            "Dhemaji",
+            "Dhemaji"
+          ]
+        },
+        {
+          "name": "Dhubri",
+          "cities": [
+            "Dhubri",
+            "Dhubri",
+            "Bilasipara"
+          ]
+        },
+        {
+          "name": "Dibrugarh",
+          "cities": [
+            "Dibrugarh",
+            "Dibrugarh",
+            "Naharkatia",
+            "Duliajan"
+          ]
+        },
+        {
+          "name": "Dima Hasao",
+          "cities": [
+            "Dima Hasao",
+            "Haflong"
+          ]
+        },
+        {
+          "name": "Goalpara",
+          "cities": [
+            "Goalpara",
+            "Goalpara"
+          ]
+        },
+        {
+          "name": "Golaghat",
+          "cities": [
+            "Golaghat",
+            "Golaghat",
+            "Bokakhat"
+          ]
+        },
+        {
+          "name": "Hailakandi",
+          "cities": [
+            "Hailakandi",
+            "Hailakandi"
+          ]
+        },
+        {
+          "name": "Hojai",
+          "cities": [
+            "Hojai",
+            "Hojai"
+          ]
+        },
+        {
+          "name": "Jorhat",
+          "cities": [
+            "Jorhat",
+            "Jorhat",
+            "Mariani"
+          ]
+        },
+        {
+          "name": "Kamrup",
+          "cities": [
+            "Kamrup",
+            "Amingaon",
+            "Rangia"
+          ]
+        },
+        {
+          "name": "Kamrup Metropolitan",
+          "cities": [
+            "Kamrup Metropolitan",
+            "Guwahati",
+            "Dispur"
+          ]
+        },
+        {
+          "name": "Karbi Anglong",
+          "cities": [
+            "Karbi Anglong",
+            "Diphu"
+          ]
+        },
+        {
+          "name": "Karimganj",
+          "cities": [
+            "Karimganj",
+            "Karimganj"
+          ]
+        },
+        {
+          "name": "Kokrajhar",
+          "cities": [
+            "Kokrajhar",
+            "Kokrajhar"
+          ]
+        },
+        {
+          "name": "Lakhimpur",
+          "cities": [
+            "Lakhimpur",
+            "North Lakhimpur"
+          ]
+        },
+        {
+          "name": "Majuli",
+          "cities": [
+            "Majuli",
+            "Garamur"
+          ]
+        },
+        {
+          "name": "Morigaon",
+          "cities": [
+            "Morigaon",
+            "Morigaon"
+          ]
+        },
+        {
+          "name": "Nagaon",
+          "cities": [
+            "Nagaon",
+            "Nagaon"
+          ]
+        },
+        {
+          "name": "Nalbari",
+          "cities": [
+            "Nalbari",
+            "Nalbari"
+          ]
+        },
+        {
+          "name": "Sivasagar",
+          "cities": [
+            "Sivasagar",
+            "Sivasagar",
+            "Nazira"
+          ]
+        },
+        {
+          "name": "Sonitpur",
+          "cities": [
+            "Sonitpur",
+            "Tezpur"
+          ]
+        },
+        {
+          "name": "South Salmara-Mankachar",
+          "cities": [
+            "South Salmara-Mankachar",
+            "Hatsingimari"
+          ]
+        },
+        {
+          "name": "Tamulpur",
+          "cities": [
+            "Tamulpur",
+            "Tamulpur"
+          ]
+        },
+        {
+          "name": "Tinsukia",
+          "cities": [
+            "Tinsukia",
+            "Tinsukia",
+            "Digboi",
+            "Margherita"
+          ]
+        },
+        {
+          "name": "Udalguri",
+          "cities": [
+            "Udalguri",
+            "Udalguri"
+          ]
+        },
+        {
+          "name": "West Karbi Anglong",
+          "cities": [
+            "West Karbi Anglong",
+            "Hamren"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bihar",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Araria",
+          "cities": [
+            "Araria",
+            "Araria",
+            "Forbesganj"
+          ]
+        },
+        {
+          "name": "Arwal",
+          "cities": [
+            "Arwal",
+            "Arwal"
+          ]
+        },
+        {
+          "name": "Aurangabad",
+          "cities": [
+            "Aurangabad",
+            "Aurangabad",
+            "Dehri"
+          ]
+        },
+        {
+          "name": "Banka",
+          "cities": [
+            "Banka",
+            "Banka"
+          ]
+        },
+        {
+          "name": "Begusarai",
+          "cities": [
+            "Begusarai",
+            "Begusarai"
+          ]
+        },
+        {
+          "name": "Bhagalpur",
+          "cities": [
+            "Bhagalpur",
+            "Bhagalpur",
+            "Naugachia"
+          ]
+        },
+        {
+          "name": "Bhojpur",
+          "cities": [
+            "Bhojpur",
+            "Arrah",
+            "Jagdishpur"
+          ]
+        },
+        {
+          "name": "Buxar",
+          "cities": [
+            "Buxar",
+            "Buxar"
+          ]
+        },
+        {
+          "name": "Darbhanga",
+          "cities": [
+            "Darbhanga",
+            "Darbhanga"
+          ]
+        },
+        {
+          "name": "East Champaran",
+          "cities": [
+            "East Champaran",
+            "Motihari",
+            "Raxaul"
+          ]
+        },
+        {
+          "name": "Gaya",
+          "cities": [
+            "Gaya",
+            "Gaya",
+            "Bodh Gaya"
+          ]
+        },
+        {
+          "name": "Gopalganj",
+          "cities": [
+            "Gopalganj",
+            "Gopalganj"
+          ]
+        },
+        {
+          "name": "Jamui",
+          "cities": [
+            "Jamui",
+            "Jamui"
+          ]
+        },
+        {
+          "name": "Jehanabad",
+          "cities": [
+            "Jehanabad",
+            "Jehanabad"
+          ]
+        },
+        {
+          "name": "Kaimur",
+          "cities": [
+            "Kaimur",
+            "Bhabua"
+          ]
+        },
+        {
+          "name": "Katihar",
+          "cities": [
+            "Katihar",
+            "Katihar"
+          ]
+        },
+        {
+          "name": "Khagaria",
+          "cities": [
+            "Khagaria",
+            "Khagaria"
+          ]
+        },
+        {
+          "name": "Kishanganj",
+          "cities": [
+            "Kishanganj",
+            "Kishanganj"
+          ]
+        },
+        {
+          "name": "Lakhisarai",
+          "cities": [
+            "Lakhisarai",
+            "Lakhisarai"
+          ]
+        },
+        {
+          "name": "Madhepura",
+          "cities": [
+            "Madhepura",
+            "Madhepura"
+          ]
+        },
+        {
+          "name": "Madhubani",
+          "cities": [
+            "Madhubani",
+            "Madhubani"
+          ]
+        },
+        {
+          "name": "Munger",
+          "cities": [
+            "Munger",
+            "Munger",
+            "Jamalpur"
+          ]
+        },
+        {
+          "name": "Muzaffarpur",
+          "cities": [
+            "Muzaffarpur",
+            "Muzaffarpur"
+          ]
+        },
+        {
+          "name": "Nalanda",
+          "cities": [
+            "Nalanda",
+            "Bihar Sharif",
+            "Rajgir"
+          ]
+        },
+        {
+          "name": "Nawada",
+          "cities": [
+            "Nawada",
+            "Nawada"
+          ]
+        },
+        {
+          "name": "Patna",
+          "cities": [
+            "Patna",
+            "Patna",
+            "Danapur",
+            "Phulwari Sharif"
+          ]
+        },
+        {
+          "name": "Purnia",
+          "cities": [
+            "Purnia",
+            "Purnia"
+          ]
+        },
+        {
+          "name": "Rohtas",
+          "cities": [
+            "Rohtas",
+            "Sasaram",
+            "Dehri"
+          ]
+        },
+        {
+          "name": "Saharsa",
+          "cities": [
+            "Saharsa",
+            "Saharsa"
+          ]
+        },
+        {
+          "name": "Samastipur",
+          "cities": [
+            "Samastipur",
+            "Samastipur"
+          ]
+        },
+        {
+          "name": "Saran",
+          "cities": [
+            "Saran",
+            "Chapra"
+          ]
+        },
+        {
+          "name": "Sheikhpura",
+          "cities": [
+            "Sheikhpura",
+            "Sheikhpura"
+          ]
+        },
+        {
+          "name": "Sheohar",
+          "cities": [
+            "Sheohar",
+            "Sheohar"
+          ]
+        },
+        {
+          "name": "Sitamarhi",
+          "cities": [
+            "Sitamarhi",
+            "Sitamarhi"
+          ]
+        },
+        {
+          "name": "Siwan",
+          "cities": [
+            "Siwan",
+            "Siwan"
+          ]
+        },
+        {
+          "name": "Supaul",
+          "cities": [
+            "Supaul",
+            "Supaul"
+          ]
+        },
+        {
+          "name": "Vaishali",
+          "cities": [
+            "Vaishali",
+            "Hajipur"
+          ]
+        },
+        {
+          "name": "West Champaran",
+          "cities": [
+            "West Champaran",
+            "Bettiah"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chhattisgarh",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Balod",
+          "cities": [
+            "Balod",
+            "Balod"
+          ]
+        },
+        {
+          "name": "Baloda Bazar",
+          "cities": [
+            "Baloda Bazar",
+            "Baloda Bazar"
+          ]
+        },
+        {
+          "name": "Balrampur",
+          "cities": [
+            "Balrampur",
+            "Balrampur"
+          ]
+        },
+        {
+          "name": "Bastar",
+          "cities": [
+            "Bastar",
+            "Jagdalpur"
+          ]
+        },
+        {
+          "name": "Bemetara",
+          "cities": [
+            "Bemetara",
+            "Bemetara"
+          ]
+        },
+        {
+          "name": "Bijapur",
+          "cities": [
+            "Bijapur",
+            "Bijapur"
+          ]
+        },
+        {
+          "name": "Bilaspur",
+          "cities": [
+            "Bilaspur",
+            "Bilaspur"
+          ]
+        },
+        {
+          "name": "Dantewada",
+          "cities": [
+            "Dantewada",
+            "Dantewada"
+          ]
+        },
+        {
+          "name": "Dhamtari",
+          "cities": [
+            "Dhamtari",
+            "Dhamtari"
+          ]
+        },
+        {
+          "name": "Durg",
+          "cities": [
+            "Durg",
+            "Durg",
+            "Bhilai",
+            "Bhilai Nagar"
+          ]
+        },
+        {
+          "name": "Gariaband",
+          "cities": [
+            "Gariaband",
+            "Gariaband"
+          ]
+        },
+        {
+          "name": "Gaurela-Pendra-Marwahi",
+          "cities": [
+            "Gaurela-Pendra-Marwahi",
+            "Pendra"
+          ]
+        },
+        {
+          "name": "Janjgir-Champa",
+          "cities": [
+            "Janjgir-Champa",
+            "Janjgir",
+            "Champa"
+          ]
+        },
+        {
+          "name": "Jashpur",
+          "cities": [
+            "Jashpur",
+            "Jashpur Nagar"
+          ]
+        },
+        {
+          "name": "Kabirdham",
+          "cities": [
+            "Kabirdham",
+            "Kawardha"
+          ]
+        },
+        {
+          "name": "Kanker",
+          "cities": [
+            "Kanker",
+            "Kanker"
+          ]
+        },
+        {
+          "name": "Khairagarh-Chhuikhadan-Gandai",
+          "cities": [
+            "Khairagarh-Chhuikhadan-Gandai",
+            "Khairagarh"
+          ]
+        },
+        {
+          "name": "Kondagaon",
+          "cities": [
+            "Kondagaon",
+            "Kondagaon"
+          ]
+        },
+        {
+          "name": "Korba",
+          "cities": [
+            "Korba",
+            "Korba",
+            "Katghora"
+          ]
+        },
+        {
+          "name": "Koriya",
+          "cities": [
+            "Koriya",
+            "Baikunthpur"
+          ]
+        },
+        {
+          "name": "Mahasamund",
+          "cities": [
+            "Mahasamund",
+            "Mahasamund"
+          ]
+        },
+        {
+          "name": "Manendragarh-Chirmiri-Bharatpur",
+          "cities": [
+            "Manendragarh-Chirmiri-Bharatpur",
+            "Manendragarh"
+          ]
+        },
+        {
+          "name": "Mohla-Manpur-Ambagarh Chowki",
+          "cities": [
+            "Mohla-Manpur-Ambagarh Chowki",
+            "Mohla"
+          ]
+        },
+        {
+          "name": "Mungeli",
+          "cities": [
+            "Mungeli",
+            "Mungeli"
+          ]
+        },
+        {
+          "name": "Narayanpur",
+          "cities": [
+            "Narayanpur",
+            "Narayanpur"
+          ]
+        },
+        {
+          "name": "Raigarh",
+          "cities": [
+            "Raigarh",
+            "Raigarh"
+          ]
+        },
+        {
+          "name": "Raipur",
+          "cities": [
+            "Raipur",
+            "Raipur",
+            "Mowa"
+          ]
+        },
+        {
+          "name": "Rajnandgaon",
+          "cities": [
+            "Rajnandgaon",
+            "Rajnandgaon"
+          ]
+        },
+        {
+          "name": "Sarangarh-Bilaigarh",
+          "cities": [
+            "Sarangarh-Bilaigarh",
+            "Sarangarh"
+          ]
+        },
+        {
+          "name": "Shakti",
+          "cities": [
+            "Shakti",
+            "Shakti"
+          ]
+        },
+        {
+          "name": "Sukma",
+          "cities": [
+            "Sukma",
+            "Sukma"
+          ]
+        },
+        {
+          "name": "Surajpur",
+          "cities": [
+            "Surajpur",
+            "Surajpur"
+          ]
+        },
+        {
+          "name": "Surguja",
+          "cities": [
+            "Surguja",
+            "Ambikapur"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Goa",
+      "type": "State",
+      "districts": [
+        {
+          "name": "North Goa",
+          "cities": [
+            "North Goa",
+            "Panaji",
+            "Mapusa",
+            "Calangute",
+            "Bicholim"
+          ]
+        },
+        {
+          "name": "South Goa",
+          "cities": [
+            "South Goa",
+            "Margao",
+            "Vasco da Gama",
+            "Ponda",
+            "Cuncolim"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gujarat",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Ahmedabad",
+          "cities": [
+            "Ahmedabad",
+            "Sanand",
+            "Dholka",
+            "Bavla"
+          ]
+        },
+        {
+          "name": "Amreli",
+          "cities": [
+            "Amreli",
+            "Amreli",
+            "Savarkundla"
+          ]
+        },
+        {
+          "name": "Anand",
+          "cities": [
+            "Anand",
+            "Vallabh Vidyanagar",
+            "Karamsad",
+            "Khambhat"
+          ]
+        },
+        {
+          "name": "Aravalli",
+          "cities": [
+            "Aravalli",
+            "Modasa"
+          ]
+        },
+        {
+          "name": "Banaskantha",
+          "cities": [
+            "Banaskantha",
+            "Palanpur",
+            "Deesa"
+          ]
+        },
+        {
+          "name": "Bharuch",
+          "cities": [
+            "Bharuch",
+            "Ankleshwar",
+            "Jambusar"
+          ]
+        },
+        {
+          "name": "Bhavnagar",
+          "cities": [
+            "Bhavnagar",
+            "Palitana",
+            "Sihor"
+          ]
+        },
+        {
+          "name": "Botad",
+          "cities": [
+            "Botad",
+            "Botad"
+          ]
+        },
+        {
+          "name": "Chhota Udaipur",
+          "cities": [
+            "Chhota Udaipur",
+            "Chhota Udaipur"
+          ]
+        },
+        {
+          "name": "Dahod",
+          "cities": [
+            "Dahod",
+            "Dahod"
+          ]
+        },
+        {
+          "name": "Dang",
+          "cities": [
+            "Dang",
+            "Ahwa"
+          ]
+        },
+        {
+          "name": "Devbhoomi Dwarka",
+          "cities": [
+            "Devbhoomi Dwarka",
+            "Khambhalia",
+            "Dwarka"
+          ]
+        },
+        {
+          "name": "Gandhinagar",
+          "cities": [
+            "Gandhinagar",
+            "Kalol",
+            "Mansa"
+          ]
+        },
+        {
+          "name": "Gir Somnath",
+          "cities": [
+            "Gir Somnath",
+            "Veraval",
+            "Somnath"
+          ]
+        },
+        {
+          "name": "Jamnagar",
+          "cities": [
+            "Jamnagar",
+            "Jamnagar",
+            "Dhrol"
+          ]
+        },
+        {
+          "name": "Junagadh",
+          "cities": [
+            "Junagadh",
+            "Keshod",
+            "Mangrol"
+          ]
+        },
+        {
+          "name": "Kheda",
+          "cities": [
+            "Kheda",
+            "Nadiad",
+            "Kapadvanj"
+          ]
+        },
+        {
+          "name": "Kutch",
+          "cities": [
+            "Kutch",
+            "Bhuj",
+            "Anjar",
+            "Gandhidham",
+            "Mandvi"
+          ]
+        },
+        {
+          "name": "Mahisagar",
+          "cities": [
+            "Mahisagar",
+            "Lunawada"
+          ]
+        },
+        {
+          "name": "Mehsana",
+          "cities": [
+            "Mehsana",
+            "Unjha",
+            "Kadi",
+            "Visnagar"
+          ]
+        },
+        {
+          "name": "Morbi",
+          "cities": [
+            "Morbi",
+            "Morbi",
+            "Wankaner"
+          ]
+        },
+        {
+          "name": "Narmada",
+          "cities": [
+            "Narmada",
+            "Rajpipla"
+          ]
+        },
+        {
+          "name": "Navsari",
+          "cities": [
+            "Navsari",
+            "Navsari",
+            "Bilimora"
+          ]
+        },
+        {
+          "name": "Panchmahal",
+          "cities": [
+            "Panchmahal",
+            "Godhra",
+            "Halol"
+          ]
+        },
+        {
+          "name": "Patan",
+          "cities": [
+            "Patan",
+            "Patan",
+            "Sidhpur"
+          ]
+        },
+        {
+          "name": "Porbandar",
+          "cities": [
+            "Porbandar",
+            "Porbandar"
+          ]
+        },
+        {
+          "name": "Rajkot",
+          "cities": [
+            "Rajkot",
+            "Gondal",
+            "Jetpur",
+            "Dhoraji"
+          ]
+        },
+        {
+          "name": "Sabarkantha",
+          "cities": [
+            "Sabarkantha",
+            "Himmatnagar"
+          ]
+        },
+        {
+          "name": "Surat",
+          "cities": [
+            "Surat",
+            "Bardoli",
+            "Olpad",
+            "Kamrej"
+          ]
+        },
+        {
+          "name": "Surendranagar",
+          "cities": [
+            "Surendranagar",
+            "Surendranagar",
+            "Wadhwan"
+          ]
+        },
+        {
+          "name": "Tapi",
+          "cities": [
+            "Tapi",
+            "Vyara"
+          ]
+        },
+        {
+          "name": "Vadodara",
+          "cities": [
+            "Vadodara",
+            "Padra",
+            "Karjan"
+          ]
+        },
+        {
+          "name": "Valsad",
+          "cities": [
+            "Valsad",
+            "Vapi",
+            "Pardi"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Haryana",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Ambala",
+          "cities": [
+            "Ambala",
+            "Ambala Cantt",
+            "Naraingarh"
+          ]
+        },
+        {
+          "name": "Bhiwani",
+          "cities": [
+            "Bhiwani",
+            "Bhiwani",
+            "Loharu"
+          ]
+        },
+        {
+          "name": "Charkhi Dadri",
+          "cities": [
+            "Charkhi Dadri",
+            "Charkhi Dadri"
+          ]
+        },
+        {
+          "name": "Faridabad",
+          "cities": [
+            "Faridabad",
+            "Faridabad",
+            "Ballabgarh"
+          ]
+        },
+        {
+          "name": "Fatehabad",
+          "cities": [
+            "Fatehabad",
+            "Fatehabad"
+          ]
+        },
+        {
+          "name": "Gurugram",
+          "cities": [
+            "Gurugram",
+            "Gurugram",
+            "Manesar",
+            "Badshahpur"
+          ]
+        },
+        {
+          "name": "Hisar",
+          "cities": [
+            "Hisar",
+            "Hisar"
+          ]
+        },
+        {
+          "name": "Jhajjar",
+          "cities": [
+            "Jhajjar",
+            "Jhajjar",
+            "Bahadurgarh"
+          ]
+        },
+        {
+          "name": "Jind",
+          "cities": [
+            "Jind",
+            "Jind",
+            "Narwana"
+          ]
+        },
+        {
+          "name": "Kaithal",
+          "cities": [
+            "Kaithal",
+            "Kaithal"
+          ]
+        },
+        {
+          "name": "Karnal",
+          "cities": [
+            "Karnal",
+            "Karnal",
+            "Gharaunda"
+          ]
+        },
+        {
+          "name": "Kurukshetra",
+          "cities": [
+            "Kurukshetra",
+            "Thanesar",
+            "Pehowa"
+          ]
+        },
+        {
+          "name": "Mahendragarh",
+          "cities": [
+            "Mahendragarh",
+            "Narnaul"
+          ]
+        },
+        {
+          "name": "Nuh",
+          "cities": [
+            "Nuh",
+            "Nuh",
+            "Ferozepur Jhirka"
+          ]
+        },
+        {
+          "name": "Palwal",
+          "cities": [
+            "Palwal",
+            "Palwal",
+            "Hodal"
+          ]
+        },
+        {
+          "name": "Panchkula",
+          "cities": [
+            "Panchkula",
+            "Panchkula",
+            "Kalka"
+          ]
+        },
+        {
+          "name": "Panipat",
+          "cities": [
+            "Panipat",
+            "Panipat",
+            "Samalkha"
+          ]
+        },
+        {
+          "name": "Rewari",
+          "cities": [
+            "Rewari",
+            "Rewari",
+            "Bawal"
+          ]
+        },
+        {
+          "name": "Rohtak",
+          "cities": [
+            "Rohtak",
+            "Rohtak",
+            "Meham"
+          ]
+        },
+        {
+          "name": "Sirsa",
+          "cities": [
+            "Sirsa",
+            "Sirsa",
+            "Dabwali"
+          ]
+        },
+        {
+          "name": "Sonipat",
+          "cities": [
+            "Sonipat",
+            "Sonipat",
+            "Gohana"
+          ]
+        },
+        {
+          "name": "Yamunanagar",
+          "cities": [
+            "Yamunanagar",
+            "Yamunanagar",
+            "Jagadhri"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Himachal Pradesh",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Bilaspur",
+          "cities": [
+            "Bilaspur",
+            "Bilaspur"
+          ]
+        },
+        {
+          "name": "Chamba",
+          "cities": [
+            "Chamba",
+            "Chamba",
+            "Dalhousie"
+          ]
+        },
+        {
+          "name": "Hamirpur",
+          "cities": [
+            "Hamirpur",
+            "Hamirpur"
+          ]
+        },
+        {
+          "name": "Kangra",
+          "cities": [
+            "Kangra",
+            "Dharamshala",
+            "Palampur",
+            "Kangra"
+          ]
+        },
+        {
+          "name": "Kinnaur",
+          "cities": [
+            "Kinnaur",
+            "Reckong Peo"
+          ]
+        },
+        {
+          "name": "Kullu",
+          "cities": [
+            "Kullu",
+            "Kullu",
+            "Manali",
+            "Bhuntar"
+          ]
+        },
+        {
+          "name": "Lahaul and Spiti",
+          "cities": [
+            "Lahaul and Spiti",
+            "Keylong"
+          ]
+        },
+        {
+          "name": "Mandi",
+          "cities": [
+            "Mandi",
+            "Mandi",
+            "Sundernagar"
+          ]
+        },
+        {
+          "name": "Shimla",
+          "cities": [
+            "Shimla",
+            "Shimla",
+            "Rampur",
+            "Rohru"
+          ]
+        },
+        {
+          "name": "Sirmaur",
+          "cities": [
+            "Sirmaur",
+            "Nahan",
+            "Paonta Sahib"
+          ]
+        },
+        {
+          "name": "Solan",
+          "cities": [
+            "Solan",
+            "Solan",
+            "Baddi",
+            "Nalagarh"
+          ]
+        },
+        {
+          "name": "Una",
+          "cities": [
+            "Una",
+            "Una",
+            "Mehatpur"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jharkhand",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Bokaro",
+          "cities": [
+            "Bokaro",
+            "Bokaro Steel City",
+            "Chas"
+          ]
+        },
+        {
+          "name": "Chatra",
+          "cities": [
+            "Chatra",
+            "Chatra"
+          ]
+        },
+        {
+          "name": "Deoghar",
+          "cities": [
+            "Deoghar",
+            "Deoghar",
+            "Madhupur"
+          ]
+        },
+        {
+          "name": "Dhanbad",
+          "cities": [
+            "Dhanbad",
+            "Dhanbad",
+            "Jharia",
+            "Sindri"
+          ]
+        },
+        {
+          "name": "Dumka",
+          "cities": [
+            "Dumka",
+            "Dumka"
+          ]
+        },
+        {
+          "name": "East Singhbhum",
+          "cities": [
+            "East Singhbhum",
+            "Jamshedpur",
+            "Ghatshila"
+          ]
+        },
+        {
+          "name": "Garhwa",
+          "cities": [
+            "Garhwa",
+            "Garhwa"
+          ]
+        },
+        {
+          "name": "Giridih",
+          "cities": [
+            "Giridih",
+            "Giridih"
+          ]
+        },
+        {
+          "name": "Godda",
+          "cities": [
+            "Godda",
+            "Godda"
+          ]
+        },
+        {
+          "name": "Gumla",
+          "cities": [
+            "Gumla",
+            "Gumla"
+          ]
+        },
+        {
+          "name": "Hazaribagh",
+          "cities": [
+            "Hazaribagh",
+            "Hazaribagh"
+          ]
+        },
+        {
+          "name": "Jamtara",
+          "cities": [
+            "Jamtara",
+            "Jamtara"
+          ]
+        },
+        {
+          "name": "Khunti",
+          "cities": [
+            "Khunti",
+            "Khunti"
+          ]
+        },
+        {
+          "name": "Koderma",
+          "cities": [
+            "Koderma",
+            "Koderma"
+          ]
+        },
+        {
+          "name": "Latehar",
+          "cities": [
+            "Latehar",
+            "Latehar"
+          ]
+        },
+        {
+          "name": "Lohardaga",
+          "cities": [
+            "Lohardaga",
+            "Lohardaga"
+          ]
+        },
+        {
+          "name": "Pakur",
+          "cities": [
+            "Pakur",
+            "Pakur"
+          ]
+        },
+        {
+          "name": "Palamu",
+          "cities": [
+            "Palamu",
+            "Daltonganj"
+          ]
+        },
+        {
+          "name": "Ramgarh",
+          "cities": [
+            "Ramgarh",
+            "Ramgarh",
+            "Patratu"
+          ]
+        },
+        {
+          "name": "Ranchi",
+          "cities": [
+            "Ranchi",
+            "Ranchi",
+            "Hatia",
+            "Kanke"
+          ]
+        },
+        {
+          "name": "Sahibganj",
+          "cities": [
+            "Sahibganj",
+            "Sahibganj"
+          ]
+        },
+        {
+          "name": "Seraikela Kharsawan",
+          "cities": [
+            "Seraikela Kharsawan",
+            "Seraikela"
+          ]
+        },
+        {
+          "name": "Simdega",
+          "cities": [
+            "Simdega",
+            "Simdega"
+          ]
+        },
+        {
+          "name": "West Singhbhum",
+          "cities": [
+            "West Singhbhum",
+            "Chaibasa"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Karnataka",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Bagalkot",
+          "cities": [
+            "Bagalkot",
+            "Bagalkot",
+            "Jamkhandi"
+          ]
+        },
+        {
+          "name": "Ballari",
+          "cities": [
+            "Ballari",
+            "Ballari",
+            "Hospet"
+          ]
+        },
+        {
+          "name": "Belagavi",
+          "cities": [
+            "Belagavi",
+            "Belagavi",
+            "Gokak",
+            "Nipani"
+          ]
+        },
+        {
+          "name": "Bengaluru Rural",
+          "cities": [
+            "Bengaluru Rural",
+            "Doddaballapur",
+            "Devanahalli",
+            "Hoskote"
+          ]
+        },
+        {
+          "name": "Bengaluru Urban",
+          "cities": [
+            "Bengaluru Urban",
+            "Bengaluru",
+            "Yelahanka",
+            "Whitefield",
+            "Electronic City"
+          ]
+        },
+        {
+          "name": "Bidar",
+          "cities": [
+            "Bidar",
+            "Bidar",
+            "Basavakalyan"
+          ]
+        },
+        {
+          "name": "Chamarajanagar",
+          "cities": [
+            "Chamarajanagar",
+            "Chamarajanagar"
+          ]
+        },
+        {
+          "name": "Chikkaballapur",
+          "cities": [
+            "Chikkaballapur",
+            "Chikkaballapur"
+          ]
+        },
+        {
+          "name": "Chikkamagaluru",
+          "cities": [
+            "Chikkamagaluru",
+            "Chikkamagaluru",
+            "Mudigere"
+          ]
+        },
+        {
+          "name": "Chitradurga",
+          "cities": [
+            "Chitradurga",
+            "Chitradurga"
+          ]
+        },
+        {
+          "name": "Dakshina Kannada",
+          "cities": [
+            "Dakshina Kannada",
+            "Mangaluru",
+            "Puttur",
+            "Ullal"
+          ]
+        },
+        {
+          "name": "Davanagere",
+          "cities": [
+            "Davanagere",
+            "Davanagere"
+          ]
+        },
+        {
+          "name": "Dharwad",
+          "cities": [
+            "Dharwad",
+            "Hubballi",
+            "Dharwad"
+          ]
+        },
+        {
+          "name": "Gadag",
+          "cities": [
+            "Gadag",
+            "Gadag"
+          ]
+        },
+        {
+          "name": "Hassan",
+          "cities": [
+            "Hassan",
+            "Hassan",
+            "Sakleshpur"
+          ]
+        },
+        {
+          "name": "Haveri",
+          "cities": [
+            "Haveri",
+            "Haveri"
+          ]
+        },
+        {
+          "name": "Kalaburagi",
+          "cities": [
+            "Kalaburagi",
+            "Kalaburagi",
+            "Sedam"
+          ]
+        },
+        {
+          "name": "Kodagu",
+          "cities": [
+            "Kodagu",
+            "Madikeri"
+          ]
+        },
+        {
+          "name": "Kolar",
+          "cities": [
+            "Kolar",
+            "Kolar",
+            "KGF",
+            "Bangarpet"
+          ]
+        },
+        {
+          "name": "Koppal",
+          "cities": [
+            "Koppal",
+            "Koppal"
+          ]
+        },
+        {
+          "name": "Mandya",
+          "cities": [
+            "Mandya",
+            "Mandya",
+            "Maddur"
+          ]
+        },
+        {
+          "name": "Mysuru",
+          "cities": [
+            "Mysuru",
+            "Mysuru",
+            "Nanjangud",
+            "Hunsur"
+          ]
+        },
+        {
+          "name": "Raichur",
+          "cities": [
+            "Raichur",
+            "Raichur"
+          ]
+        },
+        {
+          "name": "Ramanagara",
+          "cities": [
+            "Ramanagara",
+            "Ramanagara",
+            "Channapatna"
+          ]
+        },
+        {
+          "name": "Shivamogga",
+          "cities": [
+            "Shivamogga",
+            "Shivamogga",
+            "Bhadravati"
+          ]
+        },
+        {
+          "name": "Tumakuru",
+          "cities": [
+            "Tumakuru",
+            "Tumakuru",
+            "Tiptur"
+          ]
+        },
+        {
+          "name": "Udupi",
+          "cities": [
+            "Udupi",
+            "Udupi",
+            "Manipal",
+            "Kundapura"
+          ]
+        },
+        {
+          "name": "Uttara Kannada",
+          "cities": [
+            "Uttara Kannada",
+            "Karwar",
+            "Sirsi",
+            "Bhatkal"
+          ]
+        },
+        {
+          "name": "Vijayanagara",
+          "cities": [
+            "Vijayanagara",
+            "Hosapete",
+            "Kottur"
+          ]
+        },
+        {
+          "name": "Vijayapura",
+          "cities": [
+            "Vijayapura",
+            "Vijayapura",
+            "Indi"
+          ]
+        },
+        {
+          "name": "Yadgir",
+          "cities": [
+            "Yadgir",
+            "Yadgir"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kerala",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Alappuzha",
+          "cities": [
+            "Alappuzha",
+            "Kayamkulam",
+            "Cherthala",
+            "Mavelikara"
+          ]
+        },
+        {
+          "name": "Ernakulam",
+          "cities": [
+            "Ernakulam",
+            "Kochi",
+            "Aluva",
+            "Perumbavoor",
+            "Muvattupuzha"
+          ]
+        },
+        {
+          "name": "Idukki",
+          "cities": [
+            "Idukki",
+            "Thodupuzha",
+            "Munnar",
+            "Kattappana",
+            "Painavu"
+          ]
+        },
+        {
+          "name": "Kannur",
+          "cities": [
+            "Kannur",
+            "Thalassery",
+            "Payyanur",
+            "Mattannur"
+          ]
+        },
+        {
+          "name": "Kasaragod",
+          "cities": [
+            "Kasaragod",
+            "Kanhangad",
+            "Hosdurg"
+          ]
+        },
+        {
+          "name": "Kollam",
+          "cities": [
+            "Kollam",
+            "Karunagappally",
+            "Punalur",
+            "Chavara"
+          ]
+        },
+        {
+          "name": "Kottayam",
+          "cities": [
+            "Kottayam",
+            "Changanassery",
+            "Pala",
+            "Vaikom"
+          ]
+        },
+        {
+          "name": "Kozhikode",
+          "cities": [
+            "Kozhikode",
+            "Vadakara",
+            "Koyilandy",
+            "Feroke"
+          ]
+        },
+        {
+          "name": "Malappuram",
+          "cities": [
+            "Malappuram",
+            "Manjeri",
+            "Tirur",
+            "Perinthalmanna",
+            "Nilambur"
+          ]
+        },
+        {
+          "name": "Palakkad",
+          "cities": [
+            "Palakkad",
+            "Ottapalam",
+            "Chittur",
+            "Mannarkkad"
+          ]
+        },
+        {
+          "name": "Pathanamthitta",
+          "cities": [
+            "Pathanamthitta",
+            "Adoor",
+            "Thiruvalla",
+            "Ranni"
+          ]
+        },
+        {
+          "name": "Thiruvananthapuram",
+          "cities": [
+            "Thiruvananthapuram",
+            "Neyyattinkara",
+            "Attingal",
+            "Varkala"
+          ]
+        },
+        {
+          "name": "Thrissur",
+          "cities": [
+            "Thrissur",
+            "Guruvayur",
+            "Irinjalakuda",
+            "Kodungallur",
+            "Chalakudy"
+          ]
+        },
+        {
+          "name": "Wayanad",
+          "cities": [
+            "Wayanad",
+            "Kalpetta",
+            "Sulthan Bathery",
+            "Mananthavady"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Madhya Pradesh",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Agar Malwa",
+          "cities": [
+            "Agar Malwa",
+            "Agar"
+          ]
+        },
+        {
+          "name": "Alirajpur",
+          "cities": [
+            "Alirajpur",
+            "Alirajpur"
+          ]
+        },
+        {
+          "name": "Anuppur",
+          "cities": [
+            "Anuppur",
+            "Anuppur"
+          ]
+        },
+        {
+          "name": "Ashoknagar",
+          "cities": [
+            "Ashoknagar",
+            "Ashoknagar"
+          ]
+        },
+        {
+          "name": "Balaghat",
+          "cities": [
+            "Balaghat",
+            "Balaghat"
+          ]
+        },
+        {
+          "name": "Barwani",
+          "cities": [
+            "Barwani",
+            "Barwani"
+          ]
+        },
+        {
+          "name": "Betul",
+          "cities": [
+            "Betul",
+            "Betul"
+          ]
+        },
+        {
+          "name": "Bhind",
+          "cities": [
+            "Bhind",
+            "Bhind"
+          ]
+        },
+        {
+          "name": "Bhopal",
+          "cities": [
+            "Bhopal",
+            "Bhopal",
+            "Berasia"
+          ]
+        },
+        {
+          "name": "Burhanpur",
+          "cities": [
+            "Burhanpur",
+            "Burhanpur"
+          ]
+        },
+        {
+          "name": "Chhatarpur",
+          "cities": [
+            "Chhatarpur",
+            "Chhatarpur"
+          ]
+        },
+        {
+          "name": "Chhindwara",
+          "cities": [
+            "Chhindwara",
+            "Chhindwara"
+          ]
+        },
+        {
+          "name": "Damoh",
+          "cities": [
+            "Damoh",
+            "Damoh"
+          ]
+        },
+        {
+          "name": "Datia",
+          "cities": [
+            "Datia",
+            "Datia"
+          ]
+        },
+        {
+          "name": "Dewas",
+          "cities": [
+            "Dewas",
+            "Dewas"
+          ]
+        },
+        {
+          "name": "Dhar",
+          "cities": [
+            "Dhar",
+            "Dhar"
+          ]
+        },
+        {
+          "name": "Dindori",
+          "cities": [
+            "Dindori",
+            "Dindori"
+          ]
+        },
+        {
+          "name": "Guna",
+          "cities": [
+            "Guna",
+            "Guna"
+          ]
+        },
+        {
+          "name": "Gwalior",
+          "cities": [
+            "Gwalior",
+            "Gwalior",
+            "Dabra",
+            "Murar"
+          ]
+        },
+        {
+          "name": "Harda",
+          "cities": [
+            "Harda",
+            "Harda"
+          ]
+        },
+        {
+          "name": "Indore",
+          "cities": [
+            "Indore",
+            "Indore",
+            "Mhow",
+            "Sanwer"
+          ]
+        },
+        {
+          "name": "Jabalpur",
+          "cities": [
+            "Jabalpur",
+            "Jabalpur",
+            "Sihora"
+          ]
+        },
+        {
+          "name": "Jhabua",
+          "cities": [
+            "Jhabua",
+            "Jhabua"
+          ]
+        },
+        {
+          "name": "Katni",
+          "cities": [
+            "Katni",
+            "Katni"
+          ]
+        },
+        {
+          "name": "Khandwa",
+          "cities": [
+            "Khandwa",
+            "Khandwa"
+          ]
+        },
+        {
+          "name": "Khargone",
+          "cities": [
+            "Khargone",
+            "Khargone"
+          ]
+        },
+        {
+          "name": "Maihar",
+          "cities": [
+            "Maihar",
+            "Maihar"
+          ]
+        },
+        {
+          "name": "Mandla",
+          "cities": [
+            "Mandla",
+            "Mandla"
+          ]
+        },
+        {
+          "name": "Mandsaur",
+          "cities": [
+            "Mandsaur",
+            "Mandsaur"
+          ]
+        },
+        {
+          "name": "Mauganj",
+          "cities": [
+            "Mauganj",
+            "Mauganj"
+          ]
+        },
+        {
+          "name": "Morena",
+          "cities": [
+            "Morena",
+            "Morena"
+          ]
+        },
+        {
+          "name": "Narmadapuram",
+          "cities": [
+            "Narmadapuram",
+            "Hoshangabad"
+          ]
+        },
+        {
+          "name": "Narsinghpur",
+          "cities": [
+            "Narsinghpur",
+            "Narsinghpur"
+          ]
+        },
+        {
+          "name": "Neemuch",
+          "cities": [
+            "Neemuch",
+            "Neemuch"
+          ]
+        },
+        {
+          "name": "Niwari",
+          "cities": [
+            "Niwari",
+            "Niwari"
+          ]
+        },
+        {
+          "name": "Pandhurna",
+          "cities": [
+            "Pandhurna",
+            "Pandhurna"
+          ]
+        },
+        {
+          "name": "Panna",
+          "cities": [
+            "Panna",
+            "Panna"
+          ]
+        },
+        {
+          "name": "Raisen",
+          "cities": [
+            "Raisen",
+            "Raisen"
+          ]
+        },
+        {
+          "name": "Rajgarh",
+          "cities": [
+            "Rajgarh",
+            "Rajgarh"
+          ]
+        },
+        {
+          "name": "Ratlam",
+          "cities": [
+            "Ratlam",
+            "Ratlam",
+            "Jaora"
+          ]
+        },
+        {
+          "name": "Rewa",
+          "cities": [
+            "Rewa",
+            "Rewa"
+          ]
+        },
+        {
+          "name": "Sagar",
+          "cities": [
+            "Sagar",
+            "Sagar",
+            "Khurai"
+          ]
+        },
+        {
+          "name": "Satna",
+          "cities": [
+            "Satna",
+            "Satna"
+          ]
+        },
+        {
+          "name": "Sehore",
+          "cities": [
+            "Sehore",
+            "Sehore"
+          ]
+        },
+        {
+          "name": "Seoni",
+          "cities": [
+            "Seoni",
+            "Seoni"
+          ]
+        },
+        {
+          "name": "Shahdol",
+          "cities": [
+            "Shahdol",
+            "Shahdol"
+          ]
+        },
+        {
+          "name": "Shajapur",
+          "cities": [
+            "Shajapur",
+            "Shajapur"
+          ]
+        },
+        {
+          "name": "Sheopur",
+          "cities": [
+            "Sheopur",
+            "Sheopur"
+          ]
+        },
+        {
+          "name": "Shivpuri",
+          "cities": [
+            "Shivpuri",
+            "Shivpuri"
+          ]
+        },
+        {
+          "name": "Sidhi",
+          "cities": [
+            "Sidhi",
+            "Sidhi"
+          ]
+        },
+        {
+          "name": "Singrauli",
+          "cities": [
+            "Singrauli",
+            "Singrauli"
+          ]
+        },
+        {
+          "name": "Tikamgarh",
+          "cities": [
+            "Tikamgarh",
+            "Tikamgarh"
+          ]
+        },
+        {
+          "name": "Ujjain",
+          "cities": [
+            "Ujjain",
+            "Ujjain",
+            "Nagda"
+          ]
+        },
+        {
+          "name": "Umaria",
+          "cities": [
+            "Umaria",
+            "Umaria"
+          ]
+        },
+        {
+          "name": "Vidisha",
+          "cities": [
+            "Vidisha",
+            "Vidisha"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maharashtra",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Ahmednagar",
+          "cities": [
+            "Ahmednagar",
+            "Shirdi",
+            "Sangamner",
+            "Kopargaon"
+          ]
+        },
+        {
+          "name": "Akola",
+          "cities": [
+            "Akola",
+            "Akola"
+          ]
+        },
+        {
+          "name": "Amravati",
+          "cities": [
+            "Amravati",
+            "Amravati",
+            "Achalpur"
+          ]
+        },
+        {
+          "name": "Beed",
+          "cities": [
+            "Beed",
+            "Beed"
+          ]
+        },
+        {
+          "name": "Bhandara",
+          "cities": [
+            "Bhandara",
+            "Bhandara"
+          ]
+        },
+        {
+          "name": "Buldhana",
+          "cities": [
+            "Buldhana",
+            "Khamgaon"
+          ]
+        },
+        {
+          "name": "Chandrapur",
+          "cities": [
+            "Chandrapur",
+            "Chandrapur",
+            "Ballarpur"
+          ]
+        },
+        {
+          "name": "Chhatrapati Sambhajinagar",
+          "cities": [
+            "Chhatrapati Sambhajinagar",
+            "Aurangabad",
+            "Gangapur",
+            "Paithan"
+          ]
+        },
+        {
+          "name": "Dharashiv",
+          "cities": [
+            "Dharashiv",
+            "Osmanabad",
+            "Umarga"
+          ]
+        },
+        {
+          "name": "Dhule",
+          "cities": [
+            "Dhule",
+            "Dhule",
+            "Shirpur"
+          ]
+        },
+        {
+          "name": "Gadchiroli",
+          "cities": [
+            "Gadchiroli",
+            "Gadchiroli"
+          ]
+        },
+        {
+          "name": "Gondia",
+          "cities": [
+            "Gondia",
+            "Gondia"
+          ]
+        },
+        {
+          "name": "Hingoli",
+          "cities": [
+            "Hingoli",
+            "Hingoli"
+          ]
+        },
+        {
+          "name": "Jalgaon",
+          "cities": [
+            "Jalgaon",
+            "Jalgaon",
+            "Bhusawal",
+            "Amalner"
+          ]
+        },
+        {
+          "name": "Jalna",
+          "cities": [
+            "Jalna",
+            "Jalna"
+          ]
+        },
+        {
+          "name": "Kolhapur",
+          "cities": [
+            "Kolhapur",
+            "Kolhapur",
+            "Ichalkaranji",
+            "Panhala"
+          ]
+        },
+        {
+          "name": "Latur",
+          "cities": [
+            "Latur",
+            "Latur",
+            "Udgir"
+          ]
+        },
+        {
+          "name": "Mumbai City",
+          "cities": [
+            "Mumbai City",
+            "Mumbai",
+            "Colaba",
+            "Fort",
+            "Dadar"
+          ]
+        },
+        {
+          "name": "Mumbai Suburban",
+          "cities": [
+            "Mumbai Suburban",
+            "Andheri",
+            "Bandra",
+            "Borivali",
+            "Powai"
+          ]
+        },
+        {
+          "name": "Nagpur",
+          "cities": [
+            "Nagpur",
+            "Nagpur",
+            "Kamptee",
+            "Katol"
+          ]
+        },
+        {
+          "name": "Nanded",
+          "cities": [
+            "Nanded",
+            "Nanded",
+            "Degloor"
+          ]
+        },
+        {
+          "name": "Nandurbar",
+          "cities": [
+            "Nandurbar",
+            "Nandurbar"
+          ]
+        },
+        {
+          "name": "Nashik",
+          "cities": [
+            "Nashik",
+            "Nashik",
+            "Malegaon",
+            "Sinnar",
+            "Igatpuri"
+          ]
+        },
+        {
+          "name": "Palghar",
+          "cities": [
+            "Palghar",
+            "Palghar",
+            "Vasai-Virar",
+            "Dahanu",
+            "Boisar"
+          ]
+        },
+        {
+          "name": "Parbhani",
+          "cities": [
+            "Parbhani",
+            "Parbhani"
+          ]
+        },
+        {
+          "name": "Pune",
+          "cities": [
+            "Pune",
+            "Pune",
+            "Pimpri-Chinchwad",
+            "Baramati",
+            "Lonavala",
+            "Talegaon"
+          ]
+        },
+        {
+          "name": "Raigad",
+          "cities": [
+            "Raigad",
+            "Alibaug",
+            "Panvel",
+            "Karjat",
+            "Mahad"
+          ]
+        },
+        {
+          "name": "Ratnagiri",
+          "cities": [
+            "Ratnagiri",
+            "Ratnagiri",
+            "Chiplun",
+            "Dapoli"
+          ]
+        },
+        {
+          "name": "Sangli",
+          "cities": [
+            "Sangli",
+            "Sangli",
+            "Miraj",
+            "Vita"
+          ]
+        },
+        {
+          "name": "Satara",
+          "cities": [
+            "Satara",
+            "Satara",
+            "Karad",
+            "Mahabaleshwar"
+          ]
+        },
+        {
+          "name": "Sindhudurg",
+          "cities": [
+            "Sindhudurg",
+            "Sindhudurg",
+            "Malvan",
+            "Sawantwadi"
+          ]
+        },
+        {
+          "name": "Solapur",
+          "cities": [
+            "Solapur",
+            "Solapur",
+            "Barshi",
+            "Pandharpur"
+          ]
+        },
+        {
+          "name": "Thane",
+          "cities": [
+            "Thane",
+            "Thane",
+            "Kalyan",
+            "Dombivli",
+            "Mira-Bhayandar",
+            "Navi Mumbai"
+          ]
+        },
+        {
+          "name": "Wardha",
+          "cities": [
+            "Wardha",
+            "Wardha",
+            "Hinganghat"
+          ]
+        },
+        {
+          "name": "Washim",
+          "cities": [
+            "Washim",
+            "Washim"
+          ]
+        },
+        {
+          "name": "Yavatmal",
+          "cities": [
+            "Yavatmal",
+            "Yavatmal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Manipur",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Bishnupur",
+          "cities": [
+            "Bishnupur",
+            "Moirang",
+            "Nambol"
+          ]
+        },
+        {
+          "name": "Chandel",
+          "cities": [
+            "Chandel",
+            "Chandel"
+          ]
+        },
+        {
+          "name": "Churachandpur",
+          "cities": [
+            "Churachandpur",
+            "Churachandpur",
+            "Sielmat"
+          ]
+        },
+        {
+          "name": "Imphal East",
+          "cities": [
+            "Imphal East",
+            "Porompat",
+            "Sagolmang"
+          ]
+        },
+        {
+          "name": "Imphal West",
+          "cities": [
+            "Imphal West",
+            "Imphal",
+            "Lamphelpat",
+            "Patsoi"
+          ]
+        },
+        {
+          "name": "Jiribam",
+          "cities": [
+            "Jiribam",
+            "Jiribam"
+          ]
+        },
+        {
+          "name": "Kakching",
+          "cities": [
+            "Kakching",
+            "Kakching"
+          ]
+        },
+        {
+          "name": "Kamjong",
+          "cities": [
+            "Kamjong",
+            "Kamjong"
+          ]
+        },
+        {
+          "name": "Kangpokpi",
+          "cities": [
+            "Kangpokpi",
+            "Kangpokpi"
+          ]
+        },
+        {
+          "name": "Noney",
+          "cities": [
+            "Noney",
+            "Noney"
+          ]
+        },
+        {
+          "name": "Pherzawl",
+          "cities": [
+            "Pherzawl",
+            "Pherzawl"
+          ]
+        },
+        {
+          "name": "Senapati",
+          "cities": [
+            "Senapati",
+            "Senapati",
+            "Mao"
+          ]
+        },
+        {
+          "name": "Tamenglong",
+          "cities": [
+            "Tamenglong",
+            "Tamenglong"
+          ]
+        },
+        {
+          "name": "Tengnoupal",
+          "cities": [
+            "Tengnoupal",
+            "Tengnoupal"
+          ]
+        },
+        {
+          "name": "Thoubal",
+          "cities": [
+            "Thoubal",
+            "Thoubal"
+          ]
+        },
+        {
+          "name": "Ukhrul",
+          "cities": [
+            "Ukhrul",
+            "Ukhrul"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Meghalaya",
+      "type": "State",
+      "districts": [
+        {
+          "name": "East Garo Hills",
+          "cities": [
+            "East Garo Hills",
+            "Williamnagar"
+          ]
+        },
+        {
+          "name": "East Jaintia Hills",
+          "cities": [
+            "East Jaintia Hills",
+            "Khliehriat"
+          ]
+        },
+        {
+          "name": "East Khasi Hills",
+          "cities": [
+            "East Khasi Hills",
+            "Shillong",
+            "Cherrapunji",
+            "Mawlai"
+          ]
+        },
+        {
+          "name": "Eastern West Khasi Hills",
+          "cities": [
+            "Eastern West Khasi Hills",
+            "Mairang"
+          ]
+        },
+        {
+          "name": "North Garo Hills",
+          "cities": [
+            "North Garo Hills",
+            "Resubelpara"
+          ]
+        },
+        {
+          "name": "Ri Bhoi",
+          "cities": [
+            "Ri Bhoi",
+            "Nongpoh",
+            "Umsning"
+          ]
+        },
+        {
+          "name": "South Garo Hills",
+          "cities": [
+            "South Garo Hills",
+            "Baghmara"
+          ]
+        },
+        {
+          "name": "South West Garo Hills",
+          "cities": [
+            "South West Garo Hills",
+            "Ampati"
+          ]
+        },
+        {
+          "name": "South West Khasi Hills",
+          "cities": [
+            "South West Khasi Hills",
+            "Mawkyrwat"
+          ]
+        },
+        {
+          "name": "West Garo Hills",
+          "cities": [
+            "West Garo Hills",
+            "Tura",
+            "Dadenggre"
+          ]
+        },
+        {
+          "name": "West Jaintia Hills",
+          "cities": [
+            "West Jaintia Hills",
+            "Jowai"
+          ]
+        },
+        {
+          "name": "West Khasi Hills",
+          "cities": [
+            "West Khasi Hills",
+            "Nongstoin"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mizoram",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Aizawl",
+          "cities": [
+            "Aizawl",
+            "Aizawl",
+            "Sairang"
+          ]
+        },
+        {
+          "name": "Champhai",
+          "cities": [
+            "Champhai",
+            "Champhai"
+          ]
+        },
+        {
+          "name": "Hnahthial",
+          "cities": [
+            "Hnahthial",
+            "Hnahthial"
+          ]
+        },
+        {
+          "name": "Khawzawl",
+          "cities": [
+            "Khawzawl",
+            "Khawzawl"
+          ]
+        },
+        {
+          "name": "Kolasib",
+          "cities": [
+            "Kolasib",
+            "Kolasib",
+            "Vairengte"
+          ]
+        },
+        {
+          "name": "Lawngtlai",
+          "cities": [
+            "Lawngtlai",
+            "Lawngtlai"
+          ]
+        },
+        {
+          "name": "Lunglei",
+          "cities": [
+            "Lunglei",
+            "Lunglei"
+          ]
+        },
+        {
+          "name": "Mamit",
+          "cities": [
+            "Mamit",
+            "Mamit"
+          ]
+        },
+        {
+          "name": "Saiha",
+          "cities": [
+            "Saiha",
+            "Saiha"
+          ]
+        },
+        {
+          "name": "Saitual",
+          "cities": [
+            "Saitual",
+            "Saitual"
+          ]
+        },
+        {
+          "name": "Serchhip",
+          "cities": [
+            "Serchhip",
+            "Serchhip"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nagaland",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Chümoukedima",
+          "cities": [
+            "Chümoukedima",
+            "Chümoukedima",
+            "Soyim"
+          ]
+        },
+        {
+          "name": "Dimapur",
+          "cities": [
+            "Dimapur",
+            "Dimapur"
+          ]
+        },
+        {
+          "name": "Kiphire",
+          "cities": [
+            "Kiphire",
+            "Kiphire"
+          ]
+        },
+        {
+          "name": "Kohima",
+          "cities": [
+            "Kohima",
+            "Kohima"
+          ]
+        },
+        {
+          "name": "Longleng",
+          "cities": [
+            "Longleng",
+            "Longleng"
+          ]
+        },
+        {
+          "name": "Mokokchung",
+          "cities": [
+            "Mokokchung",
+            "Mokokchung"
+          ]
+        },
+        {
+          "name": "Mon",
+          "cities": [
+            "Mon",
+            "Mon"
+          ]
+        },
+        {
+          "name": "Niuland",
+          "cities": [
+            "Niuland",
+            "Niuland"
+          ]
+        },
+        {
+          "name": "Noklak",
+          "cities": [
+            "Noklak",
+            "Noklak"
+          ]
+        },
+        {
+          "name": "Peren",
+          "cities": [
+            "Peren",
+            "Peren"
+          ]
+        },
+        {
+          "name": "Phek",
+          "cities": [
+            "Phek",
+            "Phek"
+          ]
+        },
+        {
+          "name": "Shamator",
+          "cities": [
+            "Shamator",
+            "Shamator"
+          ]
+        },
+        {
+          "name": "Tseminyü",
+          "cities": [
+            "Tseminyü",
+            "Tseminyü"
+          ]
+        },
+        {
+          "name": "Tuensang",
+          "cities": [
+            "Tuensang",
+            "Tuensang"
+          ]
+        },
+        {
+          "name": "Wokha",
+          "cities": [
+            "Wokha",
+            "Wokha"
+          ]
+        },
+        {
+          "name": "Zünheboto",
+          "cities": [
+            "Zünheboto",
+            "Zünheboto"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Odisha",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Angul",
+          "cities": [
+            "Angul",
+            "Talcher"
+          ]
+        },
+        {
+          "name": "Balangir",
+          "cities": [
+            "Balangir",
+            "Balangir"
+          ]
+        },
+        {
+          "name": "Balasore",
+          "cities": [
+            "Balasore",
+            "Balasore",
+            "Jaleswar"
+          ]
+        },
+        {
+          "name": "Bargarh",
+          "cities": [
+            "Bargarh",
+            "Bargarh"
+          ]
+        },
+        {
+          "name": "Bhadrak",
+          "cities": [
+            "Bhadrak",
+            "Bhadrak"
+          ]
+        },
+        {
+          "name": "Boudh",
+          "cities": [
+            "Boudh",
+            "Boudh"
+          ]
+        },
+        {
+          "name": "Cuttack",
+          "cities": [
+            "Cuttack",
+            "Cuttack",
+            "Choudwar"
+          ]
+        },
+        {
+          "name": "Deogarh",
+          "cities": [
+            "Deogarh",
+            "Deogarh"
+          ]
+        },
+        {
+          "name": "Dhenkanal",
+          "cities": [
+            "Dhenkanal",
+            "Dhenkanal"
+          ]
+        },
+        {
+          "name": "Gajapati",
+          "cities": [
+            "Gajapati",
+            "Paralakhemundi"
+          ]
+        },
+        {
+          "name": "Ganjam",
+          "cities": [
+            "Ganjam",
+            "Berhampur",
+            "Chhatrapur",
+            "Gopalpur"
+          ]
+        },
+        {
+          "name": "Jagatsinghpur",
+          "cities": [
+            "Jagatsinghpur",
+            "Jagatsinghpur"
+          ]
+        },
+        {
+          "name": "Jajpur",
+          "cities": [
+            "Jajpur",
+            "Jajpur"
+          ]
+        },
+        {
+          "name": "Jharsuguda",
+          "cities": [
+            "Jharsuguda",
+            "Jharsuguda"
+          ]
+        },
+        {
+          "name": "Kalahandi",
+          "cities": [
+            "Kalahandi",
+            "Bhawanipatna"
+          ]
+        },
+        {
+          "name": "Kandhamal",
+          "cities": [
+            "Kandhamal",
+            "Phulbani"
+          ]
+        },
+        {
+          "name": "Kendrapara",
+          "cities": [
+            "Kendrapara",
+            "Kendrapara"
+          ]
+        },
+        {
+          "name": "Kendujhar",
+          "cities": [
+            "Kendujhar",
+            "Keonjhar"
+          ]
+        },
+        {
+          "name": "Khordha",
+          "cities": [
+            "Khordha",
+            "Bhubaneswar",
+            "Khordha",
+            "Jatni"
+          ]
+        },
+        {
+          "name": "Koraput",
+          "cities": [
+            "Koraput",
+            "Koraput",
+            "Jeypore"
+          ]
+        },
+        {
+          "name": "Malkangiri",
+          "cities": [
+            "Malkangiri",
+            "Malkangiri"
+          ]
+        },
+        {
+          "name": "Mayurbhanj",
+          "cities": [
+            "Mayurbhanj",
+            "Baripada",
+            "Rairangpur"
+          ]
+        },
+        {
+          "name": "Nabarangpur",
+          "cities": [
+            "Nabarangpur",
+            "Nabarangpur"
+          ]
+        },
+        {
+          "name": "Nayagarh",
+          "cities": [
+            "Nayagarh",
+            "Nayagarh"
+          ]
+        },
+        {
+          "name": "Nuapada",
+          "cities": [
+            "Nuapada",
+            "Nuapada"
+          ]
+        },
+        {
+          "name": "Puri",
+          "cities": [
+            "Puri",
+            "Puri",
+            "Konark",
+            "Pipili"
+          ]
+        },
+        {
+          "name": "Rayagada",
+          "cities": [
+            "Rayagada",
+            "Rayagada"
+          ]
+        },
+        {
+          "name": "Sambalpur",
+          "cities": [
+            "Sambalpur",
+            "Sambalpur",
+            "Burla"
+          ]
+        },
+        {
+          "name": "Subarnapur",
+          "cities": [
+            "Subarnapur",
+            "Sonepur"
+          ]
+        },
+        {
+          "name": "Sundargarh",
+          "cities": [
+            "Sundargarh",
+            "Sundargarh",
+            "Rourkela",
+            "Rajgangpur"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Punjab",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Amritsar",
+          "cities": [
+            "Amritsar",
+            "Ajnala",
+            "Attari"
+          ]
+        },
+        {
+          "name": "Barnala",
+          "cities": [
+            "Barnala",
+            "Barnala"
+          ]
+        },
+        {
+          "name": "Bathinda",
+          "cities": [
+            "Bathinda",
+            "Rampura Phul",
+            "Talwandi Sabo"
+          ]
+        },
+        {
+          "name": "Faridkot",
+          "cities": [
+            "Faridkot",
+            "Faridkot",
+            "Kotkapura"
+          ]
+        },
+        {
+          "name": "Fatehgarh Sahib",
+          "cities": [
+            "Fatehgarh Sahib",
+            "Sirhind"
+          ]
+        },
+        {
+          "name": "Fazilka",
+          "cities": [
+            "Fazilka",
+            "Fazilka",
+            "Abohar"
+          ]
+        },
+        {
+          "name": "Ferozepur",
+          "cities": [
+            "Ferozepur",
+            "Ferozepur",
+            "Zira"
+          ]
+        },
+        {
+          "name": "Gurdaspur",
+          "cities": [
+            "Gurdaspur",
+            "Batala",
+            "Dera Baba Nanak"
+          ]
+        },
+        {
+          "name": "Hoshiarpur",
+          "cities": [
+            "Hoshiarpur",
+            "Dasuya",
+            "Mukerian"
+          ]
+        },
+        {
+          "name": "Jalandhar",
+          "cities": [
+            "Jalandhar",
+            "Nakodar",
+            "Phillaur"
+          ]
+        },
+        {
+          "name": "Kapurthala",
+          "cities": [
+            "Kapurthala",
+            "Phagwara",
+            "Sultanpur Lodhi"
+          ]
+        },
+        {
+          "name": "Ludhiana",
+          "cities": [
+            "Ludhiana",
+            "Khanna",
+            "Jagraon",
+            "Samrala"
+          ]
+        },
+        {
+          "name": "Malerkotla",
+          "cities": [
+            "Malerkotla",
+            "Malerkotla"
+          ]
+        },
+        {
+          "name": "Mansa",
+          "cities": [
+            "Mansa",
+            "Mansa",
+            "Budhlada"
+          ]
+        },
+        {
+          "name": "Moga",
+          "cities": [
+            "Moga",
+            "Moga",
+            "Ajitwal"
+          ]
+        },
+        {
+          "name": "Muktsar",
+          "cities": [
+            "Muktsar",
+            "Sri Muktsar Sahib",
+            "Malout"
+          ]
+        },
+        {
+          "name": "Pathankot",
+          "cities": [
+            "Pathankot",
+            "Pathankot",
+            "Narot Jaimal Singh"
+          ]
+        },
+        {
+          "name": "Patiala",
+          "cities": [
+            "Patiala",
+            "Nabha",
+            "Rajpura",
+            "Samana"
+          ]
+        },
+        {
+          "name": "Rupnagar",
+          "cities": [
+            "Rupnagar",
+            "Rupnagar",
+            "Morinda",
+            "Anandpur Sahib"
+          ]
+        },
+        {
+          "name": "Sahibzada Ajit Singh Nagar",
+          "cities": [
+            "Sahibzada Ajit Singh Nagar",
+            "Mohali",
+            "Kharar",
+            "Zirakpur"
+          ]
+        },
+        {
+          "name": "Sangrur",
+          "cities": [
+            "Sangrur",
+            "Dhuri",
+            "Sunam",
+            "Lehragaga"
+          ]
+        },
+        {
+          "name": "Shahid Bhagat Singh Nagar",
+          "cities": [
+            "Shahid Bhagat Singh Nagar",
+            "Nawanshahr",
+            "Banga"
+          ]
+        },
+        {
+          "name": "Tarn Taran",
+          "cities": [
+            "Tarn Taran",
+            "Tarn Taran",
+            "Patti"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rajasthan",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Ajmer",
+          "cities": [
+            "Ajmer",
+            "Kishangarh",
+            "Pushkar",
+            "Beawar"
+          ]
+        },
+        {
+          "name": "Alwar",
+          "cities": [
+            "Alwar",
+            "Bhiwadi",
+            "Behror",
+            "Rajgarh"
+          ]
+        },
+        {
+          "name": "Anupgarh",
+          "cities": [
+            "Anupgarh",
+            "Anupgarh"
+          ]
+        },
+        {
+          "name": "Balotra",
+          "cities": [
+            "Balotra",
+            "Balotra"
+          ]
+        },
+        {
+          "name": "Banswara",
+          "cities": [
+            "Banswara",
+            "Banswara"
+          ]
+        },
+        {
+          "name": "Baran",
+          "cities": [
+            "Baran",
+            "Baran"
+          ]
+        },
+        {
+          "name": "Barmer",
+          "cities": [
+            "Barmer",
+            "Barmer",
+            "Balotra"
+          ]
+        },
+        {
+          "name": "Beawar",
+          "cities": [
+            "Beawar",
+            "Beawar"
+          ]
+        },
+        {
+          "name": "Bharatpur",
+          "cities": [
+            "Bharatpur",
+            "Bharatpur",
+            "Deeg"
+          ]
+        },
+        {
+          "name": "Bhilwara",
+          "cities": [
+            "Bhilwara",
+            "Bhilwara",
+            "Gulabpura"
+          ]
+        },
+        {
+          "name": "Bikaner",
+          "cities": [
+            "Bikaner",
+            "Bikaner",
+            "Nokha"
+          ]
+        },
+        {
+          "name": "Bundi",
+          "cities": [
+            "Bundi",
+            "Bundi"
+          ]
+        },
+        {
+          "name": "Chittorgarh",
+          "cities": [
+            "Chittorgarh",
+            "Chittorgarh"
+          ]
+        },
+        {
+          "name": "Churu",
+          "cities": [
+            "Churu",
+            "Churu",
+            "Sardarshahar"
+          ]
+        },
+        {
+          "name": "Dausa",
+          "cities": [
+            "Dausa",
+            "Dausa"
+          ]
+        },
+        {
+          "name": "Deeg",
+          "cities": [
+            "Deeg",
+            "Deeg"
+          ]
+        },
+        {
+          "name": "Dholpur",
+          "cities": [
+            "Dholpur",
+            "Dholpur"
+          ]
+        },
+        {
+          "name": "Didwana-Kuchaman",
+          "cities": [
+            "Didwana-Kuchaman",
+            "Didwana"
+          ]
+        },
+        {
+          "name": "Dudu",
+          "cities": [
+            "Dudu",
+            "Dudu"
+          ]
+        },
+        {
+          "name": "Dungarpur",
+          "cities": [
+            "Dungarpur",
+            "Dungarpur"
+          ]
+        },
+        {
+          "name": "Gangapur City",
+          "cities": [
+            "Gangapur City",
+            "Gangapur City"
+          ]
+        },
+        {
+          "name": "Hanumangarh",
+          "cities": [
+            "Hanumangarh",
+            "Hanumangarh"
+          ]
+        },
+        {
+          "name": "Jaipur",
+          "cities": [
+            "Jaipur",
+            "Jaipur",
+            "Amber",
+            "Sanganer",
+            "Chomu"
+          ]
+        },
+        {
+          "name": "Jaisalmer",
+          "cities": [
+            "Jaisalmer",
+            "Jaisalmer"
+          ]
+        },
+        {
+          "name": "Jalore",
+          "cities": [
+            "Jalore",
+            "Jalore"
+          ]
+        },
+        {
+          "name": "Jhalawar",
+          "cities": [
+            "Jhalawar",
+            "Jhalawar"
+          ]
+        },
+        {
+          "name": "Jhunjhunu",
+          "cities": [
+            "Jhunjhunu",
+            "Jhunjhunu",
+            "Pilani"
+          ]
+        },
+        {
+          "name": "Jodhpur",
+          "cities": [
+            "Jodhpur",
+            "Jodhpur",
+            "Mandore"
+          ]
+        },
+        {
+          "name": "Karauli",
+          "cities": [
+            "Karauli",
+            "Karauli"
+          ]
+        },
+        {
+          "name": "Khairthal-Tijara",
+          "cities": [
+            "Khairthal-Tijara",
+            "Khairthal",
+            "Tijara"
+          ]
+        },
+        {
+          "name": "Kota",
+          "cities": [
+            "Kota",
+            "Kota",
+            "Ramganj Mandi"
+          ]
+        },
+        {
+          "name": "Kotputli-Behror",
+          "cities": [
+            "Kotputli-Behror",
+            "Kotputli"
+          ]
+        },
+        {
+          "name": "Nagaur",
+          "cities": [
+            "Nagaur",
+            "Nagaur",
+            "Makrana"
+          ]
+        },
+        {
+          "name": "Neem Ka Thana",
+          "cities": [
+            "Neem Ka Thana",
+            "Neem Ka Thana"
+          ]
+        },
+        {
+          "name": "Pali",
+          "cities": [
+            "Pali",
+            "Pali",
+            "Marwar Junction"
+          ]
+        },
+        {
+          "name": "Phalodi",
+          "cities": [
+            "Phalodi",
+            "Phalodi"
+          ]
+        },
+        {
+          "name": "Pratapgarh",
+          "cities": [
+            "Pratapgarh",
+            "Pratapgarh"
+          ]
+        },
+        {
+          "name": "Rajsamand",
+          "cities": [
+            "Rajsamand",
+            "Rajsamand"
+          ]
+        },
+        {
+          "name": "Salumbar",
+          "cities": [
+            "Salumbar",
+            "Salumbar"
+          ]
+        },
+        {
+          "name": "Sanchore",
+          "cities": [
+            "Sanchore",
+            "Sanchore"
+          ]
+        },
+        {
+          "name": "Sawai Madhopur",
+          "cities": [
+            "Sawai Madhopur",
+            "Sawai Madhopur"
+          ]
+        },
+        {
+          "name": "Shahpura",
+          "cities": [
+            "Shahpura",
+            "Shahpura"
+          ]
+        },
+        {
+          "name": "Sikar",
+          "cities": [
+            "Sikar",
+            "Sikar",
+            "Fatehpur"
+          ]
+        },
+        {
+          "name": "Sirohi",
+          "cities": [
+            "Sirohi",
+            "Sirohi",
+            "Mount Abu"
+          ]
+        },
+        {
+          "name": "Sri Ganganagar",
+          "cities": [
+            "Sri Ganganagar",
+            "Sri Ganganagar",
+            "Sadulshahar"
+          ]
+        },
+        {
+          "name": "Tonk",
+          "cities": [
+            "Tonk",
+            "Tonk"
+          ]
+        },
+        {
+          "name": "Udaipur",
+          "cities": [
+            "Udaipur",
+            "Udaipur",
+            "Mavli"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sikkim",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Gangtok",
+          "cities": [
+            "Gangtok",
+            "Gangtok",
+            "Rhenock",
+            "Rangpo"
+          ]
+        },
+        {
+          "name": "Gyalshing",
+          "cities": [
+            "Gyalshing",
+            "Gyalshing",
+            "Pelling"
+          ]
+        },
+        {
+          "name": "Mangan",
+          "cities": [
+            "Mangan",
+            "Mangan",
+            "Chungthang"
+          ]
+        },
+        {
+          "name": "Namchi",
+          "cities": [
+            "Namchi",
+            "Namchi",
+            "Jorethang",
+            "Ravangla"
+          ]
+        },
+        {
+          "name": "Pakyong",
+          "cities": [
+            "Pakyong",
+            "Pakyong",
+            "Rorathang"
+          ]
+        },
+        {
+          "name": "Soreng",
+          "cities": [
+            "Soreng",
+            "Soreng",
+            "Sombaria"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tamil Nadu",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Ariyalur",
+          "cities": [
+            "Ariyalur",
+            "Ariyalur",
+            "Jayankondam"
+          ]
+        },
+        {
+          "name": "Chengalpattu",
+          "cities": [
+            "Chengalpattu",
+            "Chengalpattu",
+            "Tambaram",
+            "Mahabalipuram"
+          ]
+        },
+        {
+          "name": "Chennai",
+          "cities": [
+            "Chennai",
+            "Chennai",
+            "T. Nagar",
+            "Adyar",
+            "Mylapore"
+          ]
+        },
+        {
+          "name": "Coimbatore",
+          "cities": [
+            "Coimbatore",
+            "Coimbatore",
+            "Pollachi",
+            "Mettupalayam"
+          ]
+        },
+        {
+          "name": "Cuddalore",
+          "cities": [
+            "Cuddalore",
+            "Cuddalore",
+            "Chidambaram",
+            "Panruti"
+          ]
+        },
+        {
+          "name": "Dharmapuri",
+          "cities": [
+            "Dharmapuri",
+            "Dharmapuri"
+          ]
+        },
+        {
+          "name": "Dindigul",
+          "cities": [
+            "Dindigul",
+            "Dindigul",
+            "Palani",
+            "Kodaikanal"
+          ]
+        },
+        {
+          "name": "Erode",
+          "cities": [
+            "Erode",
+            "Erode",
+            "Bhavani",
+            "Gobichettipalayam"
+          ]
+        },
+        {
+          "name": "Kallakurichi",
+          "cities": [
+            "Kallakurichi",
+            "Kallakurichi"
+          ]
+        },
+        {
+          "name": "Kanchipuram",
+          "cities": [
+            "Kanchipuram",
+            "Kanchipuram",
+            "Sriperumbudur"
+          ]
+        },
+        {
+          "name": "Kanyakumari",
+          "cities": [
+            "Kanyakumari",
+            "Nagercoil",
+            "Kanyakumari",
+            "Padmanabhapuram"
+          ]
+        },
+        {
+          "name": "Karur",
+          "cities": [
+            "Karur",
+            "Karur"
+          ]
+        },
+        {
+          "name": "Krishnagiri",
+          "cities": [
+            "Krishnagiri",
+            "Krishnagiri",
+            "Hosur"
+          ]
+        },
+        {
+          "name": "Madurai",
+          "cities": [
+            "Madurai",
+            "Madurai",
+            "Melur"
+          ]
+        },
+        {
+          "name": "Mayiladuthurai",
+          "cities": [
+            "Mayiladuthurai",
+            "Mayiladuthurai"
+          ]
+        },
+        {
+          "name": "Nagapattinam",
+          "cities": [
+            "Nagapattinam",
+            "Nagapattinam",
+            "Sirkazhi"
+          ]
+        },
+        {
+          "name": "Namakkal",
+          "cities": [
+            "Namakkal",
+            "Namakkal",
+            "Rasipuram"
+          ]
+        },
+        {
+          "name": "Nilgiris",
+          "cities": [
+            "Nilgiris",
+            "Udhagamandalam",
+            "Coonoor",
+            "Kotagiri"
+          ]
+        },
+        {
+          "name": "Perambalur",
+          "cities": [
+            "Perambalur",
+            "Perambalur"
+          ]
+        },
+        {
+          "name": "Pudukkottai",
+          "cities": [
+            "Pudukkottai",
+            "Pudukkottai"
+          ]
+        },
+        {
+          "name": "Ramanathapuram",
+          "cities": [
+            "Ramanathapuram",
+            "Ramanathapuram",
+            "Rameswaram"
+          ]
+        },
+        {
+          "name": "Ranipet",
+          "cities": [
+            "Ranipet",
+            "Ranipet",
+            "Arakkonam"
+          ]
+        },
+        {
+          "name": "Salem",
+          "cities": [
+            "Salem",
+            "Salem",
+            "Attur",
+            "Mettur"
+          ]
+        },
+        {
+          "name": "Sivaganga",
+          "cities": [
+            "Sivaganga",
+            "Sivaganga",
+            "Karaikudi"
+          ]
+        },
+        {
+          "name": "Tenkasi",
+          "cities": [
+            "Tenkasi",
+            "Tenkasi",
+            "Sankarankovil"
+          ]
+        },
+        {
+          "name": "Thanjavur",
+          "cities": [
+            "Thanjavur",
+            "Thanjavur",
+            "Kumbakonam",
+            "Pattukkottai"
+          ]
+        },
+        {
+          "name": "Theni",
+          "cities": [
+            "Theni",
+            "Theni",
+            "Bodinayakanur"
+          ]
+        },
+        {
+          "name": "Thoothukudi",
+          "cities": [
+            "Thoothukudi",
+            "Thoothukudi",
+            "Kovilpatti",
+            "Tiruchendur"
+          ]
+        },
+        {
+          "name": "Tiruchirappalli",
+          "cities": [
+            "Tiruchirappalli",
+            "Tiruchirappalli",
+            "Srirangam",
+            "Thuvakudi"
+          ]
+        },
+        {
+          "name": "Tirunelveli",
+          "cities": [
+            "Tirunelveli",
+            "Tirunelveli",
+            "Palayamkottai",
+            "Nanguneri"
+          ]
+        },
+        {
+          "name": "Tirupathur",
+          "cities": [
+            "Tirupathur",
+            "Tirupathur",
+            "Vaniyambadi"
+          ]
+        },
+        {
+          "name": "Tiruppur",
+          "cities": [
+            "Tiruppur",
+            "Tiruppur",
+            "Avinashi"
+          ]
+        },
+        {
+          "name": "Tiruvallur",
+          "cities": [
+            "Tiruvallur",
+            "Tiruvallur",
+            "Avadi",
+            "Poonamallee"
+          ]
+        },
+        {
+          "name": "Tiruvannamalai",
+          "cities": [
+            "Tiruvannamalai",
+            "Tiruvannamalai",
+            "Arani"
+          ]
+        },
+        {
+          "name": "Tiruvarur",
+          "cities": [
+            "Tiruvarur",
+            "Tiruvarur",
+            "Mannargudi"
+          ]
+        },
+        {
+          "name": "Vellore",
+          "cities": [
+            "Vellore",
+            "Vellore",
+            "Gudiyatham"
+          ]
+        },
+        {
+          "name": "Viluppuram",
+          "cities": [
+            "Viluppuram",
+            "Viluppuram",
+            "Tindivanam"
+          ]
+        },
+        {
+          "name": "Virudhunagar",
+          "cities": [
+            "Virudhunagar",
+            "Virudhunagar",
+            "Sivakasi",
+            "Rajapalayam"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Telangana",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Adilabad",
+          "cities": [
+            "Adilabad",
+            "Adilabad"
+          ]
+        },
+        {
+          "name": "Bhadradri Kothagudem",
+          "cities": [
+            "Bhadradri Kothagudem",
+            "Kothagudem",
+            "Bhadrachalam"
+          ]
+        },
+        {
+          "name": "Hanamkonda",
+          "cities": [
+            "Hanamkonda",
+            "Hanamkonda",
+            "Kazipet"
+          ]
+        },
+        {
+          "name": "Hyderabad",
+          "cities": [
+            "Hyderabad",
+            "Hyderabad",
+            "Secunderabad",
+            "Charminar"
+          ]
+        },
+        {
+          "name": "Jagtial",
+          "cities": [
+            "Jagtial",
+            "Jagtial"
+          ]
+        },
+        {
+          "name": "Jangaon",
+          "cities": [
+            "Jangaon",
+            "Jangaon"
+          ]
+        },
+        {
+          "name": "Jayashankar Bhupalpally",
+          "cities": [
+            "Jayashankar Bhupalpally",
+            "Bhupalpally"
+          ]
+        },
+        {
+          "name": "Jogulamba Gadwal",
+          "cities": [
+            "Jogulamba Gadwal",
+            "Gadwal"
+          ]
+        },
+        {
+          "name": "Kamareddy",
+          "cities": [
+            "Kamareddy",
+            "Kamareddy"
+          ]
+        },
+        {
+          "name": "Karimnagar",
+          "cities": [
+            "Karimnagar",
+            "Karimnagar"
+          ]
+        },
+        {
+          "name": "Khammam",
+          "cities": [
+            "Khammam",
+            "Khammam"
+          ]
+        },
+        {
+          "name": "Kumuram Bheem Asifabad",
+          "cities": [
+            "Kumuram Bheem Asifabad",
+            "Asifabad"
+          ]
+        },
+        {
+          "name": "Mahabubabad",
+          "cities": [
+            "Mahabubabad",
+            "Mahabubabad"
+          ]
+        },
+        {
+          "name": "Mahabubnagar",
+          "cities": [
+            "Mahabubnagar",
+            "Mahabubnagar"
+          ]
+        },
+        {
+          "name": "Mancherial",
+          "cities": [
+            "Mancherial",
+            "Mancherial"
+          ]
+        },
+        {
+          "name": "Medak",
+          "cities": [
+            "Medak",
+            "Medak"
+          ]
+        },
+        {
+          "name": "Medchal-Malkajgiri",
+          "cities": [
+            "Medchal-Malkajgiri",
+            "Malkajgiri",
+            "Kompally",
+            "Medchal"
+          ]
+        },
+        {
+          "name": "Mulugu",
+          "cities": [
+            "Mulugu",
+            "Mulugu"
+          ]
+        },
+        {
+          "name": "Nagarkurnool",
+          "cities": [
+            "Nagarkurnool",
+            "Nagarkurnool"
+          ]
+        },
+        {
+          "name": "Nalgonda",
+          "cities": [
+            "Nalgonda",
+            "Nalgonda",
+            "Miryalaguda"
+          ]
+        },
+        {
+          "name": "Narayanpet",
+          "cities": [
+            "Narayanpet",
+            "Narayanpet"
+          ]
+        },
+        {
+          "name": "Nirmal",
+          "cities": [
+            "Nirmal",
+            "Nirmal"
+          ]
+        },
+        {
+          "name": "Nizamabad",
+          "cities": [
+            "Nizamabad",
+            "Nizamabad",
+            "Bodhan"
+          ]
+        },
+        {
+          "name": "Peddapalli",
+          "cities": [
+            "Peddapalli",
+            "Peddapalli",
+            "Ramagundam"
+          ]
+        },
+        {
+          "name": "Rajanna Sircilla",
+          "cities": [
+            "Rajanna Sircilla",
+            "Sircilla"
+          ]
+        },
+        {
+          "name": "Rangareddy",
+          "cities": [
+            "Rangareddy",
+            "Shamshabad",
+            "Rajendranagar",
+            "Ibrahimpatnam"
+          ]
+        },
+        {
+          "name": "Sangareddy",
+          "cities": [
+            "Sangareddy",
+            "Sangareddy",
+            "Zaheerabad"
+          ]
+        },
+        {
+          "name": "Siddipet",
+          "cities": [
+            "Siddipet",
+            "Siddipet",
+            "Gajwel"
+          ]
+        },
+        {
+          "name": "Suryapet",
+          "cities": [
+            "Suryapet",
+            "Suryapet"
+          ]
+        },
+        {
+          "name": "Vikarabad",
+          "cities": [
+            "Vikarabad",
+            "Vikarabad"
+          ]
+        },
+        {
+          "name": "Wanaparthy",
+          "cities": [
+            "Wanaparthy",
+            "Wanaparthy"
+          ]
+        },
+        {
+          "name": "Warangal",
+          "cities": [
+            "Warangal",
+            "Warangal"
+          ]
+        },
+        {
+          "name": "Yadadri Bhuvanagiri",
+          "cities": [
+            "Yadadri Bhuvanagiri",
+            "Bhongir"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tripura",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Dhalai",
+          "cities": [
+            "Dhalai",
+            "Ambassa",
+            "Kamalpur"
+          ]
+        },
+        {
+          "name": "Gomati",
+          "cities": [
+            "Gomati",
+            "Udaipur",
+            "Amarpur"
+          ]
+        },
+        {
+          "name": "Khowai",
+          "cities": [
+            "Khowai",
+            "Khowai",
+            "Teliamura"
+          ]
+        },
+        {
+          "name": "North Tripura",
+          "cities": [
+            "North Tripura",
+            "Dharmanagar",
+            "Panisagar"
+          ]
+        },
+        {
+          "name": "Sepahijala",
+          "cities": [
+            "Sepahijala",
+            "Bishalgarh",
+            "Sonamura"
+          ]
+        },
+        {
+          "name": "South Tripura",
+          "cities": [
+            "South Tripura",
+            "Belonia",
+            "Santirbazar"
+          ]
+        },
+        {
+          "name": "Unakoti",
+          "cities": [
+            "Unakoti",
+            "Kailashahar"
+          ]
+        },
+        {
+          "name": "West Tripura",
+          "cities": [
+            "West Tripura",
+            "Agartala",
+            "Ranirbazar",
+            "Jirania"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Uttar Pradesh",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Agra",
+          "cities": [
+            "Agra",
+            "Agra",
+            "Fatehabad",
+            "Sikandra"
+          ]
+        },
+        {
+          "name": "Aligarh",
+          "cities": [
+            "Aligarh",
+            "Aligarh",
+            "Khair"
+          ]
+        },
+        {
+          "name": "Ambedkar Nagar",
+          "cities": [
+            "Ambedkar Nagar",
+            "Akbarpur"
+          ]
+        },
+        {
+          "name": "Amethi",
+          "cities": [
+            "Amethi",
+            "Gauriganj"
+          ]
+        },
+        {
+          "name": "Amroha",
+          "cities": [
+            "Amroha",
+            "Amroha",
+            "Gajraula"
+          ]
+        },
+        {
+          "name": "Auraiya",
+          "cities": [
+            "Auraiya",
+            "Auraiya"
+          ]
+        },
+        {
+          "name": "Ayodhya",
+          "cities": [
+            "Ayodhya",
+            "Ayodhya",
+            "Faizabad"
+          ]
+        },
+        {
+          "name": "Azamgarh",
+          "cities": [
+            "Azamgarh",
+            "Azamgarh"
+          ]
+        },
+        {
+          "name": "Baghpat",
+          "cities": [
+            "Baghpat",
+            "Baghpat",
+            "Baraut"
+          ]
+        },
+        {
+          "name": "Bahraich",
+          "cities": [
+            "Bahraich",
+            "Bahraich"
+          ]
+        },
+        {
+          "name": "Ballia",
+          "cities": [
+            "Ballia",
+            "Ballia"
+          ]
+        },
+        {
+          "name": "Balrampur",
+          "cities": [
+            "Balrampur",
+            "Balrampur"
+          ]
+        },
+        {
+          "name": "Banda",
+          "cities": [
+            "Banda",
+            "Banda"
+          ]
+        },
+        {
+          "name": "Barabanki",
+          "cities": [
+            "Barabanki",
+            "Barabanki"
+          ]
+        },
+        {
+          "name": "Bareilly",
+          "cities": [
+            "Bareilly",
+            "Bareilly",
+            "Aonla"
+          ]
+        },
+        {
+          "name": "Basti",
+          "cities": [
+            "Basti",
+            "Basti"
+          ]
+        },
+        {
+          "name": "Bhadohi",
+          "cities": [
+            "Bhadohi",
+            "Gyanpur"
+          ]
+        },
+        {
+          "name": "Bijnor",
+          "cities": [
+            "Bijnor",
+            "Bijnor",
+            "Najibabad"
+          ]
+        },
+        {
+          "name": "Budaun",
+          "cities": [
+            "Budaun",
+            "Budaun"
+          ]
+        },
+        {
+          "name": "Bulandshahr",
+          "cities": [
+            "Bulandshahr",
+            "Bulandshahr",
+            "Khurja"
+          ]
+        },
+        {
+          "name": "Chandauli",
+          "cities": [
+            "Chandauli",
+            "Chandauli"
+          ]
+        },
+        {
+          "name": "Chitrakoot",
+          "cities": [
+            "Chitrakoot",
+            "Karwi"
+          ]
+        },
+        {
+          "name": "Deoria",
+          "cities": [
+            "Deoria",
+            "Deoria"
+          ]
+        },
+        {
+          "name": "Etah",
+          "cities": [
+            "Etah",
+            "Etah"
+          ]
+        },
+        {
+          "name": "Etawah",
+          "cities": [
+            "Etawah",
+            "Etawah"
+          ]
+        },
+        {
+          "name": "Farrukhabad",
+          "cities": [
+            "Farrukhabad",
+            "Fatehgarh"
+          ]
+        },
+        {
+          "name": "Fatehpur",
+          "cities": [
+            "Fatehpur",
+            "Fatehpur"
+          ]
+        },
+        {
+          "name": "Firozabad",
+          "cities": [
+            "Firozabad",
+            "Firozabad",
+            "Shikohabad"
+          ]
+        },
+        {
+          "name": "Gautam Buddha Nagar",
+          "cities": [
+            "Gautam Buddha Nagar",
+            "Noida",
+            "Greater Noida",
+            "Dadri"
+          ]
+        },
+        {
+          "name": "Ghaziabad",
+          "cities": [
+            "Ghaziabad",
+            "Ghaziabad",
+            "Loni",
+            "Indirapuram"
+          ]
+        },
+        {
+          "name": "Ghazipur",
+          "cities": [
+            "Ghazipur",
+            "Ghazipur"
+          ]
+        },
+        {
+          "name": "Gonda",
+          "cities": [
+            "Gonda",
+            "Gonda"
+          ]
+        },
+        {
+          "name": "Gorakhpur",
+          "cities": [
+            "Gorakhpur",
+            "Gorakhpur",
+            "Sahjanwa"
+          ]
+        },
+        {
+          "name": "Hamirpur",
+          "cities": [
+            "Hamirpur",
+            "Hamirpur"
+          ]
+        },
+        {
+          "name": "Hapur",
+          "cities": [
+            "Hapur",
+            "Hapur",
+            "Pilkhua"
+          ]
+        },
+        {
+          "name": "Hardoi",
+          "cities": [
+            "Hardoi",
+            "Hardoi"
+          ]
+        },
+        {
+          "name": "Hathras",
+          "cities": [
+            "Hathras",
+            "Hathras"
+          ]
+        },
+        {
+          "name": "Jalaun",
+          "cities": [
+            "Jalaun",
+            "Orai"
+          ]
+        },
+        {
+          "name": "Jaunpur",
+          "cities": [
+            "Jaunpur",
+            "Jaunpur"
+          ]
+        },
+        {
+          "name": "Jhansi",
+          "cities": [
+            "Jhansi",
+            "Jhansi",
+            "Babina"
+          ]
+        },
+        {
+          "name": "Kannauj",
+          "cities": [
+            "Kannauj",
+            "Kannauj"
+          ]
+        },
+        {
+          "name": "Kanpur Dehat",
+          "cities": [
+            "Kanpur Dehat",
+            "Akbarpur"
+          ]
+        },
+        {
+          "name": "Kanpur Nagar",
+          "cities": [
+            "Kanpur Nagar",
+            "Kanpur",
+            "Bithoor"
+          ]
+        },
+        {
+          "name": "Kasganj",
+          "cities": [
+            "Kasganj",
+            "Kasganj"
+          ]
+        },
+        {
+          "name": "Kaushambi",
+          "cities": [
+            "Kaushambi",
+            "Manjhanpur"
+          ]
+        },
+        {
+          "name": "Kushinagar",
+          "cities": [
+            "Kushinagar",
+            "Padrauna"
+          ]
+        },
+        {
+          "name": "Lakhimpur Kheri",
+          "cities": [
+            "Lakhimpur Kheri",
+            "Lakhimpur",
+            "Gola Gokarannath"
+          ]
+        },
+        {
+          "name": "Lalitpur",
+          "cities": [
+            "Lalitpur",
+            "Lalitpur"
+          ]
+        },
+        {
+          "name": "Lucknow",
+          "cities": [
+            "Lucknow",
+            "Lucknow",
+            "Bakshi Ka Talab"
+          ]
+        },
+        {
+          "name": "Maharajganj",
+          "cities": [
+            "Maharajganj",
+            "Maharajganj"
+          ]
+        },
+        {
+          "name": "Mahoba",
+          "cities": [
+            "Mahoba",
+            "Mahoba"
+          ]
+        },
+        {
+          "name": "Mainpuri",
+          "cities": [
+            "Mainpuri",
+            "Mainpuri"
+          ]
+        },
+        {
+          "name": "Mathura",
+          "cities": [
+            "Mathura",
+            "Mathura",
+            "Vrindavan",
+            "Kosi Kalan"
+          ]
+        },
+        {
+          "name": "Mau",
+          "cities": [
+            "Mau",
+            "Mau"
+          ]
+        },
+        {
+          "name": "Meerut",
+          "cities": [
+            "Meerut",
+            "Meerut",
+            "Modipuram"
+          ]
+        },
+        {
+          "name": "Mirzapur",
+          "cities": [
+            "Mirzapur",
+            "Mirzapur",
+            "Vindhyachal"
+          ]
+        },
+        {
+          "name": "Moradabad",
+          "cities": [
+            "Moradabad",
+            "Moradabad"
+          ]
+        },
+        {
+          "name": "Muzaffarnagar",
+          "cities": [
+            "Muzaffarnagar",
+            "Muzaffarnagar"
+          ]
+        },
+        {
+          "name": "Pilibhit",
+          "cities": [
+            "Pilibhit",
+            "Pilibhit"
+          ]
+        },
+        {
+          "name": "Pratapgarh",
+          "cities": [
+            "Pratapgarh",
+            "Pratapgarh"
+          ]
+        },
+        {
+          "name": "Prayagraj",
+          "cities": [
+            "Prayagraj",
+            "Prayagraj",
+            "Allahabad",
+            "Karchana"
+          ]
+        },
+        {
+          "name": "Rae Bareli",
+          "cities": [
+            "Rae Bareli",
+            "Rae Bareli"
+          ]
+        },
+        {
+          "name": "Rampur",
+          "cities": [
+            "Rampur",
+            "Rampur"
+          ]
+        },
+        {
+          "name": "Saharanpur",
+          "cities": [
+            "Saharanpur",
+            "Saharanpur",
+            "Deoband"
+          ]
+        },
+        {
+          "name": "Sambhal",
+          "cities": [
+            "Sambhal",
+            "Sambhal"
+          ]
+        },
+        {
+          "name": "Sant Kabir Nagar",
+          "cities": [
+            "Sant Kabir Nagar",
+            "Khalilabad"
+          ]
+        },
+        {
+          "name": "Shahjahanpur",
+          "cities": [
+            "Shahjahanpur",
+            "Shahjahanpur"
+          ]
+        },
+        {
+          "name": "Shamli",
+          "cities": [
+            "Shamli",
+            "Shamli"
+          ]
+        },
+        {
+          "name": "Shravasti",
+          "cities": [
+            "Shravasti",
+            "Bhinga"
+          ]
+        },
+        {
+          "name": "Siddharthnagar",
+          "cities": [
+            "Siddharthnagar",
+            "Naugarh"
+          ]
+        },
+        {
+          "name": "Sitapur",
+          "cities": [
+            "Sitapur",
+            "Sitapur"
+          ]
+        },
+        {
+          "name": "Sonbhadra",
+          "cities": [
+            "Sonbhadra",
+            "Robertsganj"
+          ]
+        },
+        {
+          "name": "Sultanpur",
+          "cities": [
+            "Sultanpur",
+            "Sultanpur"
+          ]
+        },
+        {
+          "name": "Unnao",
+          "cities": [
+            "Unnao",
+            "Unnao"
+          ]
+        },
+        {
+          "name": "Varanasi",
+          "cities": [
+            "Varanasi",
+            "Varanasi",
+            "Ramnagar",
+            "Sarnath"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Uttarakhand",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Almora",
+          "cities": [
+            "Almora",
+            "Almora",
+            "Ranikhet"
+          ]
+        },
+        {
+          "name": "Bageshwar",
+          "cities": [
+            "Bageshwar",
+            "Bageshwar"
+          ]
+        },
+        {
+          "name": "Chamoli",
+          "cities": [
+            "Chamoli",
+            "Gopeshwar",
+            "Joshimath",
+            "Badrinath"
+          ]
+        },
+        {
+          "name": "Champawat",
+          "cities": [
+            "Champawat",
+            "Champawat",
+            "Tanakpur"
+          ]
+        },
+        {
+          "name": "Dehradun",
+          "cities": [
+            "Dehradun",
+            "Dehradun",
+            "Mussoorie",
+            "Rishikesh",
+            "Vikasnagar"
+          ]
+        },
+        {
+          "name": "Haridwar",
+          "cities": [
+            "Haridwar",
+            "Haridwar",
+            "Roorkee",
+            "Laksar"
+          ]
+        },
+        {
+          "name": "Nainital",
+          "cities": [
+            "Nainital",
+            "Nainital",
+            "Haldwani",
+            "Ramnagar",
+            "Bhimtal"
+          ]
+        },
+        {
+          "name": "Pauri Garhwal",
+          "cities": [
+            "Pauri Garhwal",
+            "Pauri",
+            "Kotdwar",
+            "Srinagar"
+          ]
+        },
+        {
+          "name": "Pithoragarh",
+          "cities": [
+            "Pithoragarh",
+            "Pithoragarh",
+            "Dharchula"
+          ]
+        },
+        {
+          "name": "Rudraprayag",
+          "cities": [
+            "Rudraprayag",
+            "Rudraprayag",
+            "Kedarnath"
+          ]
+        },
+        {
+          "name": "Tehri Garhwal",
+          "cities": [
+            "Tehri Garhwal",
+            "New Tehri",
+            "Chamba",
+            "Devprayag"
+          ]
+        },
+        {
+          "name": "Udham Singh Nagar",
+          "cities": [
+            "Udham Singh Nagar",
+            "Rudrapur",
+            "Kashipur",
+            "Kichha"
+          ]
+        },
+        {
+          "name": "Uttarkashi",
+          "cities": [
+            "Uttarkashi",
+            "Uttarkashi",
+            "Barkot"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "West Bengal",
+      "type": "State",
+      "districts": [
+        {
+          "name": "Alipurduar",
+          "cities": [
+            "Alipurduar",
+            "Alipurduar"
+          ]
+        },
+        {
+          "name": "Bankura",
+          "cities": [
+            "Bankura",
+            "Bankura",
+            "Bishnupur"
+          ]
+        },
+        {
+          "name": "Birbhum",
+          "cities": [
+            "Birbhum",
+            "Suri",
+            "Bolpur",
+            "Rampurhat"
+          ]
+        },
+        {
+          "name": "Cooch Behar",
+          "cities": [
+            "Cooch Behar",
+            "Cooch Behar",
+            "Dinhata"
+          ]
+        },
+        {
+          "name": "Dakshin Dinajpur",
+          "cities": [
+            "Dakshin Dinajpur",
+            "Balurghat",
+            "Gangarampur"
+          ]
+        },
+        {
+          "name": "Darjeeling",
+          "cities": [
+            "Darjeeling",
+            "Darjeeling",
+            "Siliguri",
+            "Kurseong"
+          ]
+        },
+        {
+          "name": "Hooghly",
+          "cities": [
+            "Hooghly",
+            "Chinsurah",
+            "Serampore",
+            "Chandannagar"
+          ]
+        },
+        {
+          "name": "Howrah",
+          "cities": [
+            "Howrah",
+            "Howrah",
+            "Bally",
+            "Shibpur"
+          ]
+        },
+        {
+          "name": "Jalpaiguri",
+          "cities": [
+            "Jalpaiguri",
+            "Jalpaiguri",
+            "Mainaguri"
+          ]
+        },
+        {
+          "name": "Jhargram",
+          "cities": [
+            "Jhargram",
+            "Jhargram"
+          ]
+        },
+        {
+          "name": "Kalimpong",
+          "cities": [
+            "Kalimpong",
+            "Kalimpong"
+          ]
+        },
+        {
+          "name": "Kolkata",
+          "cities": [
+            "Kolkata",
+            "Kolkata",
+            "Park Street",
+            "Ballygunge"
+          ]
+        },
+        {
+          "name": "Malda",
+          "cities": [
+            "Malda",
+            "English Bazar",
+            "Old Malda"
+          ]
+        },
+        {
+          "name": "Murshidabad",
+          "cities": [
+            "Murshidabad",
+            "Baharampur",
+            "Jangipur",
+            "Kandi"
+          ]
+        },
+        {
+          "name": "Nadia",
+          "cities": [
+            "Nadia",
+            "Krishnanagar",
+            "Nabadwip",
+            "Ranaghat"
+          ]
+        },
+        {
+          "name": "North 24 Parganas",
+          "cities": [
+            "North 24 Parganas",
+            "Barasat",
+            "Bidhannagar",
+            "Barrackpore",
+            "Basirhat"
+          ]
+        },
+        {
+          "name": "Paschim Bardhaman",
+          "cities": [
+            "Paschim Bardhaman",
+            "Asansol",
+            "Durgapur",
+            "Raniganj"
+          ]
+        },
+        {
+          "name": "Paschim Medinipur",
+          "cities": [
+            "Paschim Medinipur",
+            "Midnapore",
+            "Kharagpur",
+            "Ghatal"
+          ]
+        },
+        {
+          "name": "Purba Bardhaman",
+          "cities": [
+            "Purba Bardhaman",
+            "Bardhaman",
+            "Katwa",
+            "Kalna"
+          ]
+        },
+        {
+          "name": "Purba Medinipur",
+          "cities": [
+            "Purba Medinipur",
+            "Tamluk",
+            "Haldia",
+            "Contai"
+          ]
+        },
+        {
+          "name": "Purulia",
+          "cities": [
+            "Purulia",
+            "Purulia",
+            "Raghunathpur"
+          ]
+        },
+        {
+          "name": "South 24 Parganas",
+          "cities": [
+            "South 24 Parganas",
+            "Alipore",
+            "Baruipur",
+            "Diamond Harbour",
+            "Canning"
+          ]
+        },
+        {
+          "name": "Uttar Dinajpur",
+          "cities": [
+            "Uttar Dinajpur",
+            "Raiganj",
+            "Islampur"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Nicobar",
+          "cities": [
+            "Nicobar",
+            "Car Nicobar",
+            "Great Nicobar",
+            "Nancowry"
+          ]
+        },
+        {
+          "name": "North and Middle Andaman",
+          "cities": [
+            "North and Middle Andaman",
+            "Mayabunder",
+            "Rangat",
+            "Diglipur"
+          ]
+        },
+        {
+          "name": "South Andaman",
+          "cities": [
+            "South Andaman",
+            "Port Blair",
+            "Ferrargunj",
+            "Wandoor"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chandigarh",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Chandigarh",
+          "cities": [
+            "Chandigarh",
+            "Manimajra",
+            "Sector 17"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Dadra and Nagar Haveli",
+          "cities": [
+            "Dadra and Nagar Haveli",
+            "Silvassa",
+            "Dadra",
+            "Naroli"
+          ]
+        },
+        {
+          "name": "Daman",
+          "cities": [
+            "Daman",
+            "Daman",
+            "Moti Daman"
+          ]
+        },
+        {
+          "name": "Diu",
+          "cities": [
+            "Diu",
+            "Diu",
+            "Ghoghla"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Delhi",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Central Delhi",
+          "cities": [
+            "Central Delhi",
+            "Daryaganj",
+            "Karol Bagh",
+            "Paharganj"
+          ]
+        },
+        {
+          "name": "East Delhi",
+          "cities": [
+            "East Delhi",
+            "Laxmi Nagar",
+            "Preet Vihar",
+            "Mayur Vihar"
+          ]
+        },
+        {
+          "name": "New Delhi",
+          "cities": [
+            "New Delhi",
+            "New Delhi",
+            "Connaught Place",
+            "Chanakyapuri"
+          ]
+        },
+        {
+          "name": "North Delhi",
+          "cities": [
+            "North Delhi",
+            "Civil Lines",
+            "Kamla Nagar",
+            "Model Town"
+          ]
+        },
+        {
+          "name": "North East Delhi",
+          "cities": [
+            "North East Delhi",
+            "Seelampur",
+            "Shahdara",
+            "Yamuna Vihar"
+          ]
+        },
+        {
+          "name": "North West Delhi",
+          "cities": [
+            "North West Delhi",
+            "Rohini",
+            "Pitampura",
+            "Shalimar Bagh"
+          ]
+        },
+        {
+          "name": "Shahdara",
+          "cities": [
+            "Shahdara",
+            "Shahdara",
+            "Vivek Vihar"
+          ]
+        },
+        {
+          "name": "South Delhi",
+          "cities": [
+            "South Delhi",
+            "Saket",
+            "Hauz Khas",
+            "Greater Kailash"
+          ]
+        },
+        {
+          "name": "South East Delhi",
+          "cities": [
+            "South East Delhi",
+            "Kalkaji",
+            "Defence Colony",
+            "Sarita Vihar"
+          ]
+        },
+        {
+          "name": "South West Delhi",
+          "cities": [
+            "South West Delhi",
+            "Dwarka",
+            "Vasant Kunj",
+            "Palam"
+          ]
+        },
+        {
+          "name": "West Delhi",
+          "cities": [
+            "West Delhi",
+            "Janakpuri",
+            "Rajouri Garden",
+            "Tilak Nagar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Anantnag",
+          "cities": [
+            "Anantnag",
+            "Pahalgam",
+            "Bijbehara"
+          ]
+        },
+        {
+          "name": "Bandipora",
+          "cities": [
+            "Bandipora",
+            "Bandipora"
+          ]
+        },
+        {
+          "name": "Baramulla",
+          "cities": [
+            "Baramulla",
+            "Sopore",
+            "Gulmarg"
+          ]
+        },
+        {
+          "name": "Budgam",
+          "cities": [
+            "Budgam",
+            "Chadoora"
+          ]
+        },
+        {
+          "name": "Doda",
+          "cities": [
+            "Doda",
+            "Doda",
+            "Bhaderwah"
+          ]
+        },
+        {
+          "name": "Ganderbal",
+          "cities": [
+            "Ganderbal",
+            "Ganderbal"
+          ]
+        },
+        {
+          "name": "Jammu",
+          "cities": [
+            "Jammu",
+            "Jammu",
+            "Akhnoor"
+          ]
+        },
+        {
+          "name": "Kathua",
+          "cities": [
+            "Kathua",
+            "Kathua",
+            "Hiranagar"
+          ]
+        },
+        {
+          "name": "Kishtwar",
+          "cities": [
+            "Kishtwar",
+            "Kishtwar"
+          ]
+        },
+        {
+          "name": "Kulgam",
+          "cities": [
+            "Kulgam",
+            "Kulgam"
+          ]
+        },
+        {
+          "name": "Kupwara",
+          "cities": [
+            "Kupwara",
+            "Handwara"
+          ]
+        },
+        {
+          "name": "Poonch",
+          "cities": [
+            "Poonch",
+            "Poonch"
+          ]
+        },
+        {
+          "name": "Pulwama",
+          "cities": [
+            "Pulwama",
+            "Pampore",
+            "Tral"
+          ]
+        },
+        {
+          "name": "Rajouri",
+          "cities": [
+            "Rajouri",
+            "Rajouri"
+          ]
+        },
+        {
+          "name": "Ramban",
+          "cities": [
+            "Ramban",
+            "Ramban",
+            "Banihal"
+          ]
+        },
+        {
+          "name": "Reasi",
+          "cities": [
+            "Reasi",
+            "Reasi",
+            "Katra"
+          ]
+        },
+        {
+          "name": "Samba",
+          "cities": [
+            "Samba",
+            "Samba"
+          ]
+        },
+        {
+          "name": "Shopian",
+          "cities": [
+            "Shopian",
+            "Shopian"
+          ]
+        },
+        {
+          "name": "Srinagar",
+          "cities": [
+            "Srinagar",
+            "Srinagar"
+          ]
+        },
+        {
+          "name": "Udhampur",
+          "cities": [
+            "Udhampur",
+            "Udhampur",
+            "Ramnagar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ladakh",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Kargil",
+          "cities": [
+            "Kargil",
+            "Drass",
+            "Zanskar"
+          ]
+        },
+        {
+          "name": "Leh",
+          "cities": [
+            "Leh",
+            "Leh",
+            "Nubra",
+            "Khaltsi"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lakshadweep",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Lakshadweep",
+          "cities": [
+            "Lakshadweep",
+            "Kavaratti",
+            "Agatti",
+            "Minicoy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Puducherry",
+      "type": "Union Territory",
+      "districts": [
+        {
+          "name": "Karaikal",
+          "cities": [
+            "Karaikal",
+            "Karaikal",
+            "Thirunallar"
+          ]
+        },
+        {
+          "name": "Mahe",
+          "cities": [
+            "Mahe",
+            "Mahe"
+          ]
+        },
+        {
+          "name": "Puducherry",
+          "cities": [
+            "Puducherry",
+            "Puducherry",
+            "Ozhukarai",
+            "Villianur"
+          ]
+        },
+        {
+          "name": "Yanam",
+          "cities": [
+            "Yanam",
+            "Yanam"
+          ]
+        }
+      ]
+    }
+  ]
+}

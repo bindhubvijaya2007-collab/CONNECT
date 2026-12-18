@@ -46,13 +46,14 @@ A first visit to the Pages build loads the whole interface and demo dataset. Acc
 19. [Database setup](#database-setup)
 20. [API documentation](#api-documentation)
 21. [Testing](#testing)
-22. [Screenshots](#screenshots)
-23. [Deployment](#deployment)
-24. [Progressive Web App](#progressive-web-app)
-25. [Limitations and demo-data disclaimer](#limitations-and-demo-data-disclaimer)
-26. [Future enhancements](#future-enhancements)
-27. [Team and credits](#team-and-credits)
-28. [License](#license)
+22. [Evaluation report](#evaluation-report)
+23. [Screenshots](#screenshots)
+24. [Deployment](#deployment)
+25. [Progressive Web App](#progressive-web-app)
+26. [Limitations and demo-data disclaimer](#limitations-and-demo-data-disclaimer)
+27. [Future enhancements](#future-enhancements)
+28. [Team and credits](#team-and-credits)
+29. [License](#license)
 
 ---
 
@@ -107,8 +108,8 @@ CONNECT is a **location-aware, two-portal learning and employment companion** wi
 ### Skill Development Portal
 
 - Dashboard with greeting, location context, search, four stat cards, categories, continue-learning list, recommendations, local skills, recently viewed and assessment summary.
-- Course catalogue with text search, category chips, advanced filters (state, district, city, provider, fee, duration, level, eligibility, mode, certificate) and six sort orders.
-- **Global search** (`#/search`) across courses, local skills, jobs, internships, learning resources and entrepreneurship, with tabs, counts, autocomplete, recent searches, filters, load more and no-result guidance.
+- **Explore Courses** (`#/courses`) with one search bar for course name, category, skill or Indian district, category chips, advanced filters (state, district, city, provider, fee, duration, level, eligibility, mode, certificate) and six sort orders. The old `#/search` route redirects to Explore Courses and keeps the query.
+- The top search bar suggests courses and sends the query to Explore Courses.
 - Course quick-view modal with syllabus, source note, save action and a two-step enrolment confirmation that waits for the database write.
 - Course detail with outcomes, syllabus modules, lessons, provider, fee, eligibility and enrolment.
 - Nine skill assessments in a dialog: one question at a time, Previous/Next, progress, submit, score, level, strengths, improvement areas and answer review.
@@ -317,7 +318,15 @@ connect/
 │   ├── api-test.ts                 # 44 end-to-end API checks
 │   ├── import-job-datasets.ts      # rebuilds the LinkedIn/Indeed sample opportunity files
 │   ├── import-portal-datasets.ts   # rebuilds the Naukri/TimesJobs/Internshala sample opportunity files
-│   └── generate-icons.py
+│   ├── generate-icons.py
+│   └── evaluation/
+│       ├── export_catalog.ts       # snapshots courses and locations for evaluation
+│       ├── run_evaluation.py       # generates 500 + 500 records, trains, evaluates, exports
+│       ├── build_report.py         # builds the PDF report with ReportLab
+│       ├── catalog_snapshot.json   # exported catalogue and location snapshot
+│       └── requirements.txt
+├── docs/
+│   └── evaluation/                 # PDF report, datasets, test results and metrics JSON
 ├── server/
 │   ├── index.ts                    # Express app, static build, error handler
 │   ├── db.ts                       # SQLite connection and query helpers
@@ -433,7 +442,8 @@ bun run start
 | `bun run preview` | Vite preview of `dist/` (no API) |
 | `bun run check` | Type-check the app **and** the server |
 | `bun run typecheck:server` | Server type-check only |
-| `bun run test:api` | 37 end-to-end API checks against a running API |
+| `bun run test:api` | 44 end-to-end API checks against a running API |
+| `bun run evaluation` | Rebuilds the evaluation datasets, metrics and PDF report |
 
 ### Demo accounts
 
@@ -560,7 +570,7 @@ Errors use `{ "error": "message" }` with 400 (validation), 401 (no session), 403
 ```bash
 bun run check          # app + server type-check
 bun run dev:server     # terminal A
-bun run test:api       # terminal B — 37 checks
+bun run test:api       # terminal B — 44 checks
 ```
 
 `scripts/api-test.ts` verifies: health, 36 states/UTs, Kerala districts and cities, demo login and cookie, bootstrap contents, learner/admin visibility, course filters, assessment questions without answers, server scoring and level bands, stored results, enrolment, lesson progress, saved courses, applications and duplicate refusal, skill matching, admin rejection for learners, Hindi translations, logout, registration, saved language, a district outside the selected state being rejected, admin login, statistics, admin course creation and dataset import.
@@ -568,13 +578,41 @@ bun run test:api       # terminal B — 37 checks
 Manual checks (after `bun run build && bun run start`, open `http://127.0.0.1:8787/CONNECT/`):
 
 1. Sign in as `arya@connect.app` — the dashboard shows 3 enrolments, saved courses and the saved assessment.
-2. Open **Course catalogue**, filter by district and fee, enrol, then confirm the course appears in **My learning**.
+2. Open **Explore Courses**, filter by district and fee, enrol, then confirm the course appears in **My learning**.
 3. Take the Tailoring assessment; the result page shows the server score and level.
 4. Open **My learning**, tick a lesson, reload — the progress is unchanged after refresh because it is in the database.
 5. Open **Jobs**, view a role, check the skill match, apply, then track it under **My applications**.
 6. Change the language in the sidebar; the navigation and the page title change and stay after refresh.
 7. Sign in as `admin@connect.app` — the admin console lists users, applications and statistics.
 8. Stop the API, reload: the app shows **Demo mode** and keeps working from the browser database.
+
+## Evaluation report
+
+The repository includes a reproducible course-completion evaluation for the Skill Development Portal.
+
+| Item | Location |
+| --- | --- |
+| **PDF report** | [`docs/evaluation/CONNECT_Evaluation_Report.pdf`](docs/evaluation/CONNECT_Evaluation_Report.pdf) |
+| Training dataset (500 records, 33 columns) | [`docs/evaluation/connect_training_dataset.csv`](docs/evaluation/connect_training_dataset.csv) |
+| Testing dataset (500 records, 33 columns) | [`docs/evaluation/connect_testing_dataset.csv`](docs/evaluation/connect_testing_dataset.csv) |
+| All 500 test results with predictions | [`docs/evaluation/connect_test_results.csv`](docs/evaluation/connect_test_results.csv) |
+| Metrics and metadata (JSON) | [`docs/evaluation/evaluation_summary.json`](docs/evaluation/evaluation_summary.json) |
+| Pipeline source | [`scripts/evaluation/`](scripts/evaluation/) |
+
+The 73-page PDF contains the methodology, data dictionary, evaluation summary, all 500 test results, all 500 training records and all 500 testing records.
+
+**Headline test results (500 held-out synthetic records):** accuracy **77.0%**, precision **0.790**, recall **0.907**, specificity **0.465**, F1 **0.845**, ROC-AUC **0.779**, log loss **0.508**, Brier score **0.166**. The model is an L2-regularised logistic regression trained on 500 records. Lambda = 10 was chosen by stratified 5-fold cross-validation on the training split only.
+
+> **Synthetic data notice.** All learner records and outcomes are synthetic and real-world-inspired. Course and location labels come from the portal's demo catalogue and India location list. These results test the evaluation pipeline and are not evidence of real-world accuracy or live portal impact.
+
+Regenerate everything with:
+
+```bash
+python -m pip install -r scripts/evaluation/requirements.txt
+bun run evaluation
+```
+
+The command exports the catalogue snapshot, generates the datasets with seed `20261217`, trains and evaluates the model, writes the CSV and JSON files and rebuilds the PDF. Python 3.10+ and Bun 1.1+ are required.
 
 ## Screenshots
 
@@ -584,7 +622,7 @@ Add your own images to `docs/screenshots/` and replace the list below.
 | --- | --- |
 | Landing page with two portals | `docs/screenshots/landing.png` |
 | Skill dashboard | `docs/screenshots/skill-dashboard.png` |
-| Course catalogue and filters | `docs/screenshots/courses.png` |
+| Explore Courses and filters | `docs/screenshots/courses.png` |
 | Assessment result | `docs/screenshots/assessment.png` |
 | My Learning progress | `docs/screenshots/learning.png` |
 | Employment dashboard | `docs/screenshots/employment-dashboard.png` |
@@ -642,7 +680,7 @@ Install on Android/desktop: open the HTTPS site → **Install app**. On iPhone/i
 ## Limitations and demo-data disclaimer
 
 - **Courses, providers, jobs, employers, salaries and learner records are illustrative demonstration data.** They are not live listings and are not verified.
-- Course and job districts use the project's demonstration district names (`Northfield`, `Riverside`, …), which are not real Indian districts. Real Indian states and districts drive the pickers; local matches therefore appear where demo items share a district, and online/remote items remain visible to everyone.
+- Course and job listings are demonstration data. Provider names, fees, vacancies and salaries are illustrative, not live or verified. Locations use real Indian states and districts, but local matches do not mean a real training centre or vacancy exists there.
 - The running backend uses **SQLite**. The PostgreSQL schema is provided, but the PostgreSQL driver is not wired in `server/db.ts` yet.
 - Password-reset email is not sent: tokens are stored and the flow is ready for an SMTP provider.
 - Multilingual coverage is the application chrome (navigation, page titles, landing page, common actions). Long body copy and course descriptions remain in English and fall back cleanly.

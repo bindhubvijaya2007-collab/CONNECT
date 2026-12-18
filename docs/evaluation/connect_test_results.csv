@@ -1,0 +1,501 @@
+record_id,learner_id,course_id,course_title,course_mode,course_group,prior_assessment_level,course_level,local_availability,attendance_first_2_weeks_pct,lessons_started_first_2_weeks,predicted_probability,predicted_outcome,predicted_label,actual_outcome,actual_label,correct,error_type,confidence,learner_state
+TE-0001,LRN-100653,digital-literacy-online,Digital Literacy for Beginners,Online,Digital Skills,Advanced,Beginner,Online,72,4,0.6892,1,Completed,0,Not completed,No,False positive,0.6892,Uttar Pradesh
+TE-0002,LRN-100258,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,83,5,0.6611,1,Completed,1,Completed,Yes,,0.6611,West Bengal
+TE-0003,LRN-100492,ka-mysuru-tailoring,Tailoring and Boutique Finishing,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,60,6,0.7771,1,Completed,1,Completed,Yes,,0.7771,Karnataka
+TE-0004,LRN-100321,india-childcare-puducherry,Child and Elderly Care,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,74,3,0.851,1,Completed,1,Completed,Yes,,0.851,Puducherry
+TE-0005,LRN-100025,india-logistics-gurugram,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,57,4,0.6278,1,Completed,1,Completed,Yes,,0.6278,Haryana
+TE-0006,LRN-100155,india-bamboo-itanagar,Bamboo and Cane Craft,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,84,5,0.9037,1,Completed,1,Completed,Yes,,0.9037,Arunachal Pradesh
+TE-0007,LRN-100498,ka-hubballi-welding,Welding and Fabrication Practice,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,86,6,0.8511,1,Completed,1,Completed,Yes,,0.8511,Karnataka
+TE-0008,LRN-100210,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,62,3,0.4197,0,Not completed,1,Completed,No,False negative,0.5803,Chhattisgarh
+TE-0009,LRN-100556,tech-networks,Computer Networks Essentials,Online,Digital Skills,Beginner,Beginner,Online,54,3,0.3601,0,Not completed,1,Completed,No,False negative,0.6399,Manipur
+TE-0010,LRN-100138,india-hospitality-goa,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,91,4,0.5059,1,Completed,1,Completed,Yes,,0.5059,Goa
+TE-0011,LRN-100374,india-bamboo-aizawl,Bamboo Utility Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,75,6,0.6607,1,Completed,1,Completed,Yes,,0.6607,Mizoram
+TE-0012,LRN-100715,india-coir-kollam,Coir and Natural Fibre Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,94,7,0.9461,1,Completed,1,Completed,Yes,,0.9461,Kerala
+TE-0013,LRN-100631,india-solar-leh,Solar and Passive Heating Technician,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,66,3,0.5369,1,Completed,1,Completed,Yes,,0.5369,Ladakh
+TE-0014,LRN-100093,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Intermediate,Intermediate,Online,94,7,0.8624,1,Completed,1,Completed,Yes,,0.8624,Rajasthan
+TE-0015,LRN-100019,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Beginner,Intermediate,Online,73,5,0.3929,0,Not completed,0,Not completed,Yes,,0.6071,Chhattisgarh
+TE-0016,LRN-100643,india-food-processing-patna,Fruit and Vegetable Processing,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,90,6,0.9196,1,Completed,1,Completed,Yes,,0.9196,Bihar
+TE-0017,LRN-100932,tech-c-cpp,C and C++ Programming Basics,Online,Digital Skills,Intermediate,Beginner,Online,73,5,0.8057,1,Completed,1,Completed,Yes,,0.8057,Uttar Pradesh
+TE-0018,LRN-100405,communication,Workplace Communication,Hybrid,Other Skills,Intermediate,Beginner,Same district,62,5,0.7286,1,Completed,1,Completed,Yes,,0.7286,West Bengal
+TE-0019,LRN-100954,tech-networks,Computer Networks Essentials,Online,Digital Skills,Intermediate,Beginner,Online,73,5,0.5353,1,Completed,1,Completed,Yes,,0.5353,Uttar Pradesh
+TE-0020,LRN-100616,india-solar-bhopal,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same state,85,4,0.8259,1,Completed,1,Completed,Yes,,0.8259,Madhya Pradesh
+TE-0021,LRN-100342,carpentry,Carpentry & Furniture Making,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,74,6,0.8932,1,Completed,1,Completed,Yes,,0.8932,Maharashtra
+TE-0022,LRN-100544,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Intermediate,Beginner,Online,57,4,0.3241,0,Not completed,0,Not completed,Yes,,0.6759,Maharashtra
+TE-0023,LRN-100911,india-beauty-chandigarh,Beauty and Wellness Basics,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,69,5,0.4469,0,Not completed,1,Completed,No,False negative,0.5531,Chandigarh
+TE-0024,LRN-100212,ai-data-science,AI & Data Science Primer,Online,Digital Skills,Beginner,Intermediate,Online,64,3,0.1731,0,Not completed,0,Not completed,Yes,,0.8269,Lakshadweep
+TE-0025,LRN-100215,computer-basics,Everyday Computer Basics,Offline,Digital Skills,Beginner,Beginner,Same district,89,4,0.8772,1,Completed,1,Completed,Yes,,0.8772,Kerala
+TE-0026,LRN-100870,india-tailoring-jaipur,Tailoring for Home Orders,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,66,3,0.4905,0,Not completed,0,Not completed,Yes,,0.5095,Rajasthan
+TE-0027,LRN-100398,plumbing,Plumbing & Sanitation,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,95,6,0.9813,1,Completed,1,Completed,Yes,,0.9813,Jharkhand
+TE-0028,LRN-100064,india-coir-kollam,Coir and Natural Fibre Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,64,4,0.7925,1,Completed,1,Completed,Yes,,0.7925,Kerala
+TE-0029,LRN-100865,ka-bengaluru-fullstack,Full-Stack Web Development Bootcamp,Hybrid,Digital Skills,Beginner,Intermediate,Same district,100,5,0.7604,1,Completed,1,Completed,Yes,,0.7604,Karnataka
+TE-0030,LRN-100605,accounting,Accounting & Tally Basics,Offline,Other Skills,Beginner,Beginner,Same state,76,4,0.5679,1,Completed,1,Completed,Yes,,0.5679,Gujarat
+TE-0031,LRN-100118,india-yoga-dehradun,Yoga and Community Wellness,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Same district,69,5,0.8584,1,Completed,1,Completed,Yes,,0.8584,Uttarakhand
+TE-0032,LRN-100140,embroidery,Embroidery & Surface Ornamentation,Offline,Vocational & Local Skills,Beginner,Beginner,Other state,65,3,0.1696,0,Not completed,0,Not completed,Yes,,0.8304,Rajasthan
+TE-0033,LRN-100040,welding,Welding & Fabrication,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,82,5,0.8232,1,Completed,1,Completed,Yes,,0.8232,Punjab
+TE-0034,LRN-100953,india-tailoring-agartala,Tailoring and Stitching,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,65,6,0.802,1,Completed,1,Completed,Yes,,0.802,Tripura
+TE-0035,LRN-100214,web-development,Web Development Foundations,Hybrid,Digital Skills,Beginner,Beginner,Same district,79,4,0.5733,1,Completed,1,Completed,Yes,,0.5733,Kerala
+TE-0036,LRN-100706,retail-sales,Retail & Sales Skills,Offline,Other Skills,Advanced,Beginner,Other state,100,6,0.896,1,Completed,1,Completed,Yes,,0.896,Maharashtra
+TE-0037,LRN-100251,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Intermediate,Intermediate,Same district,83,6,0.8752,1,Completed,1,Completed,Yes,,0.8752,Gujarat
+TE-0038,LRN-100826,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Intermediate,Beginner,Online,53,4,0.4265,0,Not completed,0,Not completed,Yes,,0.5735,Madhya Pradesh
+TE-0039,LRN-100925,tech-node,Node.js Backend Development,Online,Digital Skills,Intermediate,Intermediate,Online,81,5,0.8822,1,Completed,1,Completed,Yes,,0.8822,Tamil Nadu
+TE-0040,LRN-100907,tech-react,React Frontend Development,Online,Digital Skills,Advanced,Intermediate,Online,82,4,0.508,1,Completed,1,Completed,Yes,,0.508,Uttar Pradesh
+TE-0041,LRN-100411,ka-mysuru-tailoring,Tailoring and Boutique Finishing,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,40,3,0.4254,0,Not completed,0,Not completed,Yes,,0.5746,Karnataka
+TE-0042,LRN-100922,ka-bengaluru-fullstack,Full-Stack Web Development Bootcamp,Hybrid,Digital Skills,Beginner,Intermediate,Same district,90,6,0.678,1,Completed,1,Completed,Yes,,0.678,Karnataka
+TE-0043,LRN-100927,india-tailoring-jaipur,Tailoring for Home Orders,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,80,5,0.9066,1,Completed,1,Completed,Yes,,0.9066,Rajasthan
+TE-0044,LRN-100875,tech-c-cpp,C and C++ Programming Basics,Online,Digital Skills,Beginner,Beginner,Online,90,5,0.565,1,Completed,1,Completed,Yes,,0.565,Uttar Pradesh
+TE-0045,LRN-100904,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Beginner,Beginner,Online,50,3,0.3586,0,Not completed,0,Not completed,Yes,,0.6414,Assam
+TE-0046,LRN-100309,india-healthcare-bhubaneswar,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Same district,100,6,0.9753,1,Completed,1,Completed,Yes,,0.9753,Odisha
+TE-0047,LRN-100318,dairy-farming,Dairy Farming & Animal Care,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,77,4,0.7069,1,Completed,1,Completed,Yes,,0.7069,Karnataka
+TE-0048,LRN-100127,india-healthcare-ernakulam,Healthcare Assistant Essentials,Offline,Other Skills,Beginner,Beginner,Same state,76,4,0.6536,1,Completed,1,Completed,Yes,,0.6536,Kerala
+TE-0049,LRN-100637,india-solar-visakhapatnam,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,68,3,0.6043,1,Completed,1,Completed,Yes,,0.6043,Andhra Pradesh
+TE-0050,LRN-100378,india-data-entry-delhi,Data Entry and Office Support,Offline,Digital Skills,Advanced,Beginner,Same district,68,5,0.7549,1,Completed,1,Completed,Yes,,0.7549,Delhi
+TE-0051,LRN-100512,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,71,5,0.6407,1,Completed,1,Completed,Yes,,0.6407,Madhya Pradesh
+TE-0052,LRN-100949,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Same district,91,6,0.7196,1,Completed,1,Completed,Yes,,0.7196,Madhya Pradesh
+TE-0053,LRN-100634,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Beginner,Intermediate,Same district,79,4,0.7465,1,Completed,1,Completed,Yes,,0.7465,Gujarat
+TE-0054,LRN-100594,plumbing,Plumbing & Sanitation,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,88,6,0.9183,1,Completed,1,Completed,Yes,,0.9183,Jharkhand
+TE-0055,LRN-100017,india-solar-bhopal,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Other state,100,6,0.7813,1,Completed,0,Not completed,No,False positive,0.7813,Maharashtra
+TE-0056,LRN-100535,india-digital-jaipur,Digital Skills for Local Business,Hybrid,Digital Skills,Intermediate,Beginner,Same district,100,5,0.9394,1,Completed,1,Completed,Yes,,0.9394,Rajasthan
+TE-0057,LRN-100752,ka-hubballi-welding,Welding and Fabrication Practice,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,86,6,0.9337,1,Completed,1,Completed,Yes,,0.9337,Karnataka
+TE-0058,LRN-100940,organic-farming,Organic Farming Essentials,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,69,4,0.6862,1,Completed,0,Not completed,No,False positive,0.6862,Karnataka
+TE-0059,LRN-100518,india-tailoring-ernakulam,Tailoring and Boutique Finishing,Offline,Vocational & Local Skills,Intermediate,Beginner,Other state,70,3,0.509,1,Completed,1,Completed,Yes,,0.509,Karnataka
+TE-0060,LRN-100254,india-bamboo-aizawl,Bamboo Utility Products,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,86,6,0.8831,1,Completed,0,Not completed,No,False positive,0.8831,Mizoram
+TE-0061,LRN-100442,india-carpentry-nagpur,Carpentry and Modular Fittings,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,100,7,0.9016,1,Completed,1,Completed,Yes,,0.9016,Maharashtra
+TE-0062,LRN-100235,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Other state,82,4,0.4729,0,Not completed,1,Completed,No,False negative,0.5271,Punjab
+TE-0063,LRN-100105,tech-data-science,Data Science with Python,Online,Digital Skills,Beginner,Intermediate,Online,50,4,0.3136,0,Not completed,0,Not completed,Yes,,0.6864,Uttar Pradesh
+TE-0064,LRN-100121,india-mobile-lucknow,Mobile Phone Repair,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,68,3,0.7629,1,Completed,1,Completed,Yes,,0.7629,Uttar Pradesh
+TE-0065,LRN-100618,india-poultry-kolhapur,Backyard Poultry Enterprise,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,81,3,0.6928,1,Completed,1,Completed,Yes,,0.6928,Maharashtra
+TE-0066,LRN-100670,india-hospitality-goa,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same district,70,4,0.5186,1,Completed,1,Completed,Yes,,0.5186,Goa
+TE-0067,LRN-100177,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Advanced,Intermediate,Same state,95,7,0.9511,1,Completed,1,Completed,Yes,,0.9511,Gujarat
+TE-0068,LRN-100088,healthcare-assistance,Healthcare Assistance,Offline,Other Skills,Advanced,Beginner,Same district,100,8,0.9785,1,Completed,1,Completed,Yes,,0.9785,West Bengal
+TE-0069,LRN-100447,web-development,Web Development Foundations,Hybrid,Digital Skills,Beginner,Beginner,Same district,45,4,0.543,1,Completed,1,Completed,Yes,,0.543,Kerala
+TE-0070,LRN-100148,india-yoga-dehradun,Yoga and Community Wellness,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,100,7,0.9483,1,Completed,1,Completed,Yes,,0.9483,Uttarakhand
+TE-0071,LRN-100192,ka-hubballi-welding,Welding and Fabrication Practice,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,73,4,0.7386,1,Completed,1,Completed,Yes,,0.7386,Karnataka
+TE-0072,LRN-100373,india-carpentry-nagpur,Carpentry and Modular Fittings,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,59,6,0.4759,0,Not completed,1,Completed,No,False negative,0.5241,Maharashtra
+TE-0073,LRN-100412,organic-farming,Organic Farming Essentials,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,6,0.9836,1,Completed,1,Completed,Yes,,0.9836,Karnataka
+TE-0074,LRN-100885,electrical-repair,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Advanced,Intermediate,Same district,62,4,0.6794,1,Completed,1,Completed,Yes,,0.6794,Maharashtra
+TE-0075,LRN-100960,retail-sales,Retail & Sales Skills,Offline,Other Skills,Intermediate,Beginner,Same state,73,2,0.6396,1,Completed,1,Completed,Yes,,0.6396,Assam
+TE-0076,LRN-100178,tech-dbms,Database Management and SQL,Online,Digital Skills,Beginner,Beginner,Online,58,5,0.3111,0,Not completed,0,Not completed,Yes,,0.6889,Tamil Nadu
+TE-0077,LRN-100015,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Intermediate,Beginner,Online,51,3,0.4496,0,Not completed,0,Not completed,Yes,,0.5504,Uttar Pradesh
+TE-0078,LRN-100550,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Same district,61,3,0.3772,0,Not completed,1,Completed,No,False negative,0.6228,Madhya Pradesh
+TE-0079,LRN-100586,india-welding-ludhiana,Arc Welding and Fabrication,Offline,Vocational & Local Skills,Advanced,Intermediate,Same district,84,4,0.5335,1,Completed,0,Not completed,No,False positive,0.5335,Punjab
+TE-0080,LRN-100036,india-fisheries-kavaratti,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,100,5,0.936,1,Completed,1,Completed,Yes,,0.936,Lakshadweep
+TE-0081,LRN-100640,tailoring-advanced,Advanced Tailoring & Boutique Business,Offline,Vocational & Local Skills,Beginner,Advanced,Same district,82,4,0.5602,1,Completed,1,Completed,Yes,,0.5602,Kerala
+TE-0082,LRN-100202,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Beginner,Intermediate,Online,51,3,0.2514,0,Not completed,0,Not completed,Yes,,0.7486,Maharashtra
+TE-0083,LRN-100108,india-carpentry-nagpur,Carpentry and Modular Fittings,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,66,4,0.5756,1,Completed,0,Not completed,No,False positive,0.5756,Maharashtra
+TE-0084,LRN-100003,india-jewellery-jaipur,Silver Jewellery Making,Offline,"Livelihood, Energy and Services",Advanced,Intermediate,Same state,98,3,0.7343,1,Completed,1,Completed,Yes,,0.7343,Rajasthan
+TE-0085,LRN-100997,tech-dbms,Database Management and SQL,Online,Digital Skills,Beginner,Beginner,Online,38,2,0.1374,0,Not completed,0,Not completed,Yes,,0.8626,West Bengal
+TE-0086,LRN-100796,tech-java,Java Programming Foundations,Online,Digital Skills,Intermediate,Beginner,Online,41,5,0.161,0,Not completed,0,Not completed,Yes,,0.839,Andhra Pradesh
+TE-0087,LRN-100615,graphic-design,Graphic Design with Canva,Offline,Digital Skills,Beginner,Beginner,Same district,64,3,0.4891,0,Not completed,0,Not completed,Yes,,0.5109,Rajasthan
+TE-0088,LRN-100239,india-logistics-gurugram,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,66,6,0.8407,1,Completed,1,Completed,Yes,,0.8407,Haryana
+TE-0089,LRN-100467,india-organic-mandya,Organic Crop Practice,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,88,7,0.8464,1,Completed,1,Completed,Yes,,0.8464,Karnataka
+TE-0090,LRN-100971,fullstack-web,Full-Stack Web Development,Online,Digital Skills,Beginner,Advanced,Online,87,4,0.2511,0,Not completed,0,Not completed,Yes,,0.7489,Uttar Pradesh
+TE-0091,LRN-100688,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Beginner,Beginner,Same district,93,5,0.8559,1,Completed,1,Completed,Yes,,0.8559,Maharashtra
+TE-0092,LRN-100813,organic-farming,Organic Farming Essentials,Offline,Vocational & Local Skills,Intermediate,Beginner,Other state,70,5,0.6131,1,Completed,0,Not completed,No,False positive,0.6131,Jammu and Kashmir
+TE-0093,LRN-100578,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Advanced,Intermediate,Same district,67,4,0.7218,1,Completed,1,Completed,Yes,,0.7218,Gujarat
+TE-0094,LRN-100574,tailoring-advanced,Advanced Tailoring & Boutique Business,Offline,Vocational & Local Skills,Intermediate,Advanced,Same state,75,7,0.7068,1,Completed,1,Completed,Yes,,0.7068,Kerala
+TE-0095,LRN-100896,india-fisheries-ernakulam,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,80,4,0.7603,1,Completed,1,Completed,Yes,,0.7603,Kerala
+TE-0096,LRN-100551,embroidery,Embroidery & Surface Ornamentation,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,86,4,0.8094,1,Completed,0,Not completed,No,False positive,0.8094,Uttar Pradesh
+TE-0097,LRN-100489,india-kantha-embroidery-kolkata,Kantha and Hand Embroidery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,6,0.9619,1,Completed,1,Completed,Yes,,0.9619,West Bengal
+TE-0098,LRN-100630,accounting,Accounting & Tally Basics,Offline,Other Skills,Intermediate,Beginner,Same district,92,5,0.9221,1,Completed,1,Completed,Yes,,0.9221,Gujarat
+TE-0099,LRN-100330,fullstack-web,Full-Stack Web Development,Online,Digital Skills,Advanced,Advanced,Online,53,6,0.2799,0,Not completed,0,Not completed,Yes,,0.7201,Tamil Nadu
+TE-0100,LRN-100110,india-organic-mandya,Organic Crop Practice,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,67,5,0.905,1,Completed,1,Completed,Yes,,0.905,Karnataka
+TE-0101,LRN-100665,india-logistics-gurugram,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,100,5,0.8875,1,Completed,1,Completed,Yes,,0.8875,Haryana
+TE-0102,LRN-100199,india-logistics-thane,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,33,2,0.2841,0,Not completed,0,Not completed,Yes,,0.7159,Maharashtra
+TE-0103,LRN-100860,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Advanced,Intermediate,Same district,87,5,0.4931,0,Not completed,0,Not completed,Yes,,0.5069,Madhya Pradesh
+TE-0104,LRN-100009,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Intermediate,Beginner,Online,71,4,0.6572,1,Completed,1,Completed,Yes,,0.6572,Uttar Pradesh
+TE-0105,LRN-100356,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,61,4,0.6005,1,Completed,1,Completed,Yes,,0.6005,West Bengal
+TE-0106,LRN-100847,india-sericulture-tumakuru,Sericulture and Silk Reeling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,65,5,0.8106,1,Completed,1,Completed,Yes,,0.8106,Karnataka
+TE-0107,LRN-100422,india-mobile-patna,Mobile Phone Repair,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,82,3,0.7322,1,Completed,0,Not completed,No,False positive,0.7322,Bihar
+TE-0108,LRN-100584,tailoring-advanced,Advanced Tailoring & Boutique Business,Offline,Vocational & Local Skills,Beginner,Advanced,Same state,100,4,0.7236,1,Completed,0,Not completed,No,False positive,0.7236,Kerala
+TE-0109,LRN-100519,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Advanced,Beginner,Online,88,3,0.7416,1,Completed,0,Not completed,No,False positive,0.7416,West Bengal
+TE-0110,LRN-100406,web-development,Web Development Foundations,Hybrid,Digital Skills,Intermediate,Beginner,Other state,57,4,0.3275,0,Not completed,1,Completed,No,False negative,0.6725,Uttar Pradesh
+TE-0111,LRN-100858,india-handloom-srinagar,Handloom and Carpet Weaving,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,85,3,0.8214,1,Completed,1,Completed,Yes,,0.8214,Jammu and Kashmir
+TE-0112,LRN-100273,cooking-bakery,Cooking & Bakery,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,69,5,0.5715,1,Completed,0,Not completed,No,False positive,0.5715,Tamil Nadu
+TE-0113,LRN-100599,india-fisheries-ernakulam,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,46,2,0.3203,0,Not completed,0,Not completed,Yes,,0.6797,Kerala
+TE-0114,LRN-100438,india-handloom-imphal,Handloom Weaving and Finishing,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,65,4,0.7962,1,Completed,1,Completed,Yes,,0.7962,Manipur
+TE-0115,LRN-100391,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Beginner,Beginner,Online,65,4,0.2911,0,Not completed,1,Completed,No,False negative,0.7089,Uttar Pradesh
+TE-0116,LRN-100091,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Advanced,Beginner,Online,58,4,0.317,0,Not completed,1,Completed,No,False negative,0.683,Telangana
+TE-0117,LRN-100388,india-fisheries-kavaratti,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,49,2,0.5854,1,Completed,1,Completed,Yes,,0.5854,Lakshadweep
+TE-0118,LRN-100260,india-electrical-silvassa,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,79,3,0.7239,1,Completed,0,Not completed,No,False positive,0.7239,Dadra and Nagar Haveli and Daman and Diu
+TE-0119,LRN-100458,india-kantha-embroidery-kolkata,Kantha and Hand Embroidery,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,100,8,0.972,1,Completed,1,Completed,Yes,,0.972,West Bengal
+TE-0120,LRN-100463,ka-bengaluru-fullstack,Full-Stack Web Development Bootcamp,Hybrid,Digital Skills,Advanced,Intermediate,Same district,78,4,0.4365,0,Not completed,1,Completed,No,False negative,0.5635,Karnataka
+TE-0121,LRN-100104,india-beauty-thiruvananthapuram,Salon Skills and Home Service,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,87,5,0.7905,1,Completed,1,Completed,Yes,,0.7905,Kerala
+TE-0122,LRN-100172,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Advanced,Intermediate,Same district,74,4,0.4357,0,Not completed,0,Not completed,Yes,,0.5643,Madhya Pradesh
+TE-0123,LRN-100522,india-logistics-thane,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,79,3,0.7804,1,Completed,1,Completed,Yes,,0.7804,Maharashtra
+TE-0124,LRN-100010,tech-java,Java Programming Foundations,Online,Digital Skills,Beginner,Beginner,Online,85,4,0.6541,1,Completed,0,Not completed,No,False positive,0.6541,Uttarakhand
+TE-0125,LRN-100098,ka-hubballi-welding,Welding and Fabrication Practice,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,87,5,0.9194,1,Completed,1,Completed,Yes,,0.9194,Karnataka
+TE-0126,LRN-100612,india-welding-ludhiana,Arc Welding and Fabrication,Offline,Vocational & Local Skills,Beginner,Intermediate,Same state,76,4,0.4393,0,Not completed,1,Completed,No,False negative,0.5607,Punjab
+TE-0127,LRN-100167,ka-bengaluru-fullstack,Full-Stack Web Development Bootcamp,Hybrid,Digital Skills,Beginner,Intermediate,Same district,100,6,0.7596,1,Completed,1,Completed,Yes,,0.7596,Karnataka
+TE-0128,LRN-100841,healthcare-assistance,Healthcare Assistance,Offline,Other Skills,Intermediate,Beginner,Same district,92,7,0.9103,1,Completed,1,Completed,Yes,,0.9103,West Bengal
+TE-0129,LRN-100166,tech-java,Java Programming Foundations,Online,Digital Skills,Intermediate,Beginner,Online,78,8,0.8259,1,Completed,1,Completed,Yes,,0.8259,Jharkhand
+TE-0130,LRN-100878,india-organic-mandya,Organic Crop Practice,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,75,7,0.7246,1,Completed,1,Completed,Yes,,0.7246,Karnataka
+TE-0131,LRN-100999,india-electrical-silvassa,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,76,5,0.7386,1,Completed,1,Completed,Yes,,0.7386,Dadra and Nagar Haveli and Daman and Diu
+TE-0132,LRN-100277,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,93,6,0.952,1,Completed,0,Not completed,No,False positive,0.952,Chhattisgarh
+TE-0133,LRN-100426,ka-mysuru-tailoring,Tailoring and Boutique Finishing,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,69,6,0.9083,1,Completed,1,Completed,Yes,,0.9083,Karnataka
+TE-0134,LRN-100502,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Beginner,Intermediate,Online,70,6,0.5471,1,Completed,0,Not completed,No,False positive,0.5471,Uttar Pradesh
+TE-0135,LRN-100821,web-development,Web Development Foundations,Hybrid,Digital Skills,Advanced,Beginner,Same state,54,3,0.3507,0,Not completed,1,Completed,No,False negative,0.6493,Kerala
+TE-0136,LRN-100207,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Advanced,Beginner,Online,50,4,0.5218,1,Completed,1,Completed,Yes,,0.5218,Andhra Pradesh
+TE-0137,LRN-100684,india-tourism-shillong,Local Tourist Guide and Homestay Host,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,82,6,0.8875,1,Completed,1,Completed,Yes,,0.8875,Meghalaya
+TE-0138,LRN-100390,india-mobile-lucknow,Mobile Phone Repair,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,61,3,0.3718,0,Not completed,0,Not completed,Yes,,0.6282,Uttar Pradesh
+TE-0139,LRN-100570,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Advanced,Beginner,Same district,79,4,0.9327,1,Completed,1,Completed,Yes,,0.9327,Maharashtra
+TE-0140,LRN-100595,food-processing,Food Processing & Packaging,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,89,4,0.8741,1,Completed,1,Completed,Yes,,0.8741,Bihar
+TE-0141,LRN-100976,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Beginner,Intermediate,Same district,73,3,0.6611,1,Completed,1,Completed,Yes,,0.6611,Gujarat
+TE-0142,LRN-100465,india-digital-jaipur,Digital Skills for Local Business,Hybrid,Digital Skills,Beginner,Beginner,Same district,82,5,0.826,1,Completed,1,Completed,Yes,,0.826,Rajasthan
+TE-0143,LRN-100604,india-childcare-thrissur,Child and Elderly Care,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,77,5,0.6814,1,Completed,1,Completed,Yes,,0.6814,Kerala
+TE-0144,LRN-100947,tailoring-advanced,Advanced Tailoring & Boutique Business,Offline,Vocational & Local Skills,Advanced,Advanced,Same state,74,5,0.6529,1,Completed,1,Completed,Yes,,0.6529,Kerala
+TE-0145,LRN-100721,india-logistics-thane,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,63,4,0.4926,0,Not completed,0,Not completed,Yes,,0.5074,Maharashtra
+TE-0146,LRN-100119,carpentry,Carpentry & Furniture Making,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,88,5,0.6022,1,Completed,0,Not completed,No,False positive,0.6022,Maharashtra
+TE-0147,LRN-100143,india-fisheries-portblair,Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,90,5,0.9353,1,Completed,0,Not completed,No,False positive,0.9353,Andaman and Nicobar Islands
+TE-0148,LRN-100369,tech-dsa-python,Data Structures and Algorithms with Python,Online,Digital Skills,Intermediate,Intermediate,Online,52,3,0.4098,0,Not completed,0,Not completed,Yes,,0.5902,Andhra Pradesh
+TE-0149,LRN-100993,tech-networks,Computer Networks Essentials,Online,Digital Skills,Advanced,Beginner,Online,23,2,0.1429,0,Not completed,0,Not completed,Yes,,0.8571,Madhya Pradesh
+TE-0150,LRN-100690,india-tailoring-agartala,Tailoring and Stitching,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,72,4,0.8748,1,Completed,1,Completed,Yes,,0.8748,Tripura
+TE-0151,LRN-100633,india-tailoring-agartala,Tailoring and Stitching,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,100,4,0.7916,1,Completed,1,Completed,Yes,,0.7916,Tripura
+TE-0152,LRN-100346,india-mobile-patna,Mobile Phone Repair,Offline,Vocational & Local Skills,Advanced,Intermediate,Same district,66,5,0.7226,1,Completed,1,Completed,Yes,,0.7226,Bihar
+TE-0153,LRN-100358,india-fisheries-kavaratti,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Other state,70,6,0.7939,1,Completed,1,Completed,Yes,,0.7939,Rajasthan
+TE-0154,LRN-100018,india-tailoring-agartala,Tailoring and Stitching,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,87,5,0.7862,1,Completed,1,Completed,Yes,,0.7862,Tripura
+TE-0155,LRN-100600,india-jewellery-jaipur,Silver Jewellery Making,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,89,6,0.8108,1,Completed,1,Completed,Yes,,0.8108,Rajasthan
+TE-0156,LRN-100225,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Same district,69,6,0.3937,0,Not completed,0,Not completed,Yes,,0.6063,Madhya Pradesh
+TE-0157,LRN-100424,cooking-bakery,Cooking & Bakery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,5,0.9174,1,Completed,1,Completed,Yes,,0.9174,Tamil Nadu
+TE-0158,LRN-100453,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Beginner,Beginner,Online,61,6,0.7155,1,Completed,1,Completed,Yes,,0.7155,Bihar
+TE-0159,LRN-100938,india-mobile-patna,Mobile Phone Repair,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,68,5,0.778,1,Completed,1,Completed,Yes,,0.778,Bihar
+TE-0160,LRN-100232,graphic-design,Graphic Design with Canva,Offline,Digital Skills,Advanced,Beginner,Same district,100,4,0.8814,1,Completed,1,Completed,Yes,,0.8814,Rajasthan
+TE-0161,LRN-100323,india-solar-leh,Solar and Passive Heating Technician,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,77,5,0.7868,1,Completed,1,Completed,Yes,,0.7868,Ladakh
+TE-0162,LRN-100695,welding,Welding & Fabrication,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,65,6,0.8638,1,Completed,1,Completed,Yes,,0.8638,Punjab
+TE-0163,LRN-100851,india-bamboo-kohima,Bamboo Utility Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,8,0.9689,1,Completed,1,Completed,Yes,,0.9689,Nagaland
+TE-0164,LRN-100951,india-fisheries-ernakulam,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,64,4,0.6154,1,Completed,1,Completed,Yes,,0.6154,Kerala
+TE-0165,LRN-100289,ka-mandya-organic,Organic Farming and Soil Health,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,62,3,0.5367,1,Completed,0,Not completed,No,False positive,0.5367,Karnataka
+TE-0166,LRN-100613,india-mobile-lucknow,Mobile Phone Repair,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,78,6,0.8058,1,Completed,0,Not completed,No,False positive,0.8058,Uttar Pradesh
+TE-0167,LRN-100344,india-handloom-srinagar,Handloom and Carpet Weaving,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Other state,73,2,0.2156,0,Not completed,0,Not completed,Yes,,0.7844,Kerala
+TE-0168,LRN-100991,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Intermediate,Intermediate,Online,49,3,0.3242,0,Not completed,1,Completed,No,False negative,0.6758,Tripura
+TE-0169,LRN-100658,india-food-processing-patna,Fruit and Vegetable Processing,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,7,0.9501,1,Completed,1,Completed,Yes,,0.9501,Bihar
+TE-0170,LRN-100284,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Intermediate,Beginner,Online,57,4,0.7832,1,Completed,0,Not completed,No,False positive,0.7832,Karnataka
+TE-0171,LRN-100602,india-mobile-lucknow,Mobile Phone Repair,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,88,5,0.7403,1,Completed,0,Not completed,No,False positive,0.7403,Uttar Pradesh
+TE-0172,LRN-100759,india-photography-mumbai,Photography and Video for Events,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,74,4,0.5712,1,Completed,0,Not completed,No,False positive,0.5712,Maharashtra
+TE-0173,LRN-100687,tech-networks,Computer Networks Essentials,Online,Digital Skills,Beginner,Beginner,Online,55,4,0.4411,0,Not completed,0,Not completed,Yes,,0.5589,West Bengal
+TE-0174,LRN-100123,healthcare-assistance,Healthcare Assistance,Offline,Other Skills,Advanced,Beginner,Same district,59,4,0.6635,1,Completed,1,Completed,Yes,,0.6635,West Bengal
+TE-0175,LRN-100200,india-photography-mumbai,Photography and Video for Events,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,84,4,0.5133,1,Completed,1,Completed,Yes,,0.5133,Maharashtra
+TE-0176,LRN-100749,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,69,3,0.54,1,Completed,1,Completed,Yes,,0.54,Chhattisgarh
+TE-0177,LRN-100075,tech-ml,Machine Learning Basics,Online,Digital Skills,Intermediate,Intermediate,Online,29,4,0.2655,0,Not completed,1,Completed,No,False negative,0.7345,Gujarat
+TE-0178,LRN-100982,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Beginner,Beginner,Same state,90,6,0.8659,1,Completed,1,Completed,Yes,,0.8659,Maharashtra
+TE-0179,LRN-100367,tech-react,React Frontend Development,Online,Digital Skills,Advanced,Intermediate,Online,37,2,0.3003,0,Not completed,1,Completed,No,False negative,0.6997,Uttar Pradesh
+TE-0180,LRN-100136,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Intermediate,Beginner,Same state,73,5,0.7701,1,Completed,1,Completed,Yes,,0.7701,Maharashtra
+TE-0181,LRN-100764,communication,Workplace Communication,Hybrid,Other Skills,Intermediate,Beginner,Same district,77,6,0.8838,1,Completed,1,Completed,Yes,,0.8838,West Bengal
+TE-0182,LRN-100736,tailoring,Tailoring & Stitching,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,79,5,0.8768,1,Completed,1,Completed,Yes,,0.8768,Kerala
+TE-0183,LRN-100559,tailoring-advanced,Advanced Tailoring & Boutique Business,Offline,Vocational & Local Skills,Intermediate,Advanced,Same state,72,4,0.643,1,Completed,1,Completed,Yes,,0.643,Kerala
+TE-0184,LRN-100747,tech-react,React Frontend Development,Online,Digital Skills,Intermediate,Intermediate,Online,59,4,0.4972,0,Not completed,0,Not completed,Yes,,0.5028,Jharkhand
+TE-0185,LRN-100725,welding,Welding & Fabrication,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,89,7,0.9507,1,Completed,1,Completed,Yes,,0.9507,Punjab
+TE-0186,LRN-100262,india-logistics-thane,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,98,7,0.9312,1,Completed,1,Completed,Yes,,0.9312,Maharashtra
+TE-0187,LRN-100753,tech-dsa-python,Data Structures and Algorithms with Python,Online,Digital Skills,Intermediate,Intermediate,Online,53,4,0.3783,0,Not completed,0,Not completed,Yes,,0.6217,Andhra Pradesh
+TE-0188,LRN-100293,python-programming,Python Programming Starter,Online,Digital Skills,Intermediate,Beginner,Online,63,5,0.8821,1,Completed,1,Completed,Yes,,0.8821,Goa
+TE-0189,LRN-100304,food-processing,Food Processing & Packaging,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,96,5,0.8827,1,Completed,1,Completed,Yes,,0.8827,Bihar
+TE-0190,LRN-100758,india-fisheries-ernakulam,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,71,5,0.8527,1,Completed,1,Completed,Yes,,0.8527,Kerala
+TE-0191,LRN-100939,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Advanced,Intermediate,Online,38,1,0.1843,0,Not completed,0,Not completed,Yes,,0.8157,Uttar Pradesh
+TE-0192,LRN-100113,india-mobile-lucknow,Mobile Phone Repair,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,70,3,0.5694,1,Completed,1,Completed,Yes,,0.5694,Uttar Pradesh
+TE-0193,LRN-100540,india-solar-visakhapatnam,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same state,83,4,0.6801,1,Completed,1,Completed,Yes,,0.6801,Andhra Pradesh
+TE-0194,LRN-100509,india-electrical-silvassa,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,6,0.9693,1,Completed,0,Not completed,No,False positive,0.9693,Dadra and Nagar Haveli and Daman and Diu
+TE-0195,LRN-100246,india-fisheries-kavaratti,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,68,7,0.9446,1,Completed,1,Completed,Yes,,0.9446,Lakshadweep
+TE-0196,LRN-100989,india-millet-bakery-coimbatore,Millet Bakery and Snacks,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,100,7,0.9567,1,Completed,1,Completed,Yes,,0.9567,Tamil Nadu
+TE-0197,LRN-100379,india-beauty-chandigarh,Beauty and Wellness Basics,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,100,6,0.9603,1,Completed,1,Completed,Yes,,0.9603,Chandigarh
+TE-0198,LRN-100621,healthcare-assistance,Healthcare Assistance,Offline,Other Skills,Intermediate,Beginner,Same district,95,5,0.9455,1,Completed,1,Completed,Yes,,0.9455,West Bengal
+TE-0199,LRN-100632,tech-c-cpp,C and C++ Programming Basics,Online,Digital Skills,Beginner,Beginner,Online,79,7,0.8403,1,Completed,0,Not completed,No,False positive,0.8403,Uttar Pradesh
+TE-0200,LRN-100988,india-organic-kottayam,Terrace and Homestead Farming,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,84,7,0.8183,1,Completed,1,Completed,Yes,,0.8183,Kerala
+TE-0201,LRN-100724,india-pottery-jaipur,Wheel Pottery and Glazing,Offline,Vocational & Local Skills,Advanced,Intermediate,Same state,79,5,0.5395,1,Completed,0,Not completed,No,False positive,0.5395,Rajasthan
+TE-0202,LRN-100822,cooking-bakery,Cooking & Bakery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,64,5,0.6284,1,Completed,1,Completed,Yes,,0.6284,Tamil Nadu
+TE-0203,LRN-100673,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same district,100,5,0.9082,1,Completed,0,Not completed,No,False positive,0.9082,West Bengal
+TE-0204,LRN-100577,india-fisheries-portblair,Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,100,6,0.9705,1,Completed,0,Not completed,No,False positive,0.9705,Andaman and Nicobar Islands
+TE-0205,LRN-100815,ai-data-science,AI & Data Science Primer,Online,Digital Skills,Intermediate,Intermediate,Online,81,6,0.4521,0,Not completed,0,Not completed,Yes,,0.5479,Maharashtra
+TE-0206,LRN-100746,beauty-wellness,Beauty & Wellness Basics,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,73,3,0.5572,1,Completed,0,Not completed,No,False positive,0.5572,Kerala
+TE-0207,LRN-100368,tailoring-advanced,Advanced Tailoring & Boutique Business,Offline,Vocational & Local Skills,Beginner,Advanced,Same district,92,5,0.5604,1,Completed,0,Not completed,No,False positive,0.5604,Kerala
+TE-0208,LRN-100291,india-hospitality-shimla,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same district,93,6,0.9169,1,Completed,1,Completed,Yes,,0.9169,Himachal Pradesh
+TE-0209,LRN-100531,tech-react,React Frontend Development,Online,Digital Skills,Intermediate,Intermediate,Online,76,3,0.5797,1,Completed,1,Completed,Yes,,0.5797,Telangana
+TE-0210,LRN-100126,digital-literacy-online,Digital Literacy for Beginners,Online,Digital Skills,Intermediate,Beginner,Online,49,3,0.4639,0,Not completed,0,Not completed,Yes,,0.5361,Gujarat
+TE-0211,LRN-100733,plumbing,Plumbing & Sanitation,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,4,0.8985,1,Completed,1,Completed,Yes,,0.8985,Jharkhand
+TE-0212,LRN-100963,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Beginner,Beginner,Online,88,5,0.6706,1,Completed,1,Completed,Yes,,0.6706,West Bengal
+TE-0213,LRN-100565,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,39,3,0.4029,0,Not completed,0,Not completed,Yes,,0.5971,Chhattisgarh
+TE-0214,LRN-100755,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Intermediate,Beginner,Online,58,3,0.4916,0,Not completed,1,Completed,No,False negative,0.5084,Rajasthan
+TE-0215,LRN-100377,india-plumbing-ranchi,Plumbing and Sanitary Fitting,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,56,4,0.7911,1,Completed,0,Not completed,No,False positive,0.7911,Jharkhand
+TE-0216,LRN-100782,mobile-repair,Mobile Phone Repair,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,76,4,0.7164,1,Completed,1,Completed,Yes,,0.7164,Bihar
+TE-0217,LRN-100797,india-data-entry-delhi,Data Entry and Office Support,Offline,Digital Skills,Beginner,Beginner,Same state,67,4,0.4953,0,Not completed,0,Not completed,Yes,,0.5047,Delhi
+TE-0218,LRN-100129,electrical-repair,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,82,5,0.8298,1,Completed,1,Completed,Yes,,0.8298,Maharashtra
+TE-0219,LRN-100334,india-childcare-thrissur,Child and Elderly Care,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,64,5,0.7236,1,Completed,1,Completed,Yes,,0.7236,Kerala
+TE-0220,LRN-100977,ka-mandya-organic,Organic Farming and Soil Health,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,74,6,0.8878,1,Completed,1,Completed,Yes,,0.8878,Karnataka
+TE-0221,LRN-100339,india-electrical-pune,Domestic Electrical Wiring,Offline,Vocational & Local Skills,Advanced,Intermediate,Same district,76,6,0.9337,1,Completed,0,Not completed,No,False positive,0.9337,Maharashtra
+TE-0222,LRN-100661,plumbing,Plumbing & Sanitation,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,84,6,0.9226,1,Completed,1,Completed,Yes,,0.9226,Jharkhand
+TE-0223,LRN-100434,handicrafts,Handicrafts & Natural Dyeing,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,61,3,0.4598,0,Not completed,0,Not completed,Yes,,0.5402,Gujarat
+TE-0224,LRN-100051,india-childcare-puducherry,Child and Elderly Care,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,63,2,0.5043,1,Completed,1,Completed,Yes,,0.5043,Puducherry
+TE-0225,LRN-100513,india-bamboo-aizawl,Bamboo Utility Products,Offline,Vocational & Local Skills,Intermediate,Beginner,Other state,82,4,0.6042,1,Completed,1,Completed,Yes,,0.6042,Maharashtra
+TE-0226,LRN-100066,accounting,Accounting & Tally Basics,Offline,Other Skills,Intermediate,Beginner,Same state,100,4,0.917,1,Completed,1,Completed,Yes,,0.917,Gujarat
+TE-0227,LRN-100120,india-kantha-embroidery-kolkata,Kantha and Hand Embroidery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,72,5,0.723,1,Completed,1,Completed,Yes,,0.723,West Bengal
+TE-0228,LRN-100193,india-healthcare-bhubaneswar,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Same state,64,2,0.5838,1,Completed,1,Completed,Yes,,0.5838,Odisha
+TE-0229,LRN-100657,accounting,Accounting & Tally Basics,Offline,Other Skills,Intermediate,Beginner,Same district,67,4,0.8433,1,Completed,1,Completed,Yes,,0.8433,Gujarat
+TE-0230,LRN-100685,digital-literacy-online,Digital Literacy for Beginners,Online,Digital Skills,Beginner,Beginner,Online,54,3,0.3952,0,Not completed,0,Not completed,Yes,,0.6048,Karnataka
+TE-0231,LRN-100497,india-childcare-puducherry,Child and Elderly Care,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,76,4,0.7126,1,Completed,1,Completed,Yes,,0.7126,Puducherry
+TE-0232,LRN-100853,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Intermediate,Intermediate,Same district,63,5,0.7685,1,Completed,0,Not completed,No,False positive,0.7685,Gujarat
+TE-0233,LRN-100024,tech-ml,Machine Learning Basics,Online,Digital Skills,Intermediate,Intermediate,Online,55,2,0.2652,0,Not completed,0,Not completed,Yes,,0.7348,Uttar Pradesh
+TE-0234,LRN-100230,india-cane-guwahati,Cane and Bamboo Furniture,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,95,6,0.923,1,Completed,1,Completed,Yes,,0.923,Assam
+TE-0235,LRN-100662,tech-java,Java Programming Foundations,Online,Digital Skills,Intermediate,Beginner,Online,88,4,0.5779,1,Completed,1,Completed,Yes,,0.5779,Tamil Nadu
+TE-0236,LRN-100150,digital-literacy-online,Digital Literacy for Beginners,Online,Digital Skills,Beginner,Beginner,Online,89,6,0.8807,1,Completed,1,Completed,Yes,,0.8807,Tamil Nadu
+TE-0237,LRN-100852,india-sericulture-tumakuru,Sericulture and Silk Reeling,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same state,99,5,0.9544,1,Completed,1,Completed,Yes,,0.9544,Karnataka
+TE-0238,LRN-100204,india-logistics-gurugram,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,88,5,0.8575,1,Completed,1,Completed,Yes,,0.8575,Haryana
+TE-0239,LRN-100919,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Intermediate,Beginner,Online,90,3,0.7028,1,Completed,1,Completed,Yes,,0.7028,Maharashtra
+TE-0240,LRN-100501,india-electrical-pune,Domestic Electrical Wiring,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same state,69,4,0.3414,0,Not completed,0,Not completed,Yes,,0.6586,Maharashtra
+TE-0241,LRN-100763,india-handloom-srinagar,Handloom and Carpet Weaving,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same district,100,6,0.9601,1,Completed,1,Completed,Yes,,0.9601,Jammu and Kashmir
+TE-0242,LRN-100482,india-healthcare-ernakulam,Healthcare Assistant Essentials,Offline,Other Skills,Beginner,Beginner,Same district,100,6,0.7412,1,Completed,1,Completed,Yes,,0.7412,Kerala
+TE-0243,LRN-100765,india-bamboo-kohima,Bamboo Utility Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,83,5,0.7683,1,Completed,0,Not completed,No,False positive,0.7683,Nagaland
+TE-0244,LRN-100624,india-handloom-srinagar,Handloom and Carpet Weaving,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,79,5,0.8665,1,Completed,1,Completed,Yes,,0.8665,Jammu and Kashmir
+TE-0245,LRN-100079,india-welding-ludhiana,Arc Welding and Fabrication,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,69,6,0.7454,1,Completed,0,Not completed,No,False positive,0.7454,Punjab
+TE-0246,LRN-100216,india-coir-kollam,Coir and Natural Fibre Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,100,5,0.9691,1,Completed,1,Completed,Yes,,0.9691,Kerala
+TE-0247,LRN-100365,fullstack-web,Full-Stack Web Development,Online,Digital Skills,Intermediate,Advanced,Online,59,6,0.2672,0,Not completed,0,Not completed,Yes,,0.7328,Madhya Pradesh
+TE-0248,LRN-100872,india-solar-leh,Solar and Passive Heating Technician,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Other state,64,4,0.7999,1,Completed,0,Not completed,No,False positive,0.7999,Tamil Nadu
+TE-0249,LRN-100656,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Beginner,Beginner,Online,59,4,0.6059,1,Completed,1,Completed,Yes,,0.6059,Uttar Pradesh
+TE-0250,LRN-100507,spoken-english,Spoken English for Work,Hybrid,Other Skills,Advanced,Beginner,Same district,70,3,0.7119,1,Completed,0,Not completed,No,False positive,0.7119,West Bengal
+TE-0251,LRN-100290,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Beginner,Intermediate,Same district,63,4,0.6979,1,Completed,0,Not completed,No,False positive,0.6979,Gujarat
+TE-0252,LRN-100913,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,85,5,0.5757,1,Completed,0,Not completed,No,False positive,0.5757,West Bengal
+TE-0253,LRN-100610,india-solar-bhopal,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Same state,85,5,0.716,1,Completed,1,Completed,Yes,,0.716,Madhya Pradesh
+TE-0254,LRN-100970,india-healthcare-ernakulam,Healthcare Assistant Essentials,Offline,Other Skills,Beginner,Beginner,Same district,90,7,0.8498,1,Completed,0,Not completed,No,False positive,0.8498,Kerala
+TE-0255,LRN-100117,india-handloom-srinagar,Handloom and Carpet Weaving,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,62,4,0.6767,1,Completed,1,Completed,Yes,,0.6767,Jammu and Kashmir
+TE-0256,LRN-100843,india-fisheries-kavaratti,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same district,100,5,0.954,1,Completed,1,Completed,Yes,,0.954,Lakshadweep
+TE-0257,LRN-100968,pottery,Pottery & Ceramics,Offline,Vocational & Local Skills,Beginner,Beginner,Other state,58,5,0.2143,0,Not completed,1,Completed,No,False negative,0.7857,Maharashtra
+TE-0258,LRN-100278,cooking-bakery,Cooking & Bakery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,81,6,0.7481,1,Completed,1,Completed,Yes,,0.7481,Tamil Nadu
+TE-0259,LRN-100880,india-coir-kollam,Coir and Natural Fibre Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,94,5,0.9388,1,Completed,1,Completed,Yes,,0.9388,Kerala
+TE-0260,LRN-100786,tech-react,React Frontend Development,Online,Digital Skills,Beginner,Intermediate,Online,64,1,0.2711,0,Not completed,0,Not completed,Yes,,0.7289,Gujarat
+TE-0261,LRN-100401,spoken-english,Spoken English for Work,Hybrid,Other Skills,Intermediate,Beginner,Same district,66,7,0.9166,1,Completed,1,Completed,Yes,,0.9166,West Bengal
+TE-0262,LRN-100244,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Other state,67,5,0.4419,0,Not completed,1,Completed,No,False negative,0.5581,Rajasthan
+TE-0263,LRN-100056,ai-data-science,AI & Data Science Primer,Online,Digital Skills,Intermediate,Intermediate,Online,81,4,0.6425,1,Completed,1,Completed,Yes,,0.6425,Chandigarh
+TE-0264,LRN-100639,data-analytics,Data Analytics with Spreadsheets,Offline,Digital Skills,Advanced,Beginner,Same district,92,4,0.7709,1,Completed,1,Completed,Yes,,0.7709,Telangana
+TE-0265,LRN-100013,india-handloom-imphal,Handloom Weaving and Finishing,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same district,73,5,0.8166,1,Completed,1,Completed,Yes,,0.8166,Manipur
+TE-0266,LRN-100032,india-beauty-chandigarh,Beauty and Wellness Basics,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,95,5,0.9564,1,Completed,1,Completed,Yes,,0.9564,Chandigarh
+TE-0267,LRN-100223,welding,Welding & Fabrication,Offline,Vocational & Local Skills,Beginner,Intermediate,Same state,83,4,0.6085,1,Completed,0,Not completed,No,False positive,0.6085,Punjab
+TE-0268,LRN-100825,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Intermediate,Intermediate,Online,59,4,0.4815,0,Not completed,0,Not completed,Yes,,0.5185,Gujarat
+TE-0269,LRN-100946,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,91,8,0.9591,1,Completed,1,Completed,Yes,,0.9591,Madhya Pradesh
+TE-0270,LRN-100137,india-carpentry-nagpur,Carpentry and Modular Fittings,Offline,Vocational & Local Skills,Intermediate,Intermediate,Other state,72,7,0.4296,0,Not completed,0,Not completed,Yes,,0.5704,Uttar Pradesh
+TE-0271,LRN-100537,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Intermediate,Beginner,Same state,89,6,0.9014,1,Completed,1,Completed,Yes,,0.9014,Maharashtra
+TE-0272,LRN-100159,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Beginner,Intermediate,Same district,100,6,0.9474,1,Completed,1,Completed,Yes,,0.9474,Gujarat
+TE-0273,LRN-100928,dairy-farming,Dairy Farming & Animal Care,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,63,4,0.8349,1,Completed,0,Not completed,No,False positive,0.8349,Karnataka
+TE-0274,LRN-100097,communication,Workplace Communication,Hybrid,Other Skills,Beginner,Beginner,Same state,67,5,0.9085,1,Completed,1,Completed,Yes,,0.9085,West Bengal
+TE-0275,LRN-100546,fullstack-web,Full-Stack Web Development,Online,Digital Skills,Intermediate,Advanced,Online,76,5,0.7611,1,Completed,0,Not completed,No,False positive,0.7611,Maharashtra
+TE-0276,LRN-100734,india-tailoring-agartala,Tailoring and Stitching,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,100,4,0.8816,1,Completed,1,Completed,Yes,,0.8816,Tripura
+TE-0277,LRN-100371,ka-mandya-organic,Organic Farming and Soil Health,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,62,5,0.512,1,Completed,1,Completed,Yes,,0.512,Karnataka
+TE-0278,LRN-100671,india-bamboo-aizawl,Bamboo Utility Products,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,75,4,0.8819,1,Completed,1,Completed,Yes,,0.8819,Mizoram
+TE-0279,LRN-100241,tech-data-science,Data Science with Python,Online,Digital Skills,Beginner,Intermediate,Online,78,7,0.7957,1,Completed,1,Completed,Yes,,0.7957,Uttar Pradesh
+TE-0280,LRN-100710,india-mobile-patna,Mobile Phone Repair,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,100,6,0.8879,1,Completed,1,Completed,Yes,,0.8879,Bihar
+TE-0281,LRN-100770,india-jewellery-jaipur,Silver Jewellery Making,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,100,7,0.9532,1,Completed,1,Completed,Yes,,0.9532,Rajasthan
+TE-0282,LRN-100135,traditional-crafts,Traditional Coconut & Screwpine Crafts,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,78,5,0.9079,1,Completed,1,Completed,Yes,,0.9079,Kerala
+TE-0283,LRN-100861,india-plumbing-ranchi,Plumbing and Sanitary Fitting,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,80,3,0.6667,1,Completed,1,Completed,Yes,,0.6667,Jharkhand
+TE-0284,LRN-100987,cooking-bakery,Cooking & Bakery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,73,3,0.3826,0,Not completed,1,Completed,No,False negative,0.6174,Tamil Nadu
+TE-0285,LRN-100803,tech-data-science,Data Science with Python,Online,Digital Skills,Beginner,Intermediate,Online,44,3,0.2415,0,Not completed,0,Not completed,Yes,,0.7585,Telangana
+TE-0286,LRN-100587,mobile-repair,Mobile Phone Repair,Offline,Vocational & Local Skills,Intermediate,Beginner,Other state,50,4,0.1913,0,Not completed,0,Not completed,Yes,,0.8087,Uttar Pradesh
+TE-0287,LRN-100771,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Beginner,Intermediate,Online,100,6,0.7988,1,Completed,1,Completed,Yes,,0.7988,Telangana
+TE-0288,LRN-100445,tailoring,Tailoring & Stitching,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,84,5,0.8655,1,Completed,1,Completed,Yes,,0.8655,Kerala
+TE-0289,LRN-100362,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Same district,75,5,0.6477,1,Completed,0,Not completed,No,False positive,0.6477,Madhya Pradesh
+TE-0290,LRN-100347,india-accounting-ahmedabad,Bookkeeping for Small Shops,Offline,Other Skills,Beginner,Beginner,Same state,95,5,0.8129,1,Completed,1,Completed,Yes,,0.8129,Gujarat
+TE-0291,LRN-100181,india-jewellery-jaipur,Silver Jewellery Making,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,100,7,0.9092,1,Completed,1,Completed,Yes,,0.9092,Rajasthan
+TE-0292,LRN-100794,india-hospitality-goa,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,97,6,0.5739,1,Completed,1,Completed,Yes,,0.5739,Goa
+TE-0293,LRN-100409,india-healthcare-ernakulam,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Same district,100,7,0.8077,1,Completed,1,Completed,Yes,,0.8077,Kerala
+TE-0294,LRN-100011,accounting,Accounting & Tally Basics,Offline,Other Skills,Beginner,Beginner,Same district,60,3,0.8545,1,Completed,1,Completed,Yes,,0.8545,Gujarat
+TE-0295,LRN-100886,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,75,4,0.7359,1,Completed,1,Completed,Yes,,0.7359,Chhattisgarh
+TE-0296,LRN-100360,web-development,Web Development Foundations,Hybrid,Digital Skills,Beginner,Beginner,Same district,73,5,0.688,1,Completed,0,Not completed,No,False positive,0.688,Kerala
+TE-0297,LRN-100077,tech-dbms,Database Management and SQL,Online,Digital Skills,Intermediate,Beginner,Online,38,2,0.2309,0,Not completed,0,Not completed,Yes,,0.7691,Bihar
+TE-0298,LRN-100900,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Advanced,Beginner,Online,88,7,0.7943,1,Completed,1,Completed,Yes,,0.7943,Maharashtra
+TE-0299,LRN-100268,tech-dbms,Database Management and SQL,Online,Digital Skills,Intermediate,Beginner,Online,71,4,0.4497,0,Not completed,1,Completed,No,False negative,0.5503,Gujarat
+TE-0300,LRN-100942,india-digital-jaipur,Digital Skills for Local Business,Hybrid,Digital Skills,Beginner,Beginner,Other state,71,6,0.7796,1,Completed,1,Completed,Yes,,0.7796,Uttar Pradesh
+TE-0301,LRN-100500,india-coir-kollam,Coir and Natural Fibre Products,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,71,5,0.8771,1,Completed,1,Completed,Yes,,0.8771,Kerala
+TE-0302,LRN-100569,accounting,Accounting & Tally Basics,Offline,Other Skills,Intermediate,Beginner,Same district,84,4,0.8502,1,Completed,1,Completed,Yes,,0.8502,Gujarat
+TE-0303,LRN-100680,ka-bengaluru-fullstack,Full-Stack Web Development Bootcamp,Hybrid,Digital Skills,Intermediate,Intermediate,Same district,80,4,0.7614,1,Completed,1,Completed,Yes,,0.7614,Karnataka
+TE-0304,LRN-100708,beauty-wellness,Beauty & Wellness Basics,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,80,6,0.8491,1,Completed,1,Completed,Yes,,0.8491,Kerala
+TE-0305,LRN-100956,ka-mandya-organic,Organic Farming and Soil Health,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,93,5,0.8909,1,Completed,1,Completed,Yes,,0.8909,Karnataka
+TE-0306,LRN-100563,ka-mandya-organic,Organic Farming and Soil Health,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,82,5,0.8869,1,Completed,1,Completed,Yes,,0.8869,Karnataka
+TE-0307,LRN-100704,india-block-printing-jaipur,Block Printing on Fabric,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,80,4,0.744,1,Completed,1,Completed,Yes,,0.744,Rajasthan
+TE-0308,LRN-100414,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same state,60,6,0.7952,1,Completed,1,Completed,Yes,,0.7952,Madhya Pradesh
+TE-0309,LRN-100762,electrical-repair,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,57,3,0.8124,1,Completed,1,Completed,Yes,,0.8124,Maharashtra
+TE-0310,LRN-100314,india-poultry-kolhapur,Backyard Poultry Enterprise,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Other state,79,4,0.5076,1,Completed,1,Completed,Yes,,0.5076,Uttar Pradesh
+TE-0311,LRN-100418,tailoring,Tailoring & Stitching,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,58,4,0.7237,1,Completed,0,Not completed,No,False positive,0.7237,Kerala
+TE-0312,LRN-100050,india-digital-jaipur,Digital Skills for Local Business,Hybrid,Digital Skills,Beginner,Beginner,Same district,82,5,0.9261,1,Completed,1,Completed,Yes,,0.9261,Rajasthan
+TE-0313,LRN-100074,handicrafts,Handicrafts & Natural Dyeing,Offline,Vocational & Local Skills,Intermediate,Beginner,Other state,68,5,0.7088,1,Completed,1,Completed,Yes,,0.7088,Maharashtra
+TE-0314,LRN-100335,traditional-crafts,Traditional Coconut & Screwpine Crafts,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,85,6,0.9163,1,Completed,1,Completed,Yes,,0.9163,Kerala
+TE-0315,LRN-100793,organic-farming,Organic Farming Essentials,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,95,6,0.9003,1,Completed,1,Completed,Yes,,0.9003,Karnataka
+TE-0316,LRN-100219,python-programming,Python Programming Starter,Online,Digital Skills,Intermediate,Beginner,Online,73,5,0.7078,1,Completed,0,Not completed,No,False positive,0.7078,Jharkhand
+TE-0317,LRN-100910,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Other state,79,4,0.1923,0,Not completed,0,Not completed,Yes,,0.8077,Lakshadweep
+TE-0318,LRN-100149,tech-ml,Machine Learning Basics,Online,Digital Skills,Beginner,Intermediate,Online,68,5,0.466,0,Not completed,1,Completed,No,False negative,0.534,Tamil Nadu
+TE-0319,LRN-100679,india-solar-visakhapatnam,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,64,5,0.7109,1,Completed,0,Not completed,No,False positive,0.7109,Andhra Pradesh
+TE-0320,LRN-100864,accounting,Accounting & Tally Basics,Offline,Other Skills,Intermediate,Beginner,Same district,69,3,0.6425,1,Completed,0,Not completed,No,False positive,0.6425,Gujarat
+TE-0321,LRN-100081,india-fisheries-portblair,Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,81,4,0.896,1,Completed,1,Completed,Yes,,0.896,Andaman and Nicobar Islands
+TE-0322,LRN-100742,india-beauty-thiruvananthapuram,Salon Skills and Home Service,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,88,6,0.8479,1,Completed,1,Completed,Yes,,0.8479,Kerala
+TE-0323,LRN-100080,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,92,5,0.8867,1,Completed,1,Completed,Yes,,0.8867,Chhattisgarh
+TE-0324,LRN-100625,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Intermediate,Beginner,Online,53,4,0.3871,0,Not completed,0,Not completed,Yes,,0.6129,Madhya Pradesh
+TE-0325,LRN-100504,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Intermediate,Intermediate,Online,66,5,0.3692,0,Not completed,0,Not completed,Yes,,0.6308,Madhya Pradesh
+TE-0326,LRN-100952,india-tailoring-agartala,Tailoring and Stitching,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,95,5,0.8217,1,Completed,1,Completed,Yes,,0.8217,Tripura
+TE-0327,LRN-100027,india-handloom-srinagar,Handloom and Carpet Weaving,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Other state,88,6,0.8431,1,Completed,1,Completed,Yes,,0.8431,Madhya Pradesh
+TE-0328,LRN-100144,ka-mandya-organic,Organic Farming and Soil Health,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,83,6,0.8382,1,Completed,1,Completed,Yes,,0.8382,Karnataka
+TE-0329,LRN-100915,handicrafts,Handicrafts & Natural Dyeing,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,80,3,0.5687,1,Completed,0,Not completed,No,False positive,0.5687,Gujarat
+TE-0330,LRN-100461,india-solar-visakhapatnam,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same state,70,5,0.6532,1,Completed,1,Completed,Yes,,0.6532,Andhra Pradesh
+TE-0331,LRN-100955,web-development,Web Development Foundations,Hybrid,Digital Skills,Intermediate,Beginner,Same district,89,5,0.7706,1,Completed,0,Not completed,No,False positive,0.7706,Kerala
+TE-0332,LRN-100820,retail-sales,Retail & Sales Skills,Offline,Other Skills,Intermediate,Beginner,Same state,88,5,0.9177,1,Completed,0,Not completed,No,False positive,0.9177,Assam
+TE-0333,LRN-100855,india-tailoring-jaipur,Tailoring for Home Orders,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,74,5,0.9134,1,Completed,1,Completed,Yes,,0.9134,Rajasthan
+TE-0334,LRN-100001,ai-data-science,AI & Data Science Primer,Online,Digital Skills,Beginner,Intermediate,Online,63,4,0.323,0,Not completed,0,Not completed,Yes,,0.677,Kerala
+TE-0335,LRN-100785,india-healthcare-bhubaneswar,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Same district,86,6,0.912,1,Completed,1,Completed,Yes,,0.912,Odisha
+TE-0336,LRN-100245,india-jewellery-jaipur,Silver Jewellery Making,Offline,"Livelihood, Energy and Services",Advanced,Intermediate,Same district,73,4,0.6409,1,Completed,1,Completed,Yes,,0.6409,Rajasthan
+TE-0337,LRN-100641,india-photography-mumbai,Photography and Video for Events,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,73,4,0.5098,1,Completed,1,Completed,Yes,,0.5098,Maharashtra
+TE-0338,LRN-100827,india-tailoring-agartala,Tailoring and Stitching,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,74,4,0.6129,1,Completed,0,Not completed,No,False positive,0.6129,Tripura
+TE-0339,LRN-100619,india-healthcare-bhubaneswar,Healthcare Assistant Essentials,Offline,Other Skills,Beginner,Beginner,Same district,71,3,0.4746,0,Not completed,0,Not completed,Yes,,0.5254,Odisha
+TE-0340,LRN-100775,india-jewellery-jaipur,Silver Jewellery Making,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,71,5,0.6384,1,Completed,0,Not completed,No,False positive,0.6384,Rajasthan
+TE-0341,LRN-100929,tech-networks,Computer Networks Essentials,Online,Digital Skills,Beginner,Beginner,Online,91,5,0.8151,1,Completed,1,Completed,Yes,,0.8151,Madhya Pradesh
+TE-0342,LRN-100829,india-data-entry-delhi,Data Entry and Office Support,Offline,Digital Skills,Beginner,Beginner,Same district,67,4,0.8592,1,Completed,1,Completed,Yes,,0.8592,Delhi
+TE-0343,LRN-100211,india-hospitality-shimla,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Other state,80,2,0.3844,0,Not completed,1,Completed,No,False negative,0.6156,Lakshadweep
+TE-0344,LRN-100139,ka-hubballi-welding,Welding and Fabrication Practice,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,67,4,0.7019,1,Completed,1,Completed,Yes,,0.7019,Karnataka
+TE-0345,LRN-100474,electrical-repair,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same state,63,3,0.7624,1,Completed,0,Not completed,No,False positive,0.7624,Maharashtra
+TE-0346,LRN-100889,india-photography-mumbai,Photography and Video for Events,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,74,4,0.5393,1,Completed,0,Not completed,No,False positive,0.5393,Maharashtra
+TE-0347,LRN-100566,tech-ml,Machine Learning Basics,Online,Digital Skills,Beginner,Intermediate,Online,37,4,0.2502,0,Not completed,0,Not completed,Yes,,0.7498,Tripura
+TE-0348,LRN-100539,india-millet-bakery-coimbatore,Millet Bakery and Snacks,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,81,4,0.778,1,Completed,1,Completed,Yes,,0.778,Tamil Nadu
+TE-0349,LRN-100674,data-analytics,Data Analytics with Spreadsheets,Offline,Digital Skills,Beginner,Beginner,Same district,57,4,0.3941,0,Not completed,1,Completed,No,False negative,0.6059,Telangana
+TE-0350,LRN-100583,carpentry,Carpentry & Furniture Making,Offline,Vocational & Local Skills,Beginner,Beginner,Other state,84,6,0.4877,0,Not completed,1,Completed,No,False negative,0.5123,Odisha
+TE-0351,LRN-100280,web-development,Web Development Foundations,Hybrid,Digital Skills,Beginner,Beginner,Same state,73,4,0.4461,0,Not completed,0,Not completed,Yes,,0.5539,Kerala
+TE-0352,LRN-100357,organic-farming,Organic Farming Essentials,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,60,5,0.5467,1,Completed,0,Not completed,No,False positive,0.5467,Karnataka
+TE-0353,LRN-100890,india-digital-jaipur,Digital Skills for Local Business,Hybrid,Digital Skills,Beginner,Beginner,Same district,81,6,0.9548,1,Completed,1,Completed,Yes,,0.9548,Rajasthan
+TE-0354,LRN-100317,india-auto-indore,Two-Wheeler Service Technician,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Other state,77,4,0.1241,0,Not completed,0,Not completed,Yes,,0.8759,Punjab
+TE-0355,LRN-100338,india-fisheries-ernakulam,Coastal Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,69,3,0.341,0,Not completed,1,Completed,No,False negative,0.659,Kerala
+TE-0356,LRN-100620,tech-node,Node.js Backend Development,Online,Digital Skills,Advanced,Intermediate,Online,62,4,0.7099,1,Completed,0,Not completed,No,False positive,0.7099,Karnataka
+TE-0357,LRN-100457,python-programming,Python Programming Starter,Online,Digital Skills,Beginner,Beginner,Online,75,5,0.439,0,Not completed,0,Not completed,Yes,,0.561,Telangana
+TE-0358,LRN-100979,india-sericulture-tumakuru,Sericulture and Silk Reeling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,71,5,0.8611,1,Completed,1,Completed,Yes,,0.8611,Karnataka
+TE-0359,LRN-100567,india-organic-gangtok,Organic Farming and Terrace Crops,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,84,5,0.9361,1,Completed,1,Completed,Yes,,0.9361,Sikkim
+TE-0360,LRN-100807,ai-data-science,AI & Data Science Primer,Online,Digital Skills,Beginner,Intermediate,Online,83,3,0.4396,0,Not completed,0,Not completed,Yes,,0.5604,Karnataka
+TE-0361,LRN-100975,welding,Welding & Fabrication,Offline,Vocational & Local Skills,Beginner,Intermediate,Other state,91,6,0.4602,0,Not completed,1,Completed,No,False negative,0.5398,Tamil Nadu
+TE-0362,LRN-100488,india-electrical-silvassa,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,91,7,0.9734,1,Completed,1,Completed,Yes,,0.9734,Dadra and Nagar Haveli and Daman and Diu
+TE-0363,LRN-100047,tech-java,Java Programming Foundations,Online,Digital Skills,Beginner,Beginner,Online,51,4,0.3569,0,Not completed,0,Not completed,Yes,,0.6431,Uttar Pradesh
+TE-0364,LRN-100912,graphic-design,Graphic Design with Canva,Offline,Digital Skills,Advanced,Beginner,Same district,82,3,0.6993,1,Completed,0,Not completed,No,False positive,0.6993,Rajasthan
+TE-0365,LRN-100891,cooking-bakery,Cooking & Bakery,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,69,5,0.8435,1,Completed,1,Completed,Yes,,0.8435,Tamil Nadu
+TE-0366,LRN-100850,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Intermediate,Intermediate,Online,54,4,0.7375,1,Completed,1,Completed,Yes,,0.7375,Uttar Pradesh
+TE-0367,LRN-100145,india-accounting-ahmedabad,Bookkeeping for Small Shops,Offline,Other Skills,Intermediate,Beginner,Same state,91,5,0.7511,1,Completed,1,Completed,Yes,,0.7511,Gujarat
+TE-0368,LRN-100536,india-masonry-raipur,Masonry and Site Work,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,76,2,0.5079,1,Completed,0,Not completed,No,False positive,0.5079,Chhattisgarh
+TE-0369,LRN-100854,india-beauty-thiruvananthapuram,Salon Skills and Home Service,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,71,5,0.8308,1,Completed,1,Completed,Yes,,0.8308,Kerala
+TE-0370,LRN-100198,india-kantha-embroidery-kolkata,Kantha and Hand Embroidery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,65,3,0.5618,1,Completed,1,Completed,Yes,,0.5618,West Bengal
+TE-0371,LRN-100124,india-spice-kozhikode,Spice Blending and Packing,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,67,4,0.8699,1,Completed,1,Completed,Yes,,0.8699,Kerala
+TE-0372,LRN-100008,mobile-repair,Mobile Phone Repair,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,100,5,0.8434,1,Completed,1,Completed,Yes,,0.8434,Bihar
+TE-0373,LRN-100248,india-plumbing-ranchi,Plumbing and Sanitary Fitting,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,84,4,0.7771,1,Completed,1,Completed,Yes,,0.7771,Jharkhand
+TE-0374,LRN-100359,india-millet-bakery-coimbatore,Millet Bakery and Snacks,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,75,4,0.7265,1,Completed,1,Completed,Yes,,0.7265,Tamil Nadu
+TE-0375,LRN-100285,india-pottery-jaipur,Wheel Pottery and Glazing,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,75,5,0.6701,1,Completed,1,Completed,Yes,,0.6701,Rajasthan
+TE-0376,LRN-100705,python-programming,Python Programming Starter,Online,Digital Skills,Beginner,Beginner,Online,53,4,0.3006,0,Not completed,0,Not completed,Yes,,0.6994,Chhattisgarh
+TE-0377,LRN-100722,tech-data-science,Data Science with Python,Online,Digital Skills,Beginner,Intermediate,Online,42,2,0.1137,0,Not completed,0,Not completed,Yes,,0.8863,Nagaland
+TE-0378,LRN-100287,india-handloom-srinagar,Handloom and Carpet Weaving,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,85,5,0.9238,1,Completed,0,Not completed,No,False positive,0.9238,Jammu and Kashmir
+TE-0379,LRN-100090,india-handloom-imphal,Handloom Weaving and Finishing,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,59,5,0.7478,1,Completed,1,Completed,Yes,,0.7478,Manipur
+TE-0380,LRN-100283,traditional-crafts,Traditional Coconut & Screwpine Crafts,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,80,4,0.8826,1,Completed,1,Completed,Yes,,0.8826,Kerala
+TE-0381,LRN-100107,tech-data-science,Data Science with Python,Online,Digital Skills,Intermediate,Intermediate,Online,73,5,0.7332,1,Completed,0,Not completed,No,False positive,0.7332,West Bengal
+TE-0382,LRN-100352,india-organic-mandya,Organic Crop Practice,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,85,4,0.6913,1,Completed,1,Completed,Yes,,0.6913,Karnataka
+TE-0383,LRN-100176,india-data-entry-delhi,Data Entry and Office Support,Offline,Digital Skills,Beginner,Beginner,Same district,74,5,0.6598,1,Completed,1,Completed,Yes,,0.6598,Delhi
+TE-0384,LRN-100002,computer-basics,Everyday Computer Basics,Offline,Digital Skills,Beginner,Beginner,Other state,100,6,0.6036,1,Completed,0,Not completed,No,False positive,0.6036,Gujarat
+TE-0385,LRN-100575,india-accounting-ahmedabad,Bookkeeping for Small Shops,Offline,Other Skills,Advanced,Beginner,Same district,79,6,0.7411,1,Completed,1,Completed,Yes,,0.7411,Gujarat
+TE-0386,LRN-100327,india-block-printing-jaipur,Block Printing on Fabric,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,83,6,0.9605,1,Completed,1,Completed,Yes,,0.9605,Rajasthan
+TE-0387,LRN-100549,ka-bengaluru-fullstack,Full-Stack Web Development Bootcamp,Hybrid,Digital Skills,Beginner,Intermediate,Same state,100,5,0.7944,1,Completed,1,Completed,Yes,,0.7944,Karnataka
+TE-0388,LRN-100812,india-kantha-embroidery-kolkata,Kantha and Hand Embroidery,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,100,5,0.7845,1,Completed,1,Completed,Yes,,0.7845,West Bengal
+TE-0389,LRN-100429,india-tailoring-jaipur,Tailoring for Home Orders,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,56,3,0.534,1,Completed,1,Completed,Yes,,0.534,Rajasthan
+TE-0390,LRN-100791,embroidery,Embroidery & Surface Ornamentation,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,66,3,0.4508,0,Not completed,0,Not completed,Yes,,0.5492,Uttar Pradesh
+TE-0391,LRN-100542,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Intermediate,Intermediate,Same state,35,3,0.3027,0,Not completed,0,Not completed,Yes,,0.6973,Gujarat
+TE-0392,LRN-100884,welding,Welding & Fabrication,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,74,6,0.8308,1,Completed,1,Completed,Yes,,0.8308,Punjab
+TE-0393,LRN-100415,india-accounting-ahmedabad,Bookkeeping for Small Shops,Offline,Other Skills,Advanced,Beginner,Other state,92,4,0.5421,1,Completed,0,Not completed,No,False positive,0.5421,Sikkim
+TE-0394,LRN-100029,ka-bengaluru-data-analytics,Data Analytics with Python and SQL,Offline,Digital Skills,Beginner,Beginner,Same district,89,6,0.9085,1,Completed,1,Completed,Yes,,0.9085,Karnataka
+TE-0395,LRN-100648,graphic-design,Graphic Design with Canva,Offline,Digital Skills,Beginner,Beginner,Same district,95,7,0.8938,1,Completed,1,Completed,Yes,,0.8938,Rajasthan
+TE-0396,LRN-100805,india-millet-bakery-coimbatore,Millet Bakery and Snacks,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,81,6,0.8458,1,Completed,1,Completed,Yes,,0.8458,Tamil Nadu
+TE-0397,LRN-100961,india-kantha-embroidery-kolkata,Kantha and Hand Embroidery,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,78,4,0.8793,1,Completed,1,Completed,Yes,,0.8793,West Bengal
+TE-0398,LRN-100184,ka-bengaluru-data-analytics,Data Analytics with Python and SQL,Offline,Digital Skills,Beginner,Beginner,Same state,71,5,0.7279,1,Completed,1,Completed,Yes,,0.7279,Karnataka
+TE-0399,LRN-100754,data-analytics,Data Analytics with Spreadsheets,Offline,Digital Skills,Beginner,Beginner,Same state,71,4,0.5776,1,Completed,1,Completed,Yes,,0.5776,Telangana
+TE-0400,LRN-100699,india-coir-kollam,Coir and Natural Fibre Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,89,5,0.8125,1,Completed,1,Completed,Yes,,0.8125,Kerala
+TE-0401,LRN-100076,india-electrical-silvassa,Electrical Repair & Wiring,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,95,5,0.8882,1,Completed,1,Completed,Yes,,0.8882,Dadra and Nagar Haveli and Daman and Diu
+TE-0402,LRN-100454,healthcare-assistance,Healthcare Assistance,Offline,Other Skills,Beginner,Beginner,Same district,100,5,0.8771,1,Completed,1,Completed,Yes,,0.8771,West Bengal
+TE-0403,LRN-100437,india-carpentry-nagpur,Carpentry and Modular Fittings,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,70,5,0.7724,1,Completed,1,Completed,Yes,,0.7724,Maharashtra
+TE-0404,LRN-100984,india-spice-kozhikode,Spice Blending and Packing,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,72,4,0.8415,1,Completed,0,Not completed,No,False positive,0.8415,Kerala
+TE-0405,LRN-100302,india-electrical-pune,Domestic Electrical Wiring,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,90,5,0.739,1,Completed,0,Not completed,No,False positive,0.739,Maharashtra
+TE-0406,LRN-100213,india-sericulture-tumakuru,Sericulture and Silk Reeling,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,91,6,0.8582,1,Completed,1,Completed,Yes,,0.8582,Karnataka
+TE-0407,LRN-100788,india-beauty-chandigarh,Beauty and Wellness Basics,Offline,Vocational & Local Skills,Advanced,Beginner,Same district,91,4,0.9518,1,Completed,1,Completed,Yes,,0.9518,Chandigarh
+TE-0408,LRN-100700,india-digital-jaipur,Digital Skills for Local Business,Hybrid,Digital Skills,Beginner,Beginner,Same district,68,5,0.7859,1,Completed,1,Completed,Yes,,0.7859,Rajasthan
+TE-0409,LRN-100958,india-mobile-lucknow,Mobile Phone Repair,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,58,5,0.4307,0,Not completed,0,Not completed,Yes,,0.5693,Uttar Pradesh
+TE-0410,LRN-100281,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,98,5,0.9021,1,Completed,1,Completed,Yes,,0.9021,West Bengal
+TE-0411,LRN-100983,india-childcare-thrissur,Child and Elderly Care,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,78,7,0.8214,1,Completed,1,Completed,Yes,,0.8214,Kerala
+TE-0412,LRN-100007,india-dairy-mysuru,Small Dairy Unit Management,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,77,6,0.7645,1,Completed,1,Completed,Yes,,0.7645,Karnataka
+TE-0413,LRN-100095,india-hospitality-shimla,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,87,5,0.841,1,Completed,1,Completed,Yes,,0.841,Himachal Pradesh
+TE-0414,LRN-100964,india-logistics-gurugram,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,87,4,0.742,1,Completed,0,Not completed,No,False positive,0.742,Haryana
+TE-0415,LRN-100451,plumbing,Plumbing & Sanitation,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,72,4,0.6643,1,Completed,0,Not completed,No,False positive,0.6643,Jharkhand
+TE-0416,LRN-100116,india-handloom-imphal,Handloom Weaving and Finishing,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Other state,96,5,0.7735,1,Completed,1,Completed,Yes,,0.7735,Maharashtra
+TE-0417,LRN-100131,retail-sales,Retail & Sales Skills,Offline,Other Skills,Beginner,Beginner,Other state,66,4,0.4667,0,Not completed,0,Not completed,Yes,,0.5333,Punjab
+TE-0418,LRN-100914,india-pottery-jaipur,Wheel Pottery and Glazing,Offline,Vocational & Local Skills,Advanced,Intermediate,Same district,92,6,0.7869,1,Completed,1,Completed,Yes,,0.7869,Rajasthan
+TE-0419,LRN-100638,india-dairy-mysuru,Small Dairy Unit Management,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,80,6,0.938,1,Completed,1,Completed,Yes,,0.938,Karnataka
+TE-0420,LRN-100887,tech-node,Node.js Backend Development,Online,Digital Skills,Intermediate,Intermediate,Online,77,5,0.5799,1,Completed,0,Not completed,No,False positive,0.5799,Uttar Pradesh
+TE-0421,LRN-100521,ka-mysuru-tailoring,Tailoring and Boutique Finishing,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,50,4,0.5348,1,Completed,1,Completed,Yes,,0.5348,Karnataka
+TE-0422,LRN-100396,data-analytics,Data Analytics with Spreadsheets,Offline,Digital Skills,Intermediate,Beginner,Same district,79,6,0.9287,1,Completed,1,Completed,Yes,,0.9287,Telangana
+TE-0423,LRN-100496,computer-basics,Everyday Computer Basics,Offline,Digital Skills,Advanced,Beginner,Same state,85,6,0.9105,1,Completed,0,Not completed,No,False positive,0.9105,Kerala
+TE-0424,LRN-100196,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,82,5,0.8038,1,Completed,1,Completed,Yes,,0.8038,West Bengal
+TE-0425,LRN-100263,welding,Welding & Fabrication,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same state,89,5,0.8669,1,Completed,1,Completed,Yes,,0.8669,Punjab
+TE-0426,LRN-100769,plumbing,Plumbing & Sanitation,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,69,5,0.8976,1,Completed,1,Completed,Yes,,0.8976,Jharkhand
+TE-0427,LRN-100654,ka-bengaluru-cyber,Cybersecurity Essentials for Small Organisations,Online,Digital Skills,Intermediate,Beginner,Online,69,2,0.2847,0,Not completed,1,Completed,No,False negative,0.7153,Tamil Nadu
+TE-0428,LRN-100996,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Intermediate,Beginner,Same state,73,5,0.714,1,Completed,0,Not completed,No,False positive,0.714,Maharashtra
+TE-0429,LRN-100588,india-beauty-thiruvananthapuram,Salon Skills and Home Service,Offline,Vocational & Local Skills,Advanced,Beginner,Other state,64,5,0.4983,0,Not completed,1,Completed,No,False negative,0.5017,Arunachal Pradesh
+TE-0430,LRN-100364,india-handloom-kolkata,Handloom Weaving Basics,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,58,6,0.8193,1,Completed,1,Completed,Yes,,0.8193,West Bengal
+TE-0431,LRN-100995,india-healthcare-bhubaneswar,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Same district,88,4,0.9234,1,Completed,1,Completed,Yes,,0.9234,Odisha
+TE-0432,LRN-100261,india-coir-kollam,Coir and Natural Fibre Products,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,87,5,0.8253,1,Completed,1,Completed,Yes,,0.8253,Kerala
+TE-0433,LRN-100180,india-solar-leh,Solar and Passive Heating Technician,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same state,75,4,0.7476,1,Completed,1,Completed,Yes,,0.7476,Ladakh
+TE-0434,LRN-100694,india-mobile-patna,Mobile Phone Repair,Offline,Vocational & Local Skills,Beginner,Intermediate,Same state,94,5,0.7656,1,Completed,0,Not completed,No,False positive,0.7656,Bihar
+TE-0435,LRN-100676,india-yoga-dehradun,Yoga and Community Wellness,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same district,92,5,0.8711,1,Completed,0,Not completed,No,False positive,0.8711,Uttarakhand
+TE-0436,LRN-100417,india-yoga-dehradun,Yoga and Community Wellness,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Other state,67,4,0.3638,0,Not completed,0,Not completed,Yes,,0.6362,Uttar Pradesh
+TE-0437,LRN-100689,accounting,Accounting & Tally Basics,Offline,Other Skills,Intermediate,Beginner,Same district,100,8,0.9659,1,Completed,1,Completed,Yes,,0.9659,Gujarat
+TE-0438,LRN-100693,india-childcare-thrissur,Child and Elderly Care,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,100,6,0.9012,1,Completed,1,Completed,Yes,,0.9012,Kerala
+TE-0439,LRN-100514,india-organic-gangtok,Organic Farming and Terrace Crops,Offline,Vocational & Local Skills,Advanced,Beginner,Same state,88,7,0.8786,1,Completed,1,Completed,Yes,,0.8786,Sikkim
+TE-0440,LRN-100651,india-tailoring-jaipur,Tailoring for Home Orders,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,96,3,0.862,1,Completed,1,Completed,Yes,,0.862,Rajasthan
+TE-0441,LRN-100677,india-pottery-jaipur,Wheel Pottery and Glazing,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,95,5,0.7906,1,Completed,0,Not completed,No,False positive,0.7906,Rajasthan
+TE-0442,LRN-100596,tech-c-cpp,C and C++ Programming Basics,Online,Digital Skills,Intermediate,Beginner,Online,59,4,0.3509,0,Not completed,1,Completed,No,False negative,0.6491,Telangana
+TE-0443,LRN-100146,web-development,Web Development Foundations,Hybrid,Digital Skills,Intermediate,Beginner,Same state,73,6,0.7877,1,Completed,0,Not completed,No,False positive,0.7877,Kerala
+TE-0444,LRN-100767,india-poultry-kolhapur,Backyard Poultry Enterprise,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,96,6,0.9627,1,Completed,1,Completed,Yes,,0.9627,Maharashtra
+TE-0445,LRN-100057,india-handloom-imphal,Handloom Weaving and Finishing,Offline,"Livelihood, Energy and Services",Advanced,Beginner,Same district,100,5,0.9297,1,Completed,1,Completed,Yes,,0.9297,Manipur
+TE-0446,LRN-100361,carpentry,Carpentry & Furniture Making,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,83,6,0.9164,1,Completed,1,Completed,Yes,,0.9164,Maharashtra
+TE-0447,LRN-100085,india-hospitality-goa,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Other state,76,3,0.105,0,Not completed,0,Not completed,Yes,,0.895,Ladakh
+TE-0448,LRN-100909,india-fisheries-portblair,Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,100,6,0.9651,1,Completed,1,Completed,Yes,,0.9651,Andaman and Nicobar Islands
+TE-0449,LRN-100729,india-healthcare-bhubaneswar,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Other state,56,6,0.5222,1,Completed,0,Not completed,No,False positive,0.5222,Jharkhand
+TE-0450,LRN-100601,india-kantha-embroidery-kolkata,Kantha and Hand Embroidery,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,82,5,0.8678,1,Completed,1,Completed,Yes,,0.8678,West Bengal
+TE-0451,LRN-100058,dairy-farming,Dairy Farming & Animal Care,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,82,4,0.708,1,Completed,1,Completed,Yes,,0.708,Karnataka
+TE-0452,LRN-100682,india-plumbing-ranchi,Plumbing and Sanitary Fitting,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,74,5,0.5153,1,Completed,1,Completed,Yes,,0.5153,Jharkhand
+TE-0453,LRN-100607,india-sericulture-tumakuru,Sericulture and Silk Reeling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,67,4,0.6522,1,Completed,1,Completed,Yes,,0.6522,Karnataka
+TE-0454,LRN-100660,tech-java,Java Programming Foundations,Online,Digital Skills,Intermediate,Beginner,Online,62,4,0.4231,0,Not completed,0,Not completed,Yes,,0.5769,Maharashtra
+TE-0455,LRN-100564,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Intermediate,Intermediate,Online,45,4,0.2416,0,Not completed,1,Completed,No,False negative,0.7584,Maharashtra
+TE-0456,LRN-100203,data-analytics,Data Analytics with Spreadsheets,Offline,Digital Skills,Intermediate,Beginner,Same district,88,5,0.7572,1,Completed,1,Completed,Yes,,0.7572,Telangana
+TE-0457,LRN-100978,india-yoga-dehradun,Yoga and Community Wellness,Offline,"Livelihood, Energy and Services",Intermediate,Intermediate,Same state,70,4,0.5604,1,Completed,1,Completed,Yes,,0.5604,Uttarakhand
+TE-0458,LRN-100475,india-solar-visakhapatnam,Solar Panel Installation Assistant,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,86,3,0.672,1,Completed,1,Completed,Yes,,0.672,Andhra Pradesh
+TE-0459,LRN-100811,india-logistics-thane,Warehouse and Logistics Operations,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,99,7,0.9057,1,Completed,0,Not completed,No,False positive,0.9057,Maharashtra
+TE-0460,LRN-100299,india-sericulture-tumakuru,Sericulture and Silk Reeling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Other state,77,3,0.5307,1,Completed,0,Not completed,No,False positive,0.5307,Odisha
+TE-0461,LRN-100174,india-digital-jaipur,Digital Skills for Local Business,Hybrid,Digital Skills,Beginner,Beginner,Other state,83,5,0.7376,1,Completed,1,Completed,Yes,,0.7376,Dadra and Nagar Haveli and Daman and Diu
+TE-0462,LRN-100856,ka-bengaluru-fullstack,Full-Stack Web Development Bootcamp,Hybrid,Digital Skills,Beginner,Intermediate,Same state,60,6,0.7211,1,Completed,0,Not completed,No,False positive,0.7211,Karnataka
+TE-0463,LRN-100053,india-food-processing-patna,Fruit and Vegetable Processing,Offline,Vocational & Local Skills,Intermediate,Beginner,Same state,94,6,0.9528,1,Completed,1,Completed,Yes,,0.9528,Bihar
+TE-0464,LRN-100790,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Intermediate,Intermediate,Same district,79,6,0.8295,1,Completed,1,Completed,Yes,,0.8295,Gujarat
+TE-0465,LRN-100838,retail-sales,Retail & Sales Skills,Offline,Other Skills,Beginner,Beginner,Same state,84,3,0.7777,1,Completed,1,Completed,Yes,,0.7777,Assam
+TE-0466,LRN-100894,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Intermediate,Beginner,Same district,67,3,0.7017,1,Completed,1,Completed,Yes,,0.7017,Maharashtra
+TE-0467,LRN-100472,spoken-english,Spoken English for Work,Hybrid,Other Skills,Beginner,Beginner,Same state,75,5,0.7262,1,Completed,1,Completed,Yes,,0.7262,West Bengal
+TE-0468,LRN-100962,tech-dbms,Database Management and SQL,Online,Digital Skills,Beginner,Beginner,Online,57,4,0.3008,0,Not completed,0,Not completed,Yes,,0.6992,Rajasthan
+TE-0469,LRN-100506,dairy-farming,Dairy Farming & Animal Care,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,88,5,0.7278,1,Completed,1,Completed,Yes,,0.7278,Karnataka
+TE-0470,LRN-100902,carpentry,Carpentry & Furniture Making,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,100,7,0.8745,1,Completed,1,Completed,Yes,,0.8745,Maharashtra
+TE-0471,LRN-100106,india-photography-mumbai,Photography and Video for Events,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Same district,100,5,0.7631,1,Completed,0,Not completed,No,False positive,0.7631,Maharashtra
+TE-0472,LRN-100286,india-spice-kozhikode,Spice Blending and Packing,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,84,6,0.8713,1,Completed,1,Completed,Yes,,0.8713,Kerala
+TE-0473,LRN-100828,tech-ml,Machine Learning Basics,Online,Digital Skills,Intermediate,Intermediate,Online,75,5,0.5517,1,Completed,0,Not completed,No,False positive,0.5517,Bihar
+TE-0474,LRN-100510,ka-mysuru-tailoring,Tailoring and Boutique Finishing,Offline,Vocational & Local Skills,Beginner,Beginner,Same state,77,6,0.8385,1,Completed,1,Completed,Yes,,0.8385,Karnataka
+TE-0475,LRN-100319,india-beauty-chandigarh,Beauty and Wellness Basics,Offline,Vocational & Local Skills,Intermediate,Beginner,Same district,69,5,0.859,1,Completed,1,Completed,Yes,,0.859,Chandigarh
+TE-0476,LRN-100452,traditional-crafts,Traditional Coconut & Screwpine Crafts,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,74,4,0.77,1,Completed,1,Completed,Yes,,0.77,Kerala
+TE-0477,LRN-100161,india-data-entry-delhi,Data Entry and Office Support,Offline,Digital Skills,Beginner,Beginner,Same district,100,6,0.8779,1,Completed,1,Completed,Yes,,0.8779,Delhi
+TE-0478,LRN-100055,india-yoga-dehradun,Yoga and Community Wellness,Offline,"Livelihood, Energy and Services",Beginner,Intermediate,Same state,68,3,0.4873,0,Not completed,0,Not completed,Yes,,0.5127,Uttarakhand
+TE-0479,LRN-100282,carpentry,Carpentry & Furniture Making,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,99,7,0.9226,1,Completed,1,Completed,Yes,,0.9226,Maharashtra
+TE-0480,LRN-100162,data-analytics,Data Analytics with Spreadsheets,Offline,Digital Skills,Advanced,Beginner,Same district,61,3,0.596,1,Completed,1,Completed,Yes,,0.596,Telangana
+TE-0481,LRN-100048,tech-java,Java Programming Foundations,Online,Digital Skills,Intermediate,Beginner,Online,48,4,0.3468,0,Not completed,0,Not completed,Yes,,0.6532,Mizoram
+TE-0482,LRN-100133,web-development,Web Development Foundations,Hybrid,Digital Skills,Intermediate,Beginner,Same district,59,5,0.5179,1,Completed,0,Not completed,No,False positive,0.5179,Kerala
+TE-0483,LRN-100028,india-hospitality-goa,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Beginner,Beginner,Other state,86,6,0.4597,0,Not completed,1,Completed,No,False negative,0.5403,Karnataka
+TE-0484,LRN-100589,india-healthcare-bhubaneswar,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Other state,90,5,0.6114,1,Completed,1,Completed,Yes,,0.6114,Meghalaya
+TE-0485,LRN-100737,handicrafts,Handicrafts & Natural Dyeing,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,57,5,0.6766,1,Completed,1,Completed,Yes,,0.6766,Gujarat
+TE-0486,LRN-100981,digital-literacy-online,Digital Literacy for Beginners,Online,Digital Skills,Beginner,Beginner,Online,76,4,0.6506,1,Completed,0,Not completed,No,False positive,0.6506,Maharashtra
+TE-0487,LRN-100717,india-pottery-jaipur,Wheel Pottery and Glazing,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same district,65,2,0.4404,0,Not completed,0,Not completed,Yes,,0.5596,Rajasthan
+TE-0488,LRN-100165,india-healthcare-ernakulam,Healthcare Assistant Essentials,Offline,Other Skills,Intermediate,Beginner,Other state,90,6,0.4742,0,Not completed,1,Completed,No,False negative,0.5258,Odisha
+TE-0489,LRN-100298,ms-office,MS Office for Office Work,Hybrid,Digital Skills,Intermediate,Beginner,Same district,72,5,0.6576,1,Completed,1,Completed,Yes,,0.6576,Maharashtra
+TE-0490,LRN-100101,india-ac-hyderabad,AC and Refrigeration Service,Offline,Vocational & Local Skills,Beginner,Intermediate,Same district,99,8,0.9716,1,Completed,1,Completed,Yes,,0.9716,Telangana
+TE-0491,LRN-100686,india-fisheries-portblair,Fisheries and Fish Handling,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same state,55,3,0.5286,1,Completed,1,Completed,Yes,,0.5286,Andaman and Nicobar Islands
+TE-0492,LRN-100701,india-ac-hyderabad,AC and Refrigeration Service,Offline,Vocational & Local Skills,Intermediate,Intermediate,Same state,76,5,0.7948,1,Completed,1,Completed,Yes,,0.7948,Telangana
+TE-0493,LRN-100617,india-cane-guwahati,Cane and Bamboo Furniture,Offline,Vocational & Local Skills,Beginner,Beginner,Same district,98,5,0.9119,1,Completed,1,Completed,Yes,,0.9119,Assam
+TE-0494,LRN-100548,graphic-design,Graphic Design with Canva,Offline,Digital Skills,Advanced,Beginner,Same district,100,7,0.9722,1,Completed,1,Completed,Yes,,0.9722,Rajasthan
+TE-0495,LRN-100031,india-electrical-pune,Domestic Electrical Wiring,Offline,Vocational & Local Skills,Intermediate,Intermediate,Other state,80,6,0.3252,0,Not completed,0,Not completed,Yes,,0.6748,Arunachal Pradesh
+TE-0496,LRN-100554,entrepreneurship,Small Business Entrepreneurship,Hybrid,Other Skills,Beginner,Intermediate,Same district,60,4,0.6209,1,Completed,1,Completed,Yes,,0.6209,Gujarat
+TE-0497,LRN-100419,tech-cloud,Cloud Computing Foundations,Online,Digital Skills,Intermediate,Intermediate,Online,46,3,0.1519,0,Not completed,0,Not completed,Yes,,0.8481,Puducherry
+TE-0498,LRN-100655,digital-marketing,Digital Marketing for Small Business,Online,Digital Skills,Intermediate,Beginner,Online,72,5,0.7918,1,Completed,1,Completed,Yes,,0.7918,Uttar Pradesh
+TE-0499,LRN-100959,india-hospitality-shimla,Hospitality and Guest Service,Offline,"Livelihood, Energy and Services",Intermediate,Beginner,Same district,82,4,0.765,1,Completed,1,Completed,Yes,,0.765,Himachal Pradesh
+TE-0500,LRN-100881,tech-networks,Computer Networks Essentials,Online,Digital Skills,Advanced,Beginner,Online,67,5,0.7216,1,Completed,1,Completed,Yes,,0.7216,Tamil Nadu

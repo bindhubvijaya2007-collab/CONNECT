@@ -12,6 +12,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "typecheck:server": "tsc -p server/tsconfig.json --noEmit",
     "test:api": "bun scripts/api-test.ts",
+    "evaluation": "bun scripts/evaluation/export_catalog.ts && python scripts/evaluation/run_evaluation.py",
+    "evaluation:export": "bun scripts/evaluation/export_catalog.ts",
     "check": "tsc --noEmit && tsc -p server/tsconfig.json --noEmit"
   },
   "dependencies": {
