@@ -14,6 +14,8 @@ export function JobCard({ job }: { job: Opportunity }) {
   const [quickOpen, setQuickOpen] = useState(false)
   const saved = learner.savedJobs.includes(job.id)
   const applied = learner.applications.find((a) => a.opportunityId === job.id)
+  const expired = job.availability === 'Expired' || job.availability === 'Closed' || Boolean(job.expiresAt && job.expiresAt < Date.now())
+  const externalLink = job.applicationUrl && /^https?:\/\//i.test(job.applicationUrl) ? job.applicationUrl : job.sourceUrl && /^https?:\/\//i.test(job.sourceUrl) ? job.sourceUrl : ''
 
   function handleSave() {
     if (!user) {
@@ -37,6 +39,7 @@ export function JobCard({ job }: { job: Opportunity }) {
         <span className={`job-kind ${job.kind === 'internship' ? 'is-internship' : ''}`}>
           {job.kind === 'internship' ? 'Internship' : job.employment}
         </span>
+        {expired ? <span className="chip">Expired</span> : null}
         <button
           type="button"
           className={`save-btn${saved ? ' is-saved' : ''}`}
@@ -71,6 +74,11 @@ export function JobCard({ job }: { job: Opportunity }) {
         <li>
           <Icon name="calendar" size={14} /> Apply by {job.deadline}
         </li>
+        {job.duration ? (
+          <li>
+            <Icon name="clock" size={14} /> {job.duration}
+          </li>
+        ) : null}
       </ul>
 
       <div className="skill-pills">
@@ -94,6 +102,14 @@ export function JobCard({ job }: { job: Opportunity }) {
           <a className="btn btn-ghost btn-sm job-applied" href="#/applications">
             <Icon name="check" size={14} /> {applied.status}
           </a>
+        ) : externalLink && expired ? (
+          <span className="btn btn-ghost btn-sm">Closed</span>
+        ) : externalLink ? (
+          <a className="btn btn-primary btn-sm" href={externalLink} target="_blank" rel="noreferrer noopener">
+            Apply on portal
+          </a>
+        ) : expired ? (
+          <span className="btn btn-ghost btn-sm">Closed</span>
         ) : (
           <button type="button" className="btn btn-primary btn-sm" onClick={handleApply}>
             Apply
@@ -102,8 +118,11 @@ export function JobCard({ job }: { job: Opportunity }) {
       </div>
       <p className="demo-flag">
         {job.portalId
-          ? `Job portal listing · ${job.source ?? 'connected portal'}`
-          : 'Demo listing for the CONNECT presentation'}
+          ? `Connected portal listing · ${job.source ?? 'job portal'}`
+          : job.verification === 'sample-dataset'
+            ? `Sample dataset listing · ${job.source ?? 'public dataset'}`
+            : 'Labelled demo listing for the CONNECT presentation'}
+        {job.lastVerified ? ` · checked ${job.lastVerified}` : ''}
       </p>
 
       {quickOpen ? <JobModal job={job} onClose={() => setQuickOpen(false)} /> : null}

@@ -12,6 +12,9 @@ import { searchRouter } from './routes/search.ts'
 import { datasetsRouter } from './routes/datasets.ts'
 import { portalsRouter, seedPortalsFromEnv } from './routes/portals.ts'
 import { roomsRouter } from './routes/rooms.ts'
+import { governmentRouter } from './routes/government.ts'
+import { updatesRouter } from './routes/updates.ts'
+import { startScheduler } from './scheduler.ts'
 
 // API_PORT wins so a locally polluted generic PORT variable cannot move the
 // development server away from the Vite proxy target.
@@ -56,6 +59,8 @@ app.use('/api', learningRouter)
 app.use('/api', employmentRouter)
 app.use('/api', searchRouter)
 app.use('/api/rooms', roomsRouter)
+app.use('/api/government', governmentRouter)
+app.use('/api/admin/updates', updatesRouter)
 app.use('/api/admin/portals', portalsRouter)
 app.use('/api/admin', adminRouter)
 app.use('/api/admin', datasetsRouter)
@@ -106,6 +111,7 @@ app.use(errorHandler)
 
 await seedDatabase()
 seedPortalsFromEnv()
+startScheduler()
 
 app.listen({ port: PORT, hostname: '127.0.0.1' }, () => {
   console.log(`[connect-api] listening on http://127.0.0.1:${PORT}`)

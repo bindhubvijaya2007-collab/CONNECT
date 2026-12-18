@@ -44,6 +44,8 @@ type RoomRecord = {
   hostId?: string
   hostName: string
   hostRole: StudyRoom['hostRole']
+  scheduledAt?: number
+  sessionStatus?: StudyRoom['sessionStatus']
   createdAt: number
 }
 
@@ -260,6 +262,7 @@ function seedDB(): DB {
         hostId: arya.id,
         hostName: arya.name,
         hostRole: 'Study group',
+        sessionStatus: 'scheduled',
         createdAt: now - 3 * DAY,
       },
       {
@@ -274,6 +277,7 @@ function seedDB(): DB {
         hostId: admin.id,
         hostName: admin.name,
         hostRole: 'Teacher',
+        sessionStatus: 'scheduled',
         createdAt: now - 2 * DAY,
       },
     ],
@@ -941,6 +945,8 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
         hostId: user.id,
         hostName: user.name,
         hostRole: input.hostRole,
+        scheduledAt: input.scheduledAt ? Date.parse(input.scheduledAt) || undefined : undefined,
+        sessionStatus: 'scheduled',
         createdAt: now,
       }
       setDb((prev) => ({
@@ -1076,6 +1082,35 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
     [db.studyRooms, user],
   )
 
+  const setStudyRoomSession = useCallback<AppValue['setStudyRoomSession']>(
+    async (roomId, action, scheduledAt) => {
+      if (!user) return { ok: false, error: 'Sign in to manage a study session.' }
+      const room = db.studyRooms.find((item) => item.id === roomId)
+      if (!room) return { ok: false, error: 'That study room was not found.' }
+      if (room.hostId !== user.id) return { ok: false, error: 'Only the host can start, end or schedule this session.' }
+      let next: Partial<RoomRecord> = {}
+      if (action === 'start') {
+        next = { sessionStatus: 'live' }
+      } else if (action === 'end') {
+        next = { sessionStatus: 'ended' }
+      } else {
+        const when = scheduledAt ? Date.parse(scheduledAt) : NaN
+        if (Number.isNaN(when)) return { ok: false, error: 'Enter a valid session date and time.' }
+        next = {
+          scheduledAt: when,
+          schedule: new Date(when).toLocaleString('en-GB'),
+          sessionStatus: 'scheduled',
+        }
+      }
+      setDb((prev) => ({
+        ...prev,
+        studyRooms: prev.studyRooms.map((item) => (item.id === roomId ? { ...item, ...next } : item)),
+      }))
+      return { ok: true }
+    },
+    [db.studyRooms, user],
+  )
+
   const value = useMemo<AppValue>(
     () => ({
       backend: 'browser' as const,
@@ -1121,6 +1156,7 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
       leaveStudyRoom,
       loadStudyRoom,
       postStudyRoomMessage,
+      setStudyRoomSession,
       notify,
       dismissToast,
     }),
@@ -1166,6 +1202,7 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
       leaveStudyRoom,
       loadStudyRoom,
       postStudyRoomMessage,
+      setStudyRoomSession,
       notify,
       dismissToast,
     ],

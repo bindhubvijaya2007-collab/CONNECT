@@ -39,6 +39,10 @@ export type IconName =
   | 'chevronDown'
   | 'users'
   | 'message'
+  | 'video'
+  | 'mic'
+  | 'send'
+  | 'link'
 
 export function Icon({
   name,
@@ -337,6 +341,33 @@ export function Icon({
         <svg {...common}>
           <path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5V17H4.5A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5z" />
           <path d="M7.5 9.5h9M7.5 13h6" />
+        </svg>
+      )
+    case 'video':
+      return (
+        <svg {...common}>
+          <rect x="3" y="6" width="12" height="12" rx="2" />
+          <path d="M15 10l6-3v10l-6-3z" />
+        </svg>
+      )
+    case 'mic':
+      return (
+        <svg {...common}>
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" />
+        </svg>
+      )
+    case 'send':
+      return (
+        <svg {...common}>
+          <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />
+        </svg>
+      )
+    case 'link':
+      return (
+        <svg {...common}>
+          <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3" />
+          <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3" />
         </svg>
       )
     default:

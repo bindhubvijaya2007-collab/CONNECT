@@ -98,12 +98,26 @@ export function CourseDetailPage({ id }: { id: string }) {
                 <li className="chip">
                   <Icon name="award" size={13} /> {course.certificate ? 'Certificate' : 'No certificate'}
                 </li>
+                <li className="chip">
+                  <Icon name="globe" size={13} /> {course.language ?? 'English'}
+                </li>
+                {course.verification === 'official-link' ? (
+                  <li className="chip chip-blue">Official platform link</li>
+                ) : (
+                  <li className="chip">Demo listing</li>
+                )}
                 {course.rating > 0 ? (
                   <li className="chip">
                     <Icon name="star" size={13} /> {course.rating.toFixed(1)} · {course.learners} learners
                   </li>
                 ) : null}
               </ul>
+              {course.linkStatus === 'unreachable' ? (
+                <p className="outdated-warning" role="status">
+                  This listing may be outdated: the last automatic link check could not reach the registration
+                  page. The record is kept until the provider is checked again. Confirm details on the official site.
+                </p>
+              ) : null}
             </div>
 
             <div className="enrol-card">
@@ -155,6 +169,17 @@ export function CourseDetailPage({ id }: { id: string }) {
                 <Icon name="star" size={15} /> {saved ? 'Saved to your list' : 'Save for later'}
               </button>
 
+              {course.registrationUrl && course.verification === 'official-link' ? (
+                <a
+                  className="btn btn-primary btn-block"
+                  href={course.registrationUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <Icon name="globe" size={15} /> Open official registration page
+                </a>
+              ) : null}
+
               {course.skillId ? (
                 <a className="skill-link" href={`#/assessment?skill=${course.skillId}`}>
                   <Icon name="award" size={15} /> Take the matching skill assessment
@@ -162,8 +187,9 @@ export function CourseDetailPage({ id }: { id: string }) {
               ) : null}
 
               <p className="enrol-note">
-                Enrolment is recorded in your CONNECT account. Demo data — the provider confirms seats
-                directly in a real programme.
+                {course.verification === 'official-link'
+                  ? 'This is an official platform link. CONNECT does not host the course and has not live-checked fees, dates or certificates. Confirm details on the official platform.'
+                  : 'Demo listing for the CONNECT presentation. The provider, fee and batch are sample data. Enrolment is recorded in your CONNECT account for the demo.'}
               </p>
             </div>
           </div>
@@ -307,6 +333,18 @@ export function CourseDetailPage({ id }: { id: string }) {
                   <div>
                     <dt>Certificate</dt>
                     <dd>{course.certificate ? 'Yes' : 'No'}</dd>
+                  </div>
+                  <div>
+                    <dt>Course language</dt>
+                    <dd>{course.language ?? 'English'}</dd>
+                  </div>
+                  <div>
+                    <dt>Application status</dt>
+                    <dd>{course.applicationStatus ?? 'Check with provider'}</dd>
+                  </div>
+                  <div>
+                    <dt>Last verified</dt>
+                    <dd>{course.lastVerified ?? 'Not recorded'}</dd>
                   </div>
                 </dl>
               </div>

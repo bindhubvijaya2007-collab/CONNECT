@@ -722,9 +722,83 @@ function syncLegacyCourseLocations() {
   })()
 }
 
+/**
+ * Existing databases may hold rows seeded before later fields were added
+ * (language, verification, application link, availability and so on). Add
+ * only the missing fields so admin edits, expiry state, link-check results and
+ * hidden duplicate flags are preserved.
+ */
+function syncBundledListingFields() {
+  const today = new Date().toISOString().slice(0, 10)
+  const defaultExpiry = Date.parse('2027-03-31T23:59:59+05:30')
+
+  const findCourse = db.prepare('SELECT payload FROM courses WHERE id = ?')
+  const updateCourse = db.prepare('UPDATE courses SET payload = ?, updated_at = ? WHERE id = ?')
+  db.transaction(() => {
+    COURSES.forEach((course) => {
+      const existing = findCourse.get(course.id) as { payload: string } | undefined
+      if (!existing) return
+      let payload: Record<string, unknown>
+      try {
+        payload = JSON.parse(existing.payload) as Record<string, unknown>
+      } catch {
+        return
+      }
+      let changed = false
+      const fill = (key: string, value: unknown) => {
+        if ((payload[key] === undefined || payload[key] === null || payload[key] === '') && value !== undefined) {
+          payload[key] = value
+          changed = true
+        }
+      }
+      const official = course.verification === 'official-link'
+      fill('language', course.language ?? 'English')
+      fill('registrationUrl', course.registrationUrl ?? `#/courses/${course.id}`)
+      fill('applicationStatus', course.applicationStatus ?? 'Open - contact provider')
+      fill('lastVerified', course.lastVerified ?? today)
+      fill('verification', course.verification ?? 'demo')
+      fill('demo', course.demo ?? !official)
+      if (changed) updateCourse.run(JSON.stringify(payload), stamp(), course.id)
+    })
+  })()
+
+  const findJob = db.prepare('SELECT payload FROM jobs WHERE id = ?')
+  const updateJob = db.prepare('UPDATE jobs SET source = COALESCE(NULLIF(source, \'\'), ?), payload = ?, updated_at = ? WHERE id = ?')
+  db.transaction(() => {
+    OPPORTUNITIES.forEach((job) => {
+      const existing = findJob.get(job.id) as { payload: string } | undefined
+      if (!existing) return
+      let payload: Record<string, unknown>
+      try {
+        payload = JSON.parse(existing.payload) as Record<string, unknown>
+      } catch {
+        return
+      }
+      let changed = false
+      const fill = (key: string, value: unknown) => {
+        if ((payload[key] === undefined || payload[key] === null || payload[key] === '') && value !== undefined) {
+          payload[key] = value
+          changed = true
+        }
+      }
+      const verification = job.verification ?? (job.portalId ? 'portal' : 'demo')
+      fill('source', job.source)
+      fill('applicationUrl', job.applicationUrl ?? job.sourceUrl ?? `#/jobs/${job.id}`)
+      fill('availability', job.availability ?? 'Open')
+      fill('lastVerified', job.lastVerified ?? today)
+      fill('verification', verification)
+      fill('demo', job.demo ?? verification === 'demo')
+      fill('expiresAt', job.expiresAt ?? defaultExpiry)
+      fill('duration', job.duration)
+      if (changed) updateJob.run(job.source ?? 'CONNECT labelled demo dataset', JSON.stringify(payload), stamp(), job.id)
+    })
+  })()
+}
+
 export async function seedDatabase() {
   sanitizeDemoLocations()
   seedReferenceData()
   syncLegacyCourseLocations()
+  syncBundledListingFields()
   await seedUsers()
 }

@@ -4,6 +4,7 @@ import { LOCAL_SKILLS, type LocalSkill } from '../data/localSkills'
 import { api } from '../lib/api'
 import { useApp } from '../lib/store'
 import { Icon } from '../components/Icons'
+import { GovernmentPlatformsSection } from '../components/GovernmentPlatforms'
 
 type SkillRow = LocalSkill & {
   courses: number
@@ -248,7 +249,7 @@ export function LocalSkillsPage() {
                     </span>
                     <a
                       className="btn btn-primary btn-sm"
-                      href={`#/courses?category=${encodeURIComponent(skill.relatedCategory)}${district ? `&district=${encodeURIComponent(district)}` : ''}`}
+                      href={`#/courses?category=${encodeURIComponent(skill.relatedCategory)}${district ? `&district=${encodeURIComponent(district)}` : ''}&local=1`}
                     >
                       View courses
                     </a>
@@ -259,6 +260,8 @@ export function LocalSkillsPage() {
           )}
         </div>
       </section>
+
+      <GovernmentPlatformsSection />
 
       <section className="section section-tight">
         <div className="wrap narrow">

@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { Router } from 'express'
+import { Router, type Response } from 'express'
 import { row, rows, run } from '../db.ts'
 import { fail, oneOf, optionalStr, str } from '../http.ts'
 import { requireUser, sessionUser } from '../auth.ts'
@@ -7,7 +7,9 @@ import { requireUser, sessionUser } from '../auth.ts'
 /**
  * Study rooms. Everyone can read the room list and open a room. Any signed-in
  * learner can create a room (as a teacher or as a study group), join an
- * existing room and post messages, notes or resource links.
+ * existing room, post chat messages and use server-sent events to receive
+ * new messages in real time. Video and screen sharing use an embedded Jitsi
+ * Meet room generated from the room id on the client.
  */
 export const roomsRouter = Router()
 
@@ -23,6 +25,8 @@ type RoomRow = {
   host_id: string | null
   host_name: string
   host_role: string
+  scheduled_at: number | null
+  session_status: string
   created_at: number
   member_count?: number
   post_count?: number
@@ -45,6 +49,22 @@ type PostRow = {
   kind: 'Message' | 'Note' | 'Resource'
   body: string
   created_at: number
+}
+
+/** Open SSE connections per room, used to push new chat messages instantly. */
+const roomStreams = new Map<string, Set<Response>>()
+
+function broadcast(roomId: string, payload: unknown) {
+  const clients = roomStreams.get(roomId)
+  if (!clients || clients.size === 0) return
+  const data = `data: ${JSON.stringify(payload)}\n\n`
+  clients.forEach((client) => {
+    try {
+      client.write(data)
+    } catch {
+      clients.delete(client)
+    }
+  })
 }
 
 const SELECT_ROOM = `
@@ -79,6 +99,8 @@ function serializeRoom(room: RoomRow, userId?: string) {
     hostId: room.host_id ?? undefined,
     hostName: room.host_name,
     hostRole: room.host_role,
+    scheduledAt: room.scheduled_at ?? undefined,
+    sessionStatus: room.session_status ?? 'scheduled',
     createdAt: room.created_at,
     memberCount: counts?.member_count ?? 0,
     postCount: counts?.post_count ?? 0,
@@ -115,6 +137,15 @@ function detailFor(roomId: string, userId?: string) {
   return { room: serializeRoom(room, userId), members, posts }
 }
 
+function parseScheduledAt(value: unknown): number | null | undefined {
+  if (value === undefined) return undefined
+  if (value === null || value === '') return null
+  if (typeof value === 'number' && Number.isFinite(value)) return value
+  const parsed = Date.parse(String(value))
+  if (Number.isNaN(parsed)) fail(400, 'Enter a valid session date and time.')
+  return parsed
+}
+
 roomsRouter.get('/', (req, res) => {
   const viewer = sessionUser(req)
   const q = String(req.query.q ?? '').trim().toLowerCase()
@@ -133,6 +164,43 @@ roomsRouter.get('/:id', (req, res) => {
   res.json(detail)
 })
 
+/** Server-sent events: new chat messages and session status updates. */
+roomsRouter.get('/:id/events', (req, res) => {
+  const roomId = String(req.params.id)
+  const room = row<RoomRow>('SELECT * FROM study_rooms WHERE id = ?', roomId)
+  if (!room) fail(404, 'That study room was not found.')
+  res.setHeader('Content-Type', 'text/event-stream')
+  res.setHeader('Cache-Control', 'no-cache, no-transform')
+  res.setHeader('Connection', 'keep-alive')
+  res.setHeader('X-Accel-Buffering', 'no')
+  res.flushHeaders?.()
+  res.write(`data: ${JSON.stringify({ type: 'connected', roomId })}\n\n`)
+
+  let clients = roomStreams.get(roomId)
+  if (!clients) {
+    clients = new Set()
+    roomStreams.set(roomId, clients)
+  }
+  clients.add(res)
+
+  const heartbeat = setInterval(() => {
+    try {
+      res.write(': heartbeat\n\n')
+    } catch {
+      // The connection closed; cleanup happens on the close event.
+    }
+  }, 15000)
+
+  req.on('close', () => {
+    clearInterval(heartbeat)
+    const current = roomStreams.get(roomId)
+    if (current) {
+      current.delete(res)
+      if (current.size === 0) roomStreams.delete(roomId)
+    }
+  })
+})
+
 roomsRouter.post('/', requireUser, (req, res) => {
   const user = res.locals.user as { id: string; name: string }
   const title = str(req.body?.title, 'Room title', { min: 3, max: 100 })
@@ -148,11 +216,12 @@ roomsRouter.post('/', requireUser, (req, res) => {
   const hostRole = oneOf(req.body?.hostRole ?? 'Teacher', ['Teacher', 'Study group'] as const, 'Room type')
   const meetUrl = optionalStr(req.body?.meetUrl, 'Meeting link', 300)
   if (meetUrl && !/^https?:\/\//i.test(meetUrl)) fail(400, 'Meeting link must start with http:// or https://.')
+  const scheduledAt = parseScheduledAt(req.body?.scheduledAt) ?? null
   const id = `room-${randomBytes(5).toString('hex')}`
   const now = Date.now()
   run(
-    `INSERT INTO study_rooms (id, title, subject, description, level, mode, schedule, meet_url, host_id, host_name, host_role, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO study_rooms (id, title, subject, description, level, mode, schedule, meet_url, host_id, host_name, host_role, scheduled_at, session_status, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'scheduled', ?)`,
     id,
     title,
     subject,
@@ -164,6 +233,7 @@ roomsRouter.post('/', requireUser, (req, res) => {
     user.id,
     user.name,
     hostRole,
+    scheduledAt,
     now,
   )
   run(
@@ -190,6 +260,8 @@ roomsRouter.post('/:id/join', requireUser, (req, res) => {
     role,
     Date.now(),
   )
+  const detail = detailFor(room.id)
+  broadcast(room.id, { type: 'room', room: detail?.room, members: detail?.members })
   res.json({ ok: true, joined: true })
 })
 
@@ -197,9 +269,39 @@ roomsRouter.post('/:id/leave', requireUser, (req, res) => {
   const user = res.locals.user as { id: string }
   const room = row<RoomRow>('SELECT * FROM study_rooms WHERE id = ?', req.params.id)
   if (!room) fail(404, 'That study room was not found.')
-  if (room.host_id === user.id) fail(400, 'The host cannot leave their own room.')
+  if (room.host_id === user.id) fail(400, 'The host cannot leave their own room. End the session instead.')
   run('DELETE FROM study_room_members WHERE room_id = ? AND member_key = ?', room.id, user.id)
+  const detail = detailFor(room.id)
+  broadcast(room.id, { type: 'room', room: detail?.room, members: detail?.members })
   res.json({ ok: true })
+})
+
+roomsRouter.post('/:id/session', requireUser, (req, res) => {
+  const user = res.locals.user as { id: string }
+  const room = row<RoomRow>('SELECT * FROM study_rooms WHERE id = ?', req.params.id)
+  if (!room) fail(404, 'That study room was not found.')
+  if (room.host_id !== user.id) fail(403, 'Only the host can start, end or schedule this session.')
+  const action = oneOf(req.body?.action, ['start', 'end', 'schedule'] as const, 'Session action')
+  const now = Date.now()
+  if (action === 'start') {
+    run("UPDATE study_rooms SET session_status = 'live' WHERE id = ?", room.id)
+  } else if (action === 'end') {
+    run("UPDATE study_rooms SET session_status = 'ended' WHERE id = ?", room.id)
+  } else {
+    const scheduledAt = parseScheduledAt(req.body?.scheduledAt) ?? null
+    const label =
+      optionalStr(req.body?.schedule, 'Schedule', 120) ??
+      (scheduledAt ? new Date(scheduledAt).toLocaleString('en-GB') : room.schedule)
+    run(
+      "UPDATE study_rooms SET scheduled_at = ?, schedule = ?, session_status = 'scheduled' WHERE id = ?",
+      scheduledAt,
+      label,
+      room.id,
+    )
+  }
+  const detail = detailFor(room.id)
+  broadcast(room.id, { type: 'session', room: detail?.room })
+  res.json({ ok: true, room: detail?.room })
 })
 
 roomsRouter.post('/:id/posts', requireUser, (req, res) => {
@@ -228,8 +330,7 @@ roomsRouter.post('/:id/posts', requireUser, (req, res) => {
     body,
     now,
   )
-  res.status(201).json({
-    ok: true,
-    post: { id, roomId: room.id, authorId: user.id, authorName: user.name, kind, body, createdAt: now },
-  })
+  const post = { id, roomId: room.id, authorId: user.id, authorName: user.name, kind, body, createdAt: now }
+  broadcast(room.id, { type: 'post', post })
+  res.status(201).json({ ok: true, post })
 })

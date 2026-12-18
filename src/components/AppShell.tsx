@@ -23,8 +23,8 @@ const SKILL_NAV: NavItem[] = [
 const WORK_NAV: NavItem[] = [
   { href: '/employment', labelKey: 'nav.dashboard', icon: 'grid' },
   { href: '/jobs', labelKey: 'nav.jobs', icon: 'briefcase' },
+  { href: '/internships', labelKey: 'nav.internships', icon: 'award' },
   { href: '/careers', labelKey: 'nav.careers', icon: 'compass' },
-  { href: '/study-rooms', labelKey: 'nav.studyRooms', icon: 'users' },
   { href: '/entrepreneurship', labelKey: 'nav.entrepreneurship', icon: 'building' },
   { href: '/applications', labelKey: 'nav.applications', icon: 'download' },
 ]
@@ -41,6 +41,7 @@ const TITLES: Record<string, MessageKey> = {
   'study-rooms': 'nav.studyRooms',
   employment: 'nav.dashboard',
   jobs: 'nav.jobs',
+  internships: 'nav.internships',
   careers: 'nav.careers',
   applications: 'nav.applications',
   profile: 'nav.profile',

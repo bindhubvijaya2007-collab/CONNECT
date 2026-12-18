@@ -23,7 +23,7 @@ portalsRouter.use(requireAdmin)
 
 type Provider = 'adzuna' | 'jooble'
 
-type PortalRow = {
+export type PortalRow = {
   id: string
   name: string
   provider: Provider
@@ -258,7 +258,7 @@ function stateForDistrict(district: string): string | null {
   )
 }
 
-async function runSync(portal: PortalRow) {
+export async function runSync(portal: PortalRow) {
   const jobs = portal.provider === 'adzuna' ? await fetchAdzuna(portal) : await fetchJooble(portal)
   const existingRows = rows<{ payload: string }>('SELECT payload FROM jobs')
   const seen = new Set<string>()

@@ -1,12 +1,28 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CATEGORIES, CATEGORY_GROUPS, ELIGIBILITY_OPTIONS, courseSearchText } from '../data/courses'
+import { CATEGORIES, CATEGORY_GROUPS, ELIGIBILITY_OPTIONS, courseSearchText, type Course } from '../data/courses'
 import { stateOfDistrict } from '../data/locations'
 import { useApp } from '../lib/store'
 import { useRoute } from '../lib/router'
 import { CourseCard } from '../components/CourseCard'
 import { Icon } from '../components/Icons'
 
-type Sort = 'local' | 'rating' | 'shortest' | 'cheapest' | 'newest' | 'beginner'
+type Sort = 'local' | 'popular' | 'latest' | 'rating' | 'shortest' | 'cheapest' | 'beginner'
+
+const PAGE_SIZE = 50
+
+function relevanceScore(course: Course, needle: string): number {
+  if (!needle) return 0
+  const title = course.title.toLowerCase()
+  const category = course.category.toLowerCase()
+  const skills = course.skills.join(' ').toLowerCase()
+  let score = 0
+  if (title === needle) score += 100
+  if (title.startsWith(needle)) score += 40
+  if (title.includes(needle)) score += 25
+  if (category.includes(needle)) score += 12
+  if (skills.includes(needle)) score += 8
+  return score + course.rating
+}
 
 export function CoursesPage() {
   const { courses, user } = useApp()
@@ -26,9 +42,12 @@ export function CoursesPage() {
   const [level, setLevel] = useState('All')
   const [eligibility, setEligibility] = useState('All')
   const [certificateOnly, setCertificateOnly] = useState(false)
-  const [localOnly, setLocalOnly] = useState(false)
+  const [localOnly, setLocalOnly] = useState(params.get('local') === '1')
+  const [languageFilter, setLanguageFilter] = useState('All')
+  const [verificationFilter, setVerificationFilter] = useState('All')
   const [sort, setSort] = useState<Sort>('local')
   const [showFilters, setShowFilters] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
   // Keep this page in sync when the top search bar, an old /search link or a
   // link from another page opens Explore Courses with a new query.
@@ -46,8 +65,11 @@ export function CoursesPage() {
     setLevel(next.get('level') ?? 'All')
     setEligibility(next.get('eligibility') ?? 'All')
     setCertificateOnly(false)
-    setLocalOnly(false)
+    setLocalOnly(next.get('local') === '1')
+    setLanguageFilter('All')
+    setVerificationFilter('All')
     setSort('local')
+    setVisibleCount(PAGE_SIZE)
   }, [queryString])
 
   const idsParam = params.get('ids')
@@ -63,12 +85,17 @@ export function CoursesPage() {
     if (stateFilter) next.set('state', stateFilter)
     if (district) next.set('district', district)
     if (mode !== 'All') next.set('mode', mode)
+    if (localOnly) next.set('local', '1')
     const query = next.toString()
     const target = `#/courses${query ? `?${query}` : ''}`
     if (window.location.hash !== target) {
       window.history.replaceState(null, '', target)
     }
-  }, [q, category, stateFilter, district, mode, idsParam])
+  }, [q, category, stateFilter, district, mode, idsParam, localOnly])
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [q, category, stateFilter, district, city, provider, mode, fee, duration, level, eligibility, certificateOnly, localOnly, languageFilter, verificationFilter, sort])
 
   const published = courses.filter((c) => c.published)
   const activeDistrict = district || user?.district || ''
@@ -93,6 +120,9 @@ export function CoursesPage() {
       if (level !== 'All' && course.level !== level) return false
       if (eligibility !== 'All' && course.eligibility !== eligibility) return false
       if (certificateOnly && !course.certificate) return false
+      if (languageFilter !== 'All' && (course.language ?? 'English') !== languageFilter) return false
+      if (verificationFilter === 'official' && course.verification !== 'official-link') return false
+      if (verificationFilter === 'demo' && course.verification === 'official-link') return false
       if (fee === 'Free' && course.fee !== 0) return false
       if (fee === 'Paid' && course.fee === 0) return false
       if (fee === 'Under ₹2,000' && course.fee > 2000) return false
@@ -109,10 +139,15 @@ export function CoursesPage() {
     })
 
     return [...filtered].sort((a, b) => {
+      if (sort === 'local' && needle) {
+        const diff = relevanceScore(b, needle) - relevanceScore(a, needle)
+        if (diff !== 0) return diff
+      }
+      if (sort === 'popular') return b.learners - a.learners || b.rating - a.rating
+      if (sort === 'latest') return b.id.localeCompare(a.id)
       if (sort === 'rating') return b.rating - a.rating
       if (sort === 'shortest') return a.weeks - b.weeks
       if (sort === 'cheapest') return a.fee - b.fee
-      if (sort === 'newest') return b.id.localeCompare(a.id)
       if (sort === 'beginner') {
         const rank = (levelName: string) => (levelName === 'Beginner' ? 0 : levelName === 'Intermediate' ? 1 : 2)
         return rank(a.level) - rank(b.level) || b.rating - a.rating
@@ -136,6 +171,8 @@ export function CoursesPage() {
     certificateOnly,
     fee,
     duration,
+    languageFilter,
+    verificationFilter,
     activeDistrict,
     district,
     localOnly,
@@ -173,6 +210,27 @@ export function CoursesPage() {
     [published],
   )
 
+  const languageOptions = useMemo(
+    () => Array.from(new Set(published.map((course) => course.language ?? 'English'))).sort((a, b) => a.localeCompare(b)),
+    [published],
+  )
+
+  const visibleResults = results.slice(0, visibleCount)
+  const resultIds = new Set(results.map((course) => course.id))
+  const otherCourses = published
+    .filter((course) => !resultIds.has(course.id))
+    .map((course) => ({
+      course,
+      score:
+        (category !== 'All' && course.category === category ? 6 : 0) +
+        (course.mode === 'Online' ? 1 : 0) +
+        course.rating +
+        (user?.district && course.district === user.district ? 2 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 50)
+    .map((item) => item.course)
+
   const localMatches = district
     ? results.filter((c) => c.district === district && c.mode !== 'Online')
     : []
@@ -199,6 +257,8 @@ export function CoursesPage() {
     eligibility !== 'All' ||
     certificateOnly ||
     localOnly ||
+    languageFilter !== 'All' ||
+    verificationFilter !== 'All' ||
     sort !== 'local' ||
     ids !== null
 
@@ -216,7 +276,10 @@ export function CoursesPage() {
     setEligibility('All')
     setCertificateOnly(false)
     setLocalOnly(false)
+    setLanguageFilter('All')
+    setVerificationFilter('All')
     setSort('local')
+    setVisibleCount(PAGE_SIZE)
   }
 
   return (
@@ -404,10 +467,30 @@ export function CoursesPage() {
               </label>
 
               <label className="field-inline">
+                <span>Course language</span>
+                <select value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)}>
+                  <option value="All">Any language</option>
+                  {languageOptions.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="field-inline">
+                <span>Listing type</span>
+                <select value={verificationFilter} onChange={(e) => setVerificationFilter(e.target.value)}>
+                  <option value="All">All listings</option>
+                  <option value="official">Official platform links</option>
+                  <option value="demo">Demo listings</option>
+                </select>
+              </label>
+
+              <label className="field-inline">
                 <span>Sort by</span>
                 <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-                  <option value="local">Most relevant — closest first</option>
-                  <option value="newest">Recently added</option>
+                  <option value="local">Relevance — closest first</option>
+                  <option value="popular">Popularity — most learners</option>
+                  <option value="latest">Latest added</option>
                   <option value="beginner">Beginner friendly</option>
                   <option value="rating">Highest rated</option>
                   <option value="shortest">Shortest duration</option>
@@ -468,23 +551,56 @@ export function CoursesPage() {
           ) : null}
 
           {results.length > 0 ? (
-            <div className="course-grid">
-              {results.map((course) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
+            <>
+              <div className="course-grid">
+                {visibleResults.map((course) => (
+                  <CourseCard key={course.id} course={course} />
+                ))}
+              </div>
+              {results.length > visibleCount ? (
+                <div className="load-more-row">
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  >
+                    Load {Math.min(PAGE_SIZE, results.length - visibleCount)} more courses
+                  </button>
+                  <span className="results-note">
+                    Showing {visibleResults.length} of {results.length}
+                  </span>
+                </div>
+              ) : null}
+            </>
           ) : (
             <div className="empty-state">
               <span className="empty-icon">
                 <Icon name="search" size={22} />
               </span>
               <h2>No courses match your search.</h2>
-              <p>Try another course name, category, skill or Indian district, or clear a filter.</p>
+              <p>Try another course name, category, skill or Indian district, or clear a filter. You can still browse other courses below.</p>
               <button type="button" className="btn btn-ghost" onClick={reset}>
                 Clear all filters
               </button>
             </div>
           )}
+
+          {otherCourses.length > 0 && (q.trim() !== '' || filtered) ? (
+            <div className="other-courses">
+              <div className="section-head section-head-split">
+                <div>
+                  <p className="eyebrow">Keep exploring</p>
+                  <h2 className="section-title">Other courses you can explore</h2>
+                </div>
+                <span className="results-note">Up to 50 related courses</span>
+              </div>
+              <div className="course-grid">
+                {otherCourses.map((course) => (
+                  <CourseCard key={course.id} course={course} />
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div className="category-browse">
             <h2 className="panel-title">Browse by skill group</h2>

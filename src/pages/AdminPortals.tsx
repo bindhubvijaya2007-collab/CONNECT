@@ -38,6 +38,15 @@ type PortalInfo = {
 
 type SyncOutcome = { id: string; name: string; ok: boolean; imported: number; skipped: number; message: string }
 
+const EXTERNAL_BOARDS = [
+  { name: 'LinkedIn Jobs India', url: 'https://www.linkedin.com/jobs/', note: 'Official LinkedIn job search. No free self-serve jobs API; partner access needs a business agreement.' },
+  { name: 'Indeed India', url: 'https://in.indeed.com/', note: 'Official Indeed search. Public job feed API is not available without partner access.' },
+  { name: 'National Career Service (NCS)', url: 'https://www.ncs.gov.in/', note: 'Official Government of India employment portal. No public self-serve job API; apply on NCS.' },
+  { name: 'Naukri.com', url: 'https://www.naukri.com/', note: 'Official Naukri search. Sample Naukri datasets are labelled in the catalogue.' },
+  { name: 'Internshala', url: 'https://internshala.com/', note: 'Official internship search. Sample Internshala records are labelled in the catalogue.' },
+  { name: 'TimesJobs', url: 'https://www.timesjobs.com/', note: 'Official TimesJobs search. Sample records are labelled in the catalogue.' },
+]
+
 export function AdminPortals() {
   const [info, setInfo] = useState<PortalInfo | null>(null)
   const [loading, setLoading] = useState(true)
@@ -209,6 +218,26 @@ export function AdminPortals() {
           </div>
 
           <p className="side-fine portal-note">{info.unsupportedNote}</p>
+
+          <div className="panel portal-external-panel">
+            <h3 className="sub-title">External job portals and official links</h3>
+            <p className="side-copy">
+              These platforms do not offer a free self-serve jobs API. CONNECT provides working official
+              external links and clearly labelled sample datasets instead of unauthorised scraping. Live
+              listings from them need the platform’s authorised partner feed.
+            </p>
+            <div className="external-board-grid">
+              {EXTERNAL_BOARDS.map((board) => (
+                <div key={board.name} className="external-board-card">
+                  <strong>{board.name}</strong>
+                  <p>{board.note}</p>
+                  <a className="link-btn" href={board.url} target="_blank" rel="noreferrer noopener">
+                    Open portal <Icon name="arrow" size={13} />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {info.portals.length === 0 ? (
             <div className="empty-state">

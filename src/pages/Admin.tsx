@@ -16,14 +16,16 @@ import { AdminCourseModal } from '../components/AdminCourseModal'
 import { AdminJobModal } from '../components/AdminJobModal'
 import { AdminDatasets } from './AdminDatasets'
 import { AdminPortals } from './AdminPortals'
+import { AdminUpdates } from './AdminUpdates'
 
-type Tab = 'overview' | 'courses' | 'jobs' | 'datasets' | 'portals' | 'users' | 'enrolments' | 'applications' | 'assessments'
+type Tab = 'overview' | 'courses' | 'jobs' | 'datasets' | 'portals' | 'updates' | 'users' | 'enrolments' | 'applications' | 'assessments'
 
 const TABS: [Tab, string][] = [
   ['overview', 'Overview'],
   ['courses', 'Courses'],
   ['jobs', 'Jobs & internships'],
   ['portals', 'Job portals'],
+  ['updates', 'Daily updates'],
   ['datasets', 'Datasets'],
   ['users', 'Users'],
   ['enrolments', 'Enrolments'],
@@ -207,6 +209,7 @@ export function AdminPage() {
 
           {tab === 'datasets' ? <AdminDatasets /> : null}
           {tab === 'portals' ? <AdminPortals /> : null}
+          {tab === 'updates' ? <AdminUpdates /> : null}
 
           {tab === 'overview' ? (
             <div className="admin-overview">

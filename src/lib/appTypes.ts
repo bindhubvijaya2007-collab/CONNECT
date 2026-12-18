@@ -80,6 +80,8 @@ export type StudyRoom = {
   hostId?: string
   hostName: string
   hostRole: StudyRoomHostRole
+  scheduledAt?: number
+  sessionStatus?: 'scheduled' | 'live' | 'ended'
   createdAt: number
   memberCount: number
   postCount: number
@@ -118,6 +120,7 @@ export type NewStudyRoom = {
   schedule: string
   meetUrl: string
   hostRole: StudyRoomHostRole
+  scheduledAt?: string
 }
 
 export type NewCourse = {
@@ -221,6 +224,11 @@ export type AppValue = {
     roomId: string,
     body: string,
     kind: StudyRoomPost['kind'],
+  ) => Promise<{ ok: boolean; error?: string }>
+  setStudyRoomSession: (
+    roomId: string,
+    action: 'start' | 'end' | 'schedule',
+    scheduledAt?: string,
   ) => Promise<{ ok: boolean; error?: string }>
   notify: (message: string, tone?: Toast['tone']) => void
   dismissToast: (id: string) => void

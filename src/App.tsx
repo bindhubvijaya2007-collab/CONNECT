@@ -13,6 +13,7 @@ import { AssessmentPage } from './pages/Assessment'
 import { LearningPage } from './pages/Learning'
 import { EmploymentPage } from './pages/Employment'
 import { JobsPage } from './pages/Jobs'
+import { InternshipsPage } from './pages/Internships'
 import { JobDetailPage } from './pages/JobDetail'
 import { ApplicationsPage } from './pages/Applications'
 import { CareersPage } from './pages/Careers'
@@ -34,6 +35,7 @@ const SHELL_ROUTES = [
   'learning',
   'employment',
   'jobs',
+  'internships',
   'applications',
   'careers',
   'study-rooms',
@@ -96,6 +98,7 @@ export default function App() {
   else if (first === 'employment') page = <EmploymentPage />
   else if (first === 'jobs' && second) page = <JobDetailPage id={second} />
   else if (first === 'jobs') page = <JobsPage />
+  else if (first === 'internships') page = <InternshipsPage />
   else if (first === 'applications') page = <ApplicationsPage />
   else if (first === 'careers' && second) page = <CareerDetailPage id={second} />
   else if (first === 'careers') page = <CareersPage />

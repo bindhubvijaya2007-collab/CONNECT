@@ -3,6 +3,7 @@ import { INDIA_STATES } from './locations'
 import { KARNATAKA_COURSES } from './coursesBengaluru'
 import { TECHNICAL_COURSES } from './coursesTechnical'
 import { UNCOVERED_STATE_COURSES } from './coursesUncovered'
+import { EXPANDED_COURSES } from './coursesExpanded'
 
 export type Level = 'Beginner' | 'Intermediate' | 'Advanced'
 export type Mode = 'Online' | 'Offline' | 'Hybrid'
@@ -48,6 +49,22 @@ export type Course = {
   skillId?: string
   /** False for demo cards whose location is not confirmed. These never claim a district. */
   locationConfirmed?: boolean
+  /** Language of instruction. */
+  language?: string
+  /** Registration or official platform link. Demo entries point to CONNECT. */
+  registrationUrl?: string
+  /** Application status shown on the card and detail page. */
+  applicationStatus?: string
+  /** Date the entry was last checked or prepared (ISO date). */
+  lastVerified?: string
+  /** demo = sample listing; official-link = official platform link, not live-checked. */
+  verification?: 'demo' | 'official-link' | 'portal'
+  /** True for labelled demo entries. */
+  demo?: boolean
+  /** Set by the daily update when the registration link could not be reached. */
+  linkStatus?: 'ok' | 'unreachable'
+  /** Set when the daily update hid this record as a duplicate of another id. */
+  duplicateOf?: string
 }
 
 export const CATEGORY_GROUPS: { name: string; blurb: string; categories: string[] }[] = [
@@ -60,7 +77,12 @@ export const CATEGORY_GROUPS: { name: string; blurb: string; categories: string[
       'Programming',
       'Web Development',
       'AI and Data Science',
+      'AI and Machine Learning',
       'Data Analytics',
+      'Data Science and Analytics',
+      'Python and Programming',
+      'Computer Applications',
+      'Electronics',
       'Graphic Design',
       'Digital Marketing',
     ],
@@ -111,6 +133,7 @@ export const CATEGORY_GROUPS: { name: string; blurb: string; categories: string[
     blurb: 'Workplace, business and care skills that travel across sectors.',
     categories: [
       'Communication',
+      'Communication Skills',
       'Spoken English',
       'Entrepreneurship',
       'Accounting',
@@ -1267,6 +1290,7 @@ export const COURSES: Course[] = [
   ...KARNATAKA_COURSES,
   ...TECHNICAL_COURSES,
   ...UNCOVERED_STATE_COURSES,
+  ...EXPANDED_COURSES,
 ]
 
 export function courseById(list: Course[], id: string): Course | undefined {
@@ -1301,6 +1325,8 @@ export function courseSearchText(course: Course): string {
     course.mode,
     course.level,
     course.eligibility,
+    course.language ?? '',
+    course.applicationStatus ?? '',
   ]
     .join(' ')
     .toLowerCase()

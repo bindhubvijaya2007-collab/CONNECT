@@ -524,6 +524,24 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
     [notify, refreshRooms],
   )
 
+  const setStudyRoomSession = useCallback<AppValue['setStudyRoomSession']>(
+    async (roomId, action, scheduledAt) => {
+      try {
+        await api(`/rooms/${encodeURIComponent(roomId)}/session`, {
+          method: 'POST',
+          body: JSON.stringify({ action, scheduledAt }),
+        })
+        refreshRooms()
+        return { ok: true }
+      } catch (error) {
+        const message = (error as Error).message
+        notify(message, 'error')
+        return { ok: false, error: message }
+      }
+    },
+    [notify, refreshRooms],
+  )
+
   const modulesFor = useCallback<AppValue['modulesFor']>(
     (enrollment: Enrollment): Module[] => {
       if (enrollment.refType === 'path') {
@@ -595,6 +613,7 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
       leaveStudyRoom,
       loadStudyRoom,
       postStudyRoomMessage,
+      setStudyRoomSession,
       notify,
       dismissToast,
       refresh,
@@ -637,6 +656,7 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
       leaveStudyRoom,
       loadStudyRoom,
       postStudyRoomMessage,
+      setStudyRoomSession,
       notify,
       dismissToast,
       refresh,

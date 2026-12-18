@@ -381,6 +381,8 @@ CREATE TABLE IF NOT EXISTS study_rooms (
   host_id     TEXT,
   host_name   TEXT NOT NULL,
   host_role   TEXT NOT NULL DEFAULT 'Teacher',
+  scheduled_at INTEGER,
+  session_status TEXT NOT NULL DEFAULT 'scheduled',
   created_at  INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_study_rooms_created ON study_rooms(created_at);
@@ -404,3 +406,25 @@ CREATE TABLE IF NOT EXISTS study_room_posts (
   created_at  INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_study_room_posts_room ON study_room_posts(room_id, created_at);
+
+-- Daily data-maintenance runs. Each run records what the scheduler changed so
+-- the admin monitoring dashboard can show the last success, new listings,
+-- expired listings, updated records and failed connections.
+CREATE TABLE IF NOT EXISTS update_runs (
+  id                TEXT PRIMARY KEY,
+  started_at        INTEGER NOT NULL,
+  finished_at       INTEGER,
+  trigger           TEXT NOT NULL DEFAULT 'scheduled',
+  status            TEXT NOT NULL DEFAULT 'running',
+  total_courses     INTEGER NOT NULL DEFAULT 0,
+  total_jobs        INTEGER NOT NULL DEFAULT 0,
+  new_listings      INTEGER NOT NULL DEFAULT 0,
+  updated_records   INTEGER NOT NULL DEFAULT 0,
+  expired_listings  INTEGER NOT NULL DEFAULT 0,
+  duplicates_removed INTEGER NOT NULL DEFAULT 0,
+  failed_connections INTEGER NOT NULL DEFAULT 0,
+  verified_links    INTEGER NOT NULL DEFAULT 0,
+  summary           TEXT NOT NULL DEFAULT '{}',
+  errors            TEXT NOT NULL DEFAULT '[]'
+);
+CREATE INDEX IF NOT EXISTS idx_update_runs_started ON update_runs(started_at);

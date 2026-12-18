@@ -31,6 +31,13 @@ export function JobDetailPage({ id }: { id: string }) {
 
   const saved = learner.savedJobs.includes(job.id)
   const application = learner.applications.find((a) => a.opportunityId === job.id)
+  const expired = job.availability === 'Expired' || job.availability === 'Closed' || Boolean(job.expiresAt && job.expiresAt < Date.now())
+  const externalLink =
+    job.applicationUrl && /^https?:\/\//i.test(job.applicationUrl)
+      ? job.applicationUrl
+      : job.sourceUrl && /^https?:\/\//i.test(job.sourceUrl)
+        ? job.sourceUrl
+        : ''
   const relatedCourses = job.relatedCourseIds
     .map((courseId) => courses.find((c) => c.id === courseId && c.published))
     .filter((c): c is NonNullable<typeof c> => Boolean(c))
@@ -104,7 +111,26 @@ export function JobDetailPage({ id }: { id: string }) {
                 <li className="chip">
                   <Icon name="calendar" size={13} /> Apply by {job.deadline}
                 </li>
+                {job.duration ? (
+                  <li className="chip">
+                    <Icon name="clock" size={13} /> {job.duration}
+                  </li>
+                ) : null}
+                <li className="chip">{expired ? 'Expired / closed' : 'Open'}</li>
+                {job.verification === 'sample-dataset' ? (
+                  <li className="chip">Sample dataset listing</li>
+                ) : job.verification === 'portal' ? (
+                  <li className="chip chip-blue">Connected portal listing</li>
+                ) : (
+                  <li className="chip">Demo listing</li>
+                )}
               </ul>
+              {job.linkStatus === 'unreachable' ? (
+                <p className="outdated-warning" role="status">
+                  This listing may be outdated: the last automatic link check could not reach the application
+                  or source page. The record is kept until it is checked again. Confirm it on the original portal.
+                </p>
+              ) : null}
             </div>
 
             <div className="enrol-card">
@@ -130,6 +156,17 @@ export function JobDetailPage({ id }: { id: string }) {
                     Track application <Icon name="arrow" size={14} />
                   </a>
                 </div>
+              ) : expired ? (
+                <span className="btn btn-ghost btn-block">This listing is closed</span>
+              ) : externalLink ? (
+                <a
+                  className="btn btn-primary btn-block"
+                  href={externalLink}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Apply on the original portal
+                </a>
               ) : (
                 <button
                   type="button"
@@ -153,15 +190,17 @@ export function JobDetailPage({ id }: { id: string }) {
               >
                 <Icon name="star" size={15} /> {saved ? 'Saved' : 'Save opportunity'}
               </button>
-              {job.portalId && job.sourceUrl ? (
-                <a className="btn btn-ghost btn-block" href={job.sourceUrl} target="_blank" rel="noreferrer noopener">
-                  <Icon name="arrow" size={15} /> Apply on the original portal
+              {externalLink ? (
+                <a className="btn btn-ghost btn-block" href={externalLink} target="_blank" rel="noreferrer noopener">
+                  <Icon name="arrow" size={15} /> Open original application link
                 </a>
               ) : null}
               <p className="enrol-note">
-                {job.portalId
-                  ? 'This listing came from a connected job portal. Apply on the original posting for a real application.'
-                  : 'Demo application only. No real employer receives your details.'}
+                {externalLink
+                  ? 'Apply through the original portal link. CONNECT shows this as a sample or portal listing and does not collect the application.'
+                  : expired
+                    ? 'This listing is marked expired or closed. It stays visible for reference.'
+                    : 'Demo application only. No real employer receives your details.'}
               </p>
             </div>
           </div>
@@ -283,6 +322,20 @@ export function JobDetailPage({ id }: { id: string }) {
                   <div>
                     <dt>Deadline</dt>
                     <dd>{job.deadline}</dd>
+                  </div>
+                  {job.duration ? (
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>{job.duration}</dd>
+                    </div>
+                  ) : null}
+                  <div>
+                    <dt>Availability</dt>
+                    <dd>{expired ? 'Expired / closed' : 'Open'}</dd>
+                  </div>
+                  <div>
+                    <dt>Last verified</dt>
+                    <dd>{job.lastVerified ?? 'Not recorded'}</dd>
                   </div>
                   {job.source ? (
                     <div>

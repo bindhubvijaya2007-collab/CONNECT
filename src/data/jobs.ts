@@ -4,6 +4,7 @@ import { INDEED_INDIA_JOBS } from './jobsIndeedIndia'
 import { NAUKRI_INDIA_JOBS } from './jobsNaukriIndia'
 import { TIMESJOBS_INDIA_JOBS } from './jobsTimesJobsIndia'
 import { INTERNSHALA_INDIA_JOBS } from './jobsInternshalaIndia'
+import { EXPANDED_OPPORTUNITIES } from './jobsExpanded'
 
 export type OpportunityKind = 'job' | 'internship'
 export type WorkMode = 'On-site' | 'Remote' | 'Hybrid'
@@ -41,6 +42,24 @@ export type Opportunity = {
   /** Set when the listing came from a connected job portal API sync. */
   portalId?: string
   importedAt?: number
+  /** Internship duration, when known. */
+  duration?: string
+  /** Official application link, or the CONNECT detail page for demo records. */
+  applicationUrl?: string
+  /** Current availability status. Expired records stay visible but are marked. */
+  availability?: 'Open' | 'Closed' | 'Expired'
+  /** Date the entry was last checked or prepared (ISO date). */
+  lastVerified?: string
+  /** demo = sample listing; sample-dataset = public Kaggle sample; portal = live API sync. */
+  verification?: 'demo' | 'sample-dataset' | 'portal' | 'official-link'
+  /** True for clearly labelled demo entries. */
+  demo?: boolean
+  /** Timestamp after which the listing is treated as expired. */
+  expiresAt?: number
+  /** Set by the daily update when the application or source link could not be reached. */
+  linkStatus?: 'ok' | 'unreachable'
+  /** Set when the daily update hid this record as a duplicate of another id. */
+  duplicateOf?: string
 }
 
 export const JOB_CATEGORIES = [
@@ -854,19 +873,37 @@ const OPPORTUNITIES_RAW: Opportunity[] = [
  * Demo listings used invented place names before the India location dataset
  * existed. Clear the location and flag it, so no fictional district appears.
  */
-export const OPPORTUNITIES: Opportunity[] = [
-  ...OPPORTUNITIES_RAW.map((job) => ({
+const VERIFIED_DATE = '2026-12-18'
+
+const SOURCE_FILES: { list: Opportunity[]; label: string }[] = [
+  { list: INDIA_OPPORTUNITIES, label: 'CONNECT labelled demo dataset' },
+  { list: LINKEDIN_INDIA_JOBS, label: 'LinkedIn India sample dataset' },
+  { list: INDEED_INDIA_JOBS, label: 'Indeed India sample dataset' },
+  { list: NAUKRI_INDIA_JOBS, label: 'Naukri.com sample dataset' },
+  { list: TIMESJOBS_INDIA_JOBS, label: 'TimesJobs sample dataset' },
+  { list: INTERNSHALA_INDIA_JOBS, label: 'Internshala sample dataset' },
+]
+
+function withVerification(job: Opportunity, sourceLabel: string): Opportunity {
+  const isSampleDataset = sourceLabel.includes('sample dataset')
+  return {
     ...job,
-    district: '',
-    area: '',
-    locationConfirmed: false,
-  })),
-  ...INDIA_OPPORTUNITIES,
-  ...LINKEDIN_INDIA_JOBS,
-  ...INDEED_INDIA_JOBS,
-  ...NAUKRI_INDIA_JOBS,
-  ...TIMESJOBS_INDIA_JOBS,
-  ...INTERNSHALA_INDIA_JOBS,
+    source: job.source ?? sourceLabel,
+    applicationUrl: job.applicationUrl ?? job.sourceUrl ?? `#/jobs/${job.id}`,
+    availability: job.availability ?? 'Open',
+    lastVerified: job.lastVerified ?? VERIFIED_DATE,
+    verification: job.verification ?? (job.portalId ? 'portal' : isSampleDataset ? 'sample-dataset' : 'demo'),
+    demo: job.demo ?? !job.portalId,
+    expiresAt: job.expiresAt ?? Date.parse('2027-03-31T23:59:59+05:30'),
+  }
+}
+
+export const OPPORTUNITIES: Opportunity[] = [
+  ...OPPORTUNITIES_RAW.map((job) =>
+    withVerification({ ...job, district: '', area: '', locationConfirmed: false }, 'CONNECT labelled demo dataset'),
+  ),
+  ...SOURCE_FILES.flatMap(({ list, label }) => list.map((job) => withVerification(job, label))),
+  ...EXPANDED_OPPORTUNITIES,
 ]
 
 export function opportunityById(list: Opportunity[], id: string): Opportunity | undefined {
@@ -886,6 +923,9 @@ export function jobSearchText(item: Opportunity): string {
     item.employment,
     item.workMode,
     item.skills.join(' '),
+    item.source ?? '',
+    item.verification ?? '',
+    item.availability ?? '',
   ]
     .join(' ')
     .toLowerCase()

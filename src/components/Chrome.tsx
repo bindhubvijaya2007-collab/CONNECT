@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { isActive, navigate, useRoute } from '../lib/router'
 import { useApp } from '../lib/store'
 import { Icon } from './Icons'
+import { LanguageSelect } from './LanguageSelect'
 
 const LINKS = [
   { href: '/', label: 'Home' },
@@ -59,6 +60,7 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
+          <LanguageSelect variant="plain" />
           {user ? (
             <>
               {user.role === 'admin' ? (
@@ -118,6 +120,7 @@ export function Header() {
             My learning
           </a>
           <div className="mobile-menu-actions">
+            <LanguageSelect variant="plain" />
             {user ? (
               <>
                 <a className="btn btn-primary" href="#/skills">

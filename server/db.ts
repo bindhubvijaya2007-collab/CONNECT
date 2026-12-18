@@ -21,6 +21,16 @@ if (!skillColumns.some((column) => column.name === 'states')) {
   db.exec("ALTER TABLE local_skills ADD COLUMN states TEXT NOT NULL DEFAULT '[]'")
 }
 
+// Study room scheduling and live-session state (added for the virtual study
+// space). Existing databases receive the columns in place.
+const roomColumns = db.query('PRAGMA table_info(study_rooms)').all() as { name: string }[]
+if (!roomColumns.some((column) => column.name === 'scheduled_at')) {
+  db.exec('ALTER TABLE study_rooms ADD COLUMN scheduled_at INTEGER')
+}
+if (!roomColumns.some((column) => column.name === 'session_status')) {
+  db.exec("ALTER TABLE study_rooms ADD COLUMN session_status TEXT NOT NULL DEFAULT 'scheduled'")
+}
+
 export function rows<T>(sql: string, ...params: unknown[]): T[] {
   return db.query(sql).all(...(params as never[])) as T[]
 }

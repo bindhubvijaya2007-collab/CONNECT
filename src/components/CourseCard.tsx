@@ -41,6 +41,11 @@ export function CourseCard({ course, compact = false }: { course: Course; compac
         </span>
         <div className="course-card-flags">
           {course.certificate ? <span className="chip chip-sage">Certificate</span> : null}
+          {course.verification === 'official-link' ? (
+            <span className="chip chip-blue">Official link</span>
+          ) : course.verification === 'demo' ? (
+            <span className="chip">Demo listing</span>
+          ) : null}
           <button
             type="button"
             className={`save-btn${saved ? ' is-saved' : ''}`}
@@ -78,7 +83,17 @@ export function CourseCard({ course, compact = false }: { course: Course; compac
         <li>
           <Icon name="graduation" size={14} /> {course.level}
         </li>
+        <li>
+          <Icon name="globe" size={14} /> {course.language ?? 'English'}
+        </li>
       </ul>
+
+      {course.applicationStatus ? (
+        <p className="course-status-line">
+          <Icon name="check" size={13} /> {course.applicationStatus}
+          {course.lastVerified ? <span> · Checked {course.lastVerified}</span> : null}
+        </p>
+      ) : null}
 
       {enrollment ? (
         <div className="course-progress">
