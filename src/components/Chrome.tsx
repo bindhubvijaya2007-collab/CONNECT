@@ -6,7 +6,7 @@ import { Icon } from './Icons'
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/skills', label: 'Skill Portal' },
-  { href: '/courses', label: 'Courses' },
+  { href: '/courses', label: 'Explore Courses' },
   { href: '/assessment', label: 'Assessments' },
   { href: '/employment', label: 'Employment' },
   { href: '/careers', label: 'Careers' },
@@ -169,7 +169,7 @@ export function Footer() {
           <div className="footer-col">
             <h4>Skill development</h4>
             <a href="#/skills">Skill dashboard</a>
-            <a href="#/courses">Course catalogue</a>
+            <a href="#/courses">Explore Courses</a>
             <a href="#/assessment">Skill assessments</a>
             <a href="#/learning">My learning</a>
           </div>

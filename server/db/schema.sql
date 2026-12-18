@@ -348,3 +348,59 @@ CREATE TABLE IF NOT EXISTS dataset_imports (
   created_by TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_imports_created ON dataset_imports(created_at);
+
+-- Connected job portals. API keys are stored server-side only; the admin API
+-- returns a masked hint and never sends the key back to the browser.
+CREATE TABLE IF NOT EXISTS job_portals (
+  id           TEXT PRIMARY KEY,
+  name         TEXT NOT NULL,
+  provider     TEXT NOT NULL CHECK (provider IN ('adzuna', 'jooble')),
+  api_key      TEXT NOT NULL DEFAULT '',
+  app_id       TEXT NOT NULL DEFAULT '',
+  keywords     TEXT NOT NULL DEFAULT 'jobs',
+  location     TEXT NOT NULL DEFAULT 'India',
+  enabled      INTEGER NOT NULL DEFAULT 1,
+  last_sync_at INTEGER,
+  last_status  TEXT,
+  last_message TEXT,
+  created_at   INTEGER NOT NULL,
+  updated_at   INTEGER NOT NULL
+);
+
+-- Public study rooms. Any signed-in learner can create a room, teach in it or
+-- join an existing room; the room list and room pages are readable by anyone.
+CREATE TABLE IF NOT EXISTS study_rooms (
+  id          TEXT PRIMARY KEY,
+  title       TEXT NOT NULL,
+  subject     TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  level       TEXT NOT NULL DEFAULT 'All levels',
+  mode        TEXT NOT NULL DEFAULT 'Online',
+  schedule    TEXT NOT NULL DEFAULT 'Flexible',
+  meet_url    TEXT,
+  host_id     TEXT,
+  host_name   TEXT NOT NULL,
+  host_role   TEXT NOT NULL DEFAULT 'Teacher',
+  created_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_study_rooms_created ON study_rooms(created_at);
+
+CREATE TABLE IF NOT EXISTS study_room_members (
+  room_id    TEXT NOT NULL REFERENCES study_rooms(id) ON DELETE CASCADE,
+  member_key TEXT NOT NULL,
+  name       TEXT NOT NULL,
+  role       TEXT NOT NULL DEFAULT 'Learner',
+  joined_at  INTEGER NOT NULL,
+  PRIMARY KEY (room_id, member_key)
+);
+
+CREATE TABLE IF NOT EXISTS study_room_posts (
+  id          TEXT PRIMARY KEY,
+  room_id     TEXT NOT NULL REFERENCES study_rooms(id) ON DELETE CASCADE,
+  author_key  TEXT,
+  author_name TEXT NOT NULL,
+  kind        TEXT NOT NULL DEFAULT 'Message',
+  body        TEXT NOT NULL,
+  created_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_study_room_posts_room ON study_room_posts(room_id, created_at);

@@ -13,8 +13,12 @@ import {
   type LearnerData,
   type NewCourse,
   type NewJob,
+  type NewStudyRoom,
   type RegisterInput,
   type Role,
+  type StudyRoom,
+  type StudyRoomDetail,
+  type StudyRoomPost,
   type Toast,
   type User,
 } from './appTypes'
@@ -40,6 +44,7 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
   const [opportunities, setOpportunities] = useState<Opportunity[]>([])
   const [users, setUsers] = useState<User[]>([])
   const [allLearners, setAllLearners] = useState<{ user: User; learner: LearnerData }[]>([])
+  const [studyRooms, setStudyRooms] = useState<StudyRoom[]>([])
   const [ready, setReady] = useState(false)
   const [toasts, setToasts] = useState<Toast[]>([])
   const mounted = useRef(true)
@@ -83,12 +88,21 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
       .catch(() => undefined)
   }, [apply])
 
+  const refreshRooms = useCallback(() => {
+    void api<{ rooms: StudyRoom[] }>('/rooms')
+      .then((data) => {
+        if (mounted.current) setStudyRooms(data.rooms ?? [])
+      })
+      .catch(() => undefined)
+  }, [])
+
   useEffect(() => {
     api<Bootstrap>('/bootstrap')
       .then(apply)
       .catch((error: Error) => notify(error.message, 'error'))
       .finally(() => setReady(true))
-  }, [apply, notify])
+    refreshRooms()
+  }, [apply, notify, refreshRooms])
 
   const login = useCallback<AppValue['login']>(
     async (email, password) => {
@@ -430,6 +444,86 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
     [apply, notify],
   )
 
+  const createStudyRoom = useCallback<AppValue['createStudyRoom']>(
+    async (input: NewStudyRoom) => {
+      try {
+        const data = await api<{ ok: boolean; roomId: string }>('/rooms', {
+          method: 'POST',
+          body: JSON.stringify(input),
+        })
+        refreshRooms()
+        notify('Study room created.', 'success')
+        return { ok: true, roomId: data.roomId }
+      } catch (error) {
+        const message = (error as Error).message
+        notify(message, 'error')
+        return { ok: false, error: message }
+      }
+    },
+    [notify, refreshRooms],
+  )
+
+  const joinStudyRoom = useCallback<AppValue['joinStudyRoom']>(
+    async (roomId) => {
+      try {
+        await api(`/rooms/${encodeURIComponent(roomId)}/join`, { method: 'POST', body: '{}' })
+        refreshRooms()
+        notify('Joined the study room.', 'success')
+        return { ok: true }
+      } catch (error) {
+        const message = (error as Error).message
+        notify(message, 'error')
+        return { ok: false, error: message }
+      }
+    },
+    [notify, refreshRooms],
+  )
+
+  const leaveStudyRoom = useCallback<AppValue['leaveStudyRoom']>(
+    async (roomId) => {
+      try {
+        await api(`/rooms/${encodeURIComponent(roomId)}/leave`, { method: 'POST', body: '{}' })
+        refreshRooms()
+        notify('You left the room.', 'success')
+        return { ok: true }
+      } catch (error) {
+        const message = (error as Error).message
+        notify(message, 'error')
+        return { ok: false, error: message }
+      }
+    },
+    [notify, refreshRooms],
+  )
+
+  const loadStudyRoom = useCallback<AppValue['loadStudyRoom']>(
+    async (roomId) => {
+      try {
+        return await api<StudyRoomDetail>(`/rooms/${encodeURIComponent(roomId)}`)
+      } catch {
+        return null
+      }
+    },
+    [],
+  )
+
+  const postStudyRoomMessage = useCallback<AppValue['postStudyRoomMessage']>(
+    async (roomId, body, kind: StudyRoomPost['kind']) => {
+      try {
+        await api(`/rooms/${encodeURIComponent(roomId)}/posts`, {
+          method: 'POST',
+          body: JSON.stringify({ body, kind }),
+        })
+        refreshRooms()
+        return { ok: true }
+      } catch (error) {
+        const message = (error as Error).message
+        notify(message, 'error')
+        return { ok: false, error: message }
+      }
+    },
+    [notify, refreshRooms],
+  )
+
   const modulesFor = useCallback<AppValue['modulesFor']>(
     (enrollment: Enrollment): Module[] => {
       if (enrollment.refType === 'path') {
@@ -495,6 +589,12 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
       updateJob,
       toggleJobPublished,
       setUserRole,
+      studyRooms,
+      createStudyRoom,
+      joinStudyRoom,
+      leaveStudyRoom,
+      loadStudyRoom,
+      postStudyRoomMessage,
       notify,
       dismissToast,
       refresh,
@@ -531,6 +631,12 @@ export function RemoteProvider({ children }: { children: ReactNode }) {
       updateJob,
       toggleJobPublished,
       setUserRole,
+      studyRooms,
+      createStudyRoom,
+      joinStudyRoom,
+      leaveStudyRoom,
+      loadStudyRoom,
+      postStudyRoomMessage,
       notify,
       dismissToast,
       refresh,

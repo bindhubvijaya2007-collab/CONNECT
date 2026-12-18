@@ -13,18 +13,18 @@ type NavItem = { href: string; labelKey: MessageKey; icon: IconName; soon?: bool
 
 const SKILL_NAV: NavItem[] = [
   { href: '/skills', labelKey: 'nav.dashboard', icon: 'grid' },
-  { href: '/search', labelKey: 'action.search', icon: 'search' },
   { href: '/courses', labelKey: 'nav.courses', icon: 'book' },
   { href: '/local-skills', labelKey: 'nav.localSkills', icon: 'compass' },
   { href: '/assessment', labelKey: 'nav.assessments', icon: 'award' },
   { href: '/learning', labelKey: 'nav.learning', icon: 'layers' },
+  { href: '/study-rooms', labelKey: 'nav.studyRooms', icon: 'users' },
 ]
 
 const WORK_NAV: NavItem[] = [
   { href: '/employment', labelKey: 'nav.dashboard', icon: 'grid' },
-  { href: '/search', labelKey: 'action.search', icon: 'search' },
   { href: '/jobs', labelKey: 'nav.jobs', icon: 'briefcase' },
   { href: '/careers', labelKey: 'nav.careers', icon: 'compass' },
+  { href: '/study-rooms', labelKey: 'nav.studyRooms', icon: 'users' },
   { href: '/entrepreneurship', labelKey: 'nav.entrepreneurship', icon: 'building' },
   { href: '/applications', labelKey: 'nav.applications', icon: 'download' },
 ]
@@ -38,13 +38,14 @@ const TITLES: Record<string, MessageKey> = {
   assessment: 'nav.assessments',
   assessments: 'nav.assessments',
   learning: 'nav.learning',
+  'study-rooms': 'nav.studyRooms',
   employment: 'nav.dashboard',
   jobs: 'nav.jobs',
   careers: 'nav.careers',
   applications: 'nav.applications',
   profile: 'nav.profile',
   admin: 'nav.admin',
-  search: 'action.search',
+  search: 'nav.courses',
 }
 
 function initials(name: string) {
@@ -344,6 +345,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="app-topbar-search">
               <GlobalSearch />
             </div>
+            <a href="#/courses" className="app-icon-btn app-mobile-search" aria-label="Explore courses" title="Explore courses">
+              <Icon name="search" size={17} />
+            </a>
             <div className="app-mobile-portals">
               <a href="#/skills" className={`app-icon-btn${isActive(path, '/skills') ? ' is-active' : ''}`} aria-label="Skill portal" title="Skill portal">
                 <Icon name="graduation" size={17} />
@@ -482,9 +486,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Icon name="grid" size={19} />
           <span>Skills</span>
         </a>
-        <a href="#/courses" className={`app-tab${isActive(path, '/courses') ? ' is-active' : ''}`}>
+        <a href="#/courses" className={`app-tab${isActive(path, '/courses') || path === '/search' ? ' is-active' : ''}`} aria-label="Explore courses" title="Explore courses">
           <Icon name="book" size={19} />
-          <span>Courses</span>
+          <span>Explore</span>
         </a>
         <a href="#/jobs" className={`app-tab${isActive(path, '/jobs') ? ' is-active' : ''}`}>
           <Icon name="briefcase" size={19} />

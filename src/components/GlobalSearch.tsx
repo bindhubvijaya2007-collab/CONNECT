@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { navigate } from '../lib/router'
-import { rememberSearch, suggest, type Suggestion } from '../lib/search'
+import { localSuggest, rememberSearch, suggest, type Suggestion } from '../lib/search'
 import { useApp } from '../lib/store'
 import { Icon } from './Icons'
 
-const PLACEHOLDER = 'Search courses, skills, jobs, internships and learning resources...'
+const PLACEHOLDER = 'Search courses by name, category, skill or district...'
 
 export function GlobalSearch({
   variant = 'compact',
@@ -31,9 +31,18 @@ export function GlobalSearch({
 
   useEffect(() => {
     const term = value.trim()
-    if (backend === 'browser' || term.length < 2) {
+    if (term.length < 2) {
       setSuggestions([])
       setCategories([])
+      setLoading(false)
+      return
+    }
+    if (backend === 'browser') {
+      const data = localSuggest(term)
+      setSuggestions(data.suggestions)
+      setCategories(data.categories)
+      setLoading(false)
+      setOpen(true)
       return
     }
     let alive = true
@@ -68,7 +77,7 @@ export function GlobalSearch({
     rememberSearch(clean)
     setOpen(false)
     if (onSubmit) onSubmit(clean)
-    else navigate(`/search?q=${encodeURIComponent(clean)}`)
+    else navigate(`/courses?q=${encodeURIComponent(clean)}`)
   }
 
   return (
@@ -91,6 +100,9 @@ export function GlobalSearch({
             setOpen(true)
           }}
           onFocus={() => setOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setOpen(false)
+          }}
           placeholder={PLACEHOLDER}
           aria-label="Search CONNECT"
           autoComplete="off"
@@ -100,9 +112,12 @@ export function GlobalSearch({
         </button>
       </form>
 
-      {open && (suggestions.length > 0 || categories.length > 0 || loading) ? (
+      {open && value.trim().length >= 2 && (suggestions.length > 0 || categories.length > 0 || loading) ? (
         <div className="search-suggestions">
           {loading && suggestions.length === 0 ? <p className="search-suggest-note">Searching…</p> : null}
+          {!loading && suggestions.length === 0 ? (
+            <p className="search-suggest-note">No suggestions. Press Search to see results.</p>
+          ) : null}
           {categories.length > 0 ? (
             <p className="search-suggest-note">
               In categories: {categories.slice(0, 4).join(' · ')}

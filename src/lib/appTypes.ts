@@ -64,6 +64,62 @@ export type LearnerData = {
 
 export type Toast = { id: string; message: string; tone: 'default' | 'success' | 'error' }
 
+export type StudyRoomLevel = 'All levels' | 'Beginner' | 'Intermediate' | 'Advanced'
+export type StudyRoomMode = 'Online' | 'Offline' | 'Hybrid'
+export type StudyRoomHostRole = 'Teacher' | 'Study group'
+
+export type StudyRoom = {
+  id: string
+  title: string
+  subject: string
+  description: string
+  level: StudyRoomLevel
+  mode: StudyRoomMode
+  schedule: string
+  meetUrl?: string
+  hostId?: string
+  hostName: string
+  hostRole: StudyRoomHostRole
+  createdAt: number
+  memberCount: number
+  postCount: number
+  joined?: boolean
+}
+
+export type StudyRoomMember = {
+  userId?: string
+  name: string
+  role: 'Host' | 'Learner'
+  joinedAt: number
+}
+
+export type StudyRoomPost = {
+  id: string
+  roomId: string
+  authorId?: string
+  authorName: string
+  kind: 'Message' | 'Note' | 'Resource'
+  body: string
+  createdAt: number
+}
+
+export type StudyRoomDetail = {
+  room: StudyRoom
+  members: StudyRoomMember[]
+  posts: StudyRoomPost[]
+}
+
+export type NewStudyRoom = {
+  title: string
+  subject: string
+  description: string
+  level: StudyRoomLevel
+  mode: StudyRoomMode
+  schedule: string
+  meetUrl: string
+  hostRole: StudyRoomHostRole
+}
+
 export type NewCourse = {
   title: string
   category: string
@@ -156,6 +212,16 @@ export type AppValue = {
   updateJob: (jobId: string, input: NewJob) => Promise<{ ok: boolean; error?: string }>
   toggleJobPublished: (jobId: string) => void
   setUserRole: (userId: string, role: Role) => void
+  studyRooms: StudyRoom[]
+  createStudyRoom: (input: NewStudyRoom) => Promise<{ ok: boolean; error?: string; roomId?: string }>
+  joinStudyRoom: (roomId: string) => Promise<{ ok: boolean; error?: string }>
+  leaveStudyRoom: (roomId: string) => Promise<{ ok: boolean; error?: string }>
+  loadStudyRoom: (roomId: string) => Promise<StudyRoomDetail | null>
+  postStudyRoomMessage: (
+    roomId: string,
+    body: string,
+    kind: StudyRoomPost['kind'],
+  ) => Promise<{ ok: boolean; error?: string }>
   notify: (message: string, tone?: Toast['tone']) => void
   dismissToast: (id: string) => void
   refresh: () => void

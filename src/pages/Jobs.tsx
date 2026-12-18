@@ -103,8 +103,8 @@ export function JobsPage() {
             <div>
               <h1 className="page-title">Jobs &amp; internships.</h1>
               <p className="lede">
-                Search demo opportunities from local employers, filter by what you can do and where you
-                can travel, then apply through CONNECT.
+                Search jobs and internships from local employers and connected job portals. Filter by what
+                you can do and where you can travel. Portal listings link to the original posting.
               </p>
             </div>
             <dl className="head-stats">
@@ -266,8 +266,9 @@ export function JobsPage() {
           )}
 
           <p className="jobs-demo-note">
-            <Icon name="award" size={15} /> All listings are clearly labelled demo opportunities created
-            for the CONNECT college presentation.
+            <Icon name="award" size={15} /> Demo listings are labelled for the CONNECT college
+            presentation. Listings synced from connected job portals show their portal source and a link to
+            the original posting.
           </p>
         </div>
       </section>

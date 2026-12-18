@@ -100,7 +100,11 @@ export function JobCard({ job }: { job: Opportunity }) {
           </button>
         )}
       </div>
-      <p className="demo-flag">Demo listing for the CONNECT presentation</p>
+      <p className="demo-flag">
+        {job.portalId
+          ? `Job portal listing · ${job.source ?? 'connected portal'}`
+          : 'Demo listing for the CONNECT presentation'}
+      </p>
 
       {quickOpen ? <JobModal job={job} onClose={() => setQuickOpen(false)} /> : null}
     </article>

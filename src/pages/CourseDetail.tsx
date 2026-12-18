@@ -63,7 +63,7 @@ export function CourseDetailPage({ id }: { id: string }) {
       <section className="detail-head">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="#/courses">Courses</a>
+            <a href="#/courses">Explore Courses</a>
             <Icon name="chevron" size={13} />
             <span>{course.category}</span>
           </nav>

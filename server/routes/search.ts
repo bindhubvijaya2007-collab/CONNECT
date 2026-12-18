@@ -386,7 +386,10 @@ searchRouter.get('/search/suggest', (req, res) => {
     res.json({ suggestions: [], categories: [], places: [] })
     return
   }
-  const items = buildItems().filter((item) => matchesAll(item, tokens))
+  const type = String(req.query.type ?? "")
+  const items = buildItems()
+    .filter((item) => matchesAll(item, tokens))
+    .filter((item) => (type ? item.type === type : true))
   const scored = items
     .map((item) => ({ item, score: score(item, tokens) }))
     .sort((a, b) => b.score - a.score)

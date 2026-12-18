@@ -22,11 +22,38 @@ import {
   type LearnerData,
   type NewCourse,
   type NewJob,
+  type NewStudyRoom,
   type RegisterInput,
   type Role,
+  type StudyRoom,
+  type StudyRoomDetail,
+  type StudyRoomPost,
   type Toast,
   type User,
 } from './appTypes'
+
+type RoomRecord = {
+  id: string
+  title: string
+  subject: string
+  description: string
+  level: StudyRoom['level']
+  mode: StudyRoom['mode']
+  schedule: string
+  meetUrl?: string
+  hostId?: string
+  hostName: string
+  hostRole: StudyRoom['hostRole']
+  createdAt: number
+}
+
+type RoomMemberRecord = {
+  roomId: string
+  userId: string
+  name: string
+  role: 'Host' | 'Learner'
+  joinedAt: number
+}
 
 type DB = {
   users: User[]
@@ -35,6 +62,9 @@ type DB = {
   customJobs: Opportunity[]
   hiddenCourses: string[]
   hiddenJobs: string[]
+  studyRooms: RoomRecord[]
+  studyRoomMembers: RoomMemberRecord[]
+  studyRoomPosts: StudyRoomPost[]
 }
 
 function allLessonKeys(modules: Module[]): string[] {
@@ -217,6 +247,70 @@ function seedDB(): DB {
     customJobs: [],
     hiddenCourses: [],
     hiddenJobs: [],
+    studyRooms: [
+      {
+        id: 'room-demo-english',
+        title: 'Spoken English Practice Circle (demo room)',
+        subject: 'Spoken English',
+        description:
+          'A demo study room for daily spoken English practice. Introduce yourself, post a question and practise with other learners.',
+        level: 'Beginner',
+        mode: 'Online',
+        schedule: 'Daily, 7:00 pm (demo schedule)',
+        hostId: arya.id,
+        hostName: arya.name,
+        hostRole: 'Study group',
+        createdAt: now - 3 * DAY,
+      },
+      {
+        id: 'room-demo-python',
+        title: 'Python and Data Basics Class (demo room)',
+        subject: 'Python',
+        description:
+          'A demo teaching room. The host posts short lessons and notes; learners join, ask questions and share practice links.',
+        level: 'Beginner',
+        mode: 'Online',
+        schedule: 'Saturdays, 11:00 am (demo schedule)',
+        hostId: admin.id,
+        hostName: admin.name,
+        hostRole: 'Teacher',
+        createdAt: now - 2 * DAY,
+      },
+    ],
+    studyRoomMembers: [
+      { roomId: 'room-demo-english', userId: arya.id, name: arya.name, role: 'Host', joinedAt: now - 3 * DAY },
+      { roomId: 'room-demo-english', userId: rahul.id, name: rahul.name, role: 'Learner', joinedAt: now - 2 * DAY },
+      { roomId: 'room-demo-python', userId: admin.id, name: admin.name, role: 'Host', joinedAt: now - 2 * DAY },
+    ],
+    studyRoomPosts: [
+      {
+        id: 'post-room-demo-english-1',
+        roomId: 'room-demo-english',
+        authorId: arya.id,
+        authorName: arya.name,
+        kind: 'Note',
+        body: 'Welcome! Today, write two sentences about your work or study goal and one question you want to ask in English.',
+        createdAt: now - 3 * DAY,
+      },
+      {
+        id: 'post-room-demo-english-2',
+        roomId: 'room-demo-english',
+        authorId: rahul.id,
+        authorName: rahul.name,
+        kind: 'Message',
+        body: 'I am Rahul. I want to speak clearly in job interviews. Can we practise introducing ourselves?',
+        createdAt: now - 2 * DAY,
+      },
+      {
+        id: 'post-room-demo-python-1',
+        roomId: 'room-demo-python',
+        authorId: admin.id,
+        authorName: admin.name,
+        kind: 'Note',
+        body: 'Lesson 1: variables, input() and print(). Post your first small program in this room and ask any doubt below.',
+        createdAt: now - 2 * DAY,
+      },
+    ],
   }
 }
 
@@ -229,6 +323,9 @@ function loadDB(): DB {
     customJobs: Array.isArray(db.customJobs) ? db.customJobs : [],
     hiddenCourses: Array.isArray(db.hiddenCourses) ? db.hiddenCourses : [],
     hiddenJobs: Array.isArray(db.hiddenJobs) ? db.hiddenJobs : [],
+    studyRooms: Array.isArray(db.studyRooms) ? db.studyRooms : seedDB().studyRooms,
+    studyRoomMembers: Array.isArray(db.studyRoomMembers) ? db.studyRoomMembers : seedDB().studyRoomMembers,
+    studyRoomPosts: Array.isArray(db.studyRoomPosts) ? db.studyRoomPosts : seedDB().studyRoomPosts,
   }
 }
 
@@ -275,6 +372,19 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
   const allLearners = useMemo(
     () => db.users.map((u) => ({ user: u, learner: db.learners[u.id] ?? emptyLearner() })),
     [db.users, db.learners],
+  )
+
+  const studyRooms = useMemo<StudyRoom[]>(
+    () =>
+      db.studyRooms
+        .map((room) => ({
+          ...room,
+          memberCount: db.studyRoomMembers.filter((member) => member.roomId === room.id).length,
+          postCount: db.studyRoomPosts.filter((post) => post.roomId === room.id).length,
+          joined: Boolean(user && db.studyRoomMembers.some((member) => member.roomId === room.id && member.userId === user.id)),
+        }))
+        .sort((a, b) => b.createdAt - a.createdAt),
+    [db.studyRooms, db.studyRoomMembers, db.studyRoomPosts, user],
   )
 
   const notify = useCallback<AppValue['notify']>((message, tone = 'default') => {
@@ -807,6 +917,165 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
     [notify],
   )
 
+  const createStudyRoom = useCallback<AppValue['createStudyRoom']>(
+    async (input: NewStudyRoom) => {
+      if (!user) return { ok: false, error: 'Sign in to create a study room.' }
+      const title = input.title.trim()
+      if (title.length < 3) return { ok: false, error: 'Room title must be at least 3 characters.' }
+      if (input.subject.trim().length < 2) return { ok: false, error: 'Add a subject for the room.' }
+      const meetUrl = input.meetUrl.trim()
+      if (meetUrl && !/^https?:\/\//i.test(meetUrl)) {
+        return { ok: false, error: 'Meeting link must start with http:// or https://.' }
+      }
+      const id = `room-${uid().slice(0, 8)}`
+      const now = Date.now()
+      const room: RoomRecord = {
+        id,
+        title,
+        subject: input.subject.trim(),
+        description: input.description.trim(),
+        level: input.level,
+        mode: input.mode,
+        schedule: input.schedule.trim() || 'Flexible',
+        meetUrl: meetUrl || undefined,
+        hostId: user.id,
+        hostName: user.name,
+        hostRole: input.hostRole,
+        createdAt: now,
+      }
+      setDb((prev) => ({
+        ...prev,
+        studyRooms: [room, ...prev.studyRooms],
+        studyRoomMembers: [
+          ...prev.studyRoomMembers,
+          { roomId: id, userId: user.id, name: user.name, role: 'Host', joinedAt: now },
+        ],
+      }))
+      notify('Study room created.', 'success')
+      return { ok: true, roomId: id }
+    },
+    [notify, user],
+  )
+
+  const joinStudyRoom = useCallback<AppValue['joinStudyRoom']>(
+    async (roomId) => {
+      if (!user) return { ok: false, error: 'Sign in to join a study room.' }
+      const room = db.studyRooms.find((item) => item.id === roomId)
+      if (!room) return { ok: false, error: 'That study room was not found.' }
+      if (db.studyRoomMembers.some((member) => member.roomId === roomId && member.userId === user.id)) {
+        return { ok: true }
+      }
+      setDb((prev) => ({
+        ...prev,
+        studyRoomMembers: [
+          ...prev.studyRoomMembers,
+          {
+            roomId,
+            userId: user.id,
+            name: user.name,
+            role: room.hostId === user.id ? 'Host' : 'Learner',
+            joinedAt: Date.now(),
+          },
+        ],
+      }))
+      notify('Joined the study room.', 'success')
+      return { ok: true }
+    },
+    [db.studyRoomMembers, db.studyRooms, notify, user],
+  )
+
+  const leaveStudyRoom = useCallback<AppValue['leaveStudyRoom']>(
+    async (roomId) => {
+      if (!user) return { ok: false, error: 'Sign in to manage study rooms.' }
+      const room = db.studyRooms.find((item) => item.id === roomId)
+      if (!room) return { ok: false, error: 'That study room was not found.' }
+      if (room.hostId === user.id) return { ok: false, error: 'The host cannot leave their own room.' }
+      setDb((prev) => ({
+        ...prev,
+        studyRoomMembers: prev.studyRoomMembers.filter(
+          (member) => !(member.roomId === roomId && member.userId === user.id),
+        ),
+      }))
+      notify('You left the room.', 'success')
+      return { ok: true }
+    },
+    [db.studyRooms, notify, user],
+  )
+
+  const loadStudyRoom = useCallback<AppValue['loadStudyRoom']>(
+    async (roomId) => {
+      const room = db.studyRooms.find((item) => item.id === roomId)
+      if (!room) return null
+      const members = db.studyRoomMembers
+        .filter((member) => member.roomId === roomId)
+        .map((member) => ({
+          userId: member.userId,
+          name: member.name,
+          role: member.role,
+          joinedAt: member.joinedAt,
+        }))
+        .sort((a, b) => (a.role === b.role ? a.joinedAt - b.joinedAt : a.role === 'Host' ? -1 : 1))
+      const posts = db.studyRoomPosts
+        .filter((post) => post.roomId === roomId)
+        .sort((a, b) => a.createdAt - b.createdAt)
+      const detail: StudyRoomDetail = {
+        room: {
+          ...room,
+          memberCount: members.length,
+          postCount: posts.length,
+          joined: Boolean(user && members.some((member) => member.userId === user.id)),
+        },
+        members,
+        posts,
+      }
+      return detail
+    },
+    [db.studyRoomMembers, db.studyRoomPosts, db.studyRooms, user],
+  )
+
+  const postStudyRoomMessage = useCallback<AppValue['postStudyRoomMessage']>(
+    async (roomId, body, kind: StudyRoomPost['kind']) => {
+      if (!user) return { ok: false, error: 'Sign in to post in a study room.' }
+      const room = db.studyRooms.find((item) => item.id === roomId)
+      if (!room) return { ok: false, error: 'That study room was not found.' }
+      const clean = body.trim()
+      if (clean.length < 1) return { ok: false, error: 'Write a message first.' }
+      if (clean.length > 1500) return { ok: false, error: 'Keep messages under 1500 characters.' }
+      const now = Date.now()
+      setDb((prev) => ({
+        ...prev,
+        studyRoomMembers: prev.studyRoomMembers.some(
+          (member) => member.roomId === roomId && member.userId === user.id,
+        )
+          ? prev.studyRoomMembers
+          : [
+              ...prev.studyRoomMembers,
+              {
+                roomId,
+                userId: user.id,
+                name: user.name,
+                role: room.hostId === user.id ? 'Host' : 'Learner',
+                joinedAt: now,
+              },
+            ],
+        studyRoomPosts: [
+          ...prev.studyRoomPosts,
+          {
+            id: `post-${uid().slice(0, 10)}`,
+            roomId,
+            authorId: user.id,
+            authorName: user.name,
+            kind,
+            body: clean,
+            createdAt: now,
+          },
+        ],
+      }))
+      return { ok: true }
+    },
+    [db.studyRooms, user],
+  )
+
   const value = useMemo<AppValue>(
     () => ({
       backend: 'browser' as const,
@@ -846,6 +1115,12 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
       updateJob,
       toggleJobPublished,
       setUserRole,
+      studyRooms,
+      createStudyRoom,
+      joinStudyRoom,
+      leaveStudyRoom,
+      loadStudyRoom,
+      postStudyRoomMessage,
       notify,
       dismissToast,
     }),
@@ -885,6 +1160,12 @@ export function LocalAppProvider({ children }: { children: ReactNode }) {
       updateJob,
       toggleJobPublished,
       setUserRole,
+      studyRooms,
+      createStudyRoom,
+      joinStudyRoom,
+      leaveStudyRoom,
+      loadStudyRoom,
+      postStudyRoomMessage,
       notify,
       dismissToast,
     ],

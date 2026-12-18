@@ -15,13 +15,15 @@ import { Icon } from '../components/Icons'
 import { AdminCourseModal } from '../components/AdminCourseModal'
 import { AdminJobModal } from '../components/AdminJobModal'
 import { AdminDatasets } from './AdminDatasets'
+import { AdminPortals } from './AdminPortals'
 
-type Tab = 'overview' | 'courses' | 'jobs' | 'datasets' | 'users' | 'enrolments' | 'applications' | 'assessments'
+type Tab = 'overview' | 'courses' | 'jobs' | 'datasets' | 'portals' | 'users' | 'enrolments' | 'applications' | 'assessments'
 
 const TABS: [Tab, string][] = [
   ['overview', 'Overview'],
   ['courses', 'Courses'],
   ['jobs', 'Jobs & internships'],
+  ['portals', 'Job portals'],
   ['datasets', 'Datasets'],
   ['users', 'Users'],
   ['enrolments', 'Enrolments'],
@@ -204,6 +206,7 @@ export function AdminPage() {
           </div>
 
           {tab === 'datasets' ? <AdminDatasets /> : null}
+          {tab === 'portals' ? <AdminPortals /> : null}
 
           {tab === 'overview' ? (
             <div className="admin-overview">
@@ -229,8 +232,8 @@ export function AdminPage() {
                 <div className="panel">
                   <h2 className="panel-title">Local coverage</h2>
                   <ul className="coverage-list">
-                    {districtCounts.map((row) => (
-                      <li key={row.district}>
+                    {districtCounts.map((row, index) => (
+                      <li key={`${row.district}-${index}`}>
                         <span>{row.district}</span>
                         <strong>{row.courses}</strong>
                         <small>in-person courses</small>

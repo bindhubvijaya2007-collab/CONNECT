@@ -197,16 +197,116 @@ function seedReferenceData() {
     })()
   }
 
-  if (count('careers') === 0) {
-    CAREERS.forEach((career) => {
+  // Insert or refresh every career page so new entries appear on an existing
+  // database without resetting learner data.
+  CAREERS.forEach((career) => {
+    run(
+      `INSERT INTO careers (id, title, category, updated_at, payload) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET title = excluded.title, category = excluded.category, payload = excluded.payload, updated_at = excluded.updated_at`,
+      career.id,
+      career.title,
+      career.category,
+      stamp(),
+      JSON.stringify(career),
+    )
+  })
+
+  // Two clearly labelled demo study rooms, so the room list and join flow can
+  // be tried straight away. Real rooms are created by users.
+  if (count('study_rooms') === 0) {
+    const now = Date.now()
+    const demoRooms = [
+      {
+        id: 'room-demo-english',
+        title: 'Spoken English Practice Circle (demo room)',
+        subject: 'Spoken English',
+        description:
+          'A demo study room for daily spoken English practice. Introduce yourself, post a question and practise with other learners.',
+        level: 'Beginner',
+        mode: 'Online',
+        schedule: 'Daily, 7:00 pm (demo schedule)',
+        hostId: 'u-arya',
+        hostName: 'Arya Menon',
+        hostRole: 'Study group',
+        members: ['u-arya', 'u-rahul'],
+        posts: [
+          {
+            authorId: 'u-arya',
+            authorName: 'Arya Menon',
+            kind: 'Note',
+            body: 'Welcome! Today, write two sentences about your work or study goal and one question you want to ask in English.',
+          },
+          {
+            authorId: 'u-rahul',
+            authorName: 'Rahul Das',
+            kind: 'Message',
+            body: 'I am Rahul. I want to speak clearly in job interviews. Can we practise introducing ourselves?',
+          },
+        ],
+      },
+      {
+        id: 'room-demo-python',
+        title: 'Python and Data Basics Class (demo room)',
+        subject: 'Python',
+        description:
+          'A demo teaching room. The host posts short lessons and notes; learners join, ask questions and share practice links.',
+        level: 'Beginner',
+        mode: 'Online',
+        schedule: 'Saturdays, 11:00 am (demo schedule)',
+        hostId: 'u-admin',
+        hostName: 'Meera Nair',
+        hostRole: 'Teacher',
+        members: ['u-admin'],
+        posts: [
+          {
+            authorId: 'u-admin',
+            authorName: 'Meera Nair',
+            kind: 'Note',
+            body: 'Lesson 1: variables, input() and print(). Post your first small program in this room and ask any doubt below.',
+          },
+        ],
+      },
+    ]
+    demoRooms.forEach((room) => {
       run(
-        'INSERT INTO careers (id, title, category, updated_at, payload) VALUES (?, ?, ?, ?, ?)',
-        career.id,
-        career.title,
-        career.category,
-        stamp(),
-        JSON.stringify(career),
+        `INSERT OR IGNORE INTO study_rooms (id, title, subject, description, level, mode, schedule, meet_url, host_id, host_name, host_role, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)`,
+        room.id,
+        room.title,
+        room.subject,
+        room.description,
+        room.level,
+        room.mode,
+        room.schedule,
+        room.hostId,
+        room.hostName,
+        room.hostRole,
+        now,
       )
+      room.members.forEach((memberId, index) => {
+        const member = DEMO_USERS.find((item) => item.id === memberId)
+        if (!member) return
+        run(
+          'INSERT OR IGNORE INTO study_room_members (room_id, member_key, name, role, joined_at) VALUES (?, ?, ?, ?, ?)',
+          room.id,
+          member.id,
+          member.name,
+          member.id === room.hostId ? 'Host' : 'Learner',
+          now + index,
+        )
+      })
+      room.posts.forEach((post, index) => {
+        run(
+          'INSERT OR IGNORE INTO study_room_posts (id, room_id, author_key, author_name, kind, body, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+          `post-${room.id}-${index + 1}`,
+          room.id,
+          post.authorId,
+          post.authorName,
+          post.kind,
+          post.body,
+          now + index + 1,
+        )
+      })
     })
   }
 

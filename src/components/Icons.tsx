@@ -37,6 +37,8 @@ export type IconName =
   | 'bell'
   | 'grid'
   | 'chevronDown'
+  | 'users'
+  | 'message'
 
 export function Icon({
   name,
@@ -319,6 +321,22 @@ export function Icon({
       return (
         <svg {...common}>
           <path d="M6 9.5l6 6 6-6" />
+        </svg>
+      )
+    case 'users':
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="8.5" r="3" />
+          <path d="M2.8 19.5c0-3 2.8-5 6.2-5s6.2 2 6.2 5" />
+          <circle cx="17" cy="9.5" r="2.4" />
+          <path d="M16 14.8c2.9-.3 5.2 1.4 5.2 4.2" />
+        </svg>
+      )
+    case 'message':
+      return (
+        <svg {...common}>
+          <path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5V17H4.5A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5z" />
+          <path d="M7.5 9.5h9M7.5 13h6" />
         </svg>
       )
     default:

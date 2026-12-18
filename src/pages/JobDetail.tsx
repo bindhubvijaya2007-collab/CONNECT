@@ -74,7 +74,8 @@ export function JobDetailPage({ id }: { id: string }) {
           <div className="detail-head-grid">
             <div>
               <p className="eyebrow">
-                {job.kind === 'internship' ? 'Internship' : job.employment} · demo listing
+                {job.kind === 'internship' ? 'Internship' : job.employment} ·{' '}
+                {job.portalId ? 'portal listing' : 'demo listing'}
               </p>
               <div className="detail-title-row">
                 <span className="course-icon course-icon-lg" aria-hidden="true">
@@ -152,8 +153,15 @@ export function JobDetailPage({ id }: { id: string }) {
               >
                 <Icon name="star" size={15} /> {saved ? 'Saved' : 'Save opportunity'}
               </button>
+              {job.portalId && job.sourceUrl ? (
+                <a className="btn btn-ghost btn-block" href={job.sourceUrl} target="_blank" rel="noreferrer noopener">
+                  <Icon name="arrow" size={15} /> Apply on the original portal
+                </a>
+              ) : null}
               <p className="enrol-note">
-                Demo application only. No real employer receives your details.
+                {job.portalId
+                  ? 'This listing came from a connected job portal. Apply on the original posting for a real application.'
+                  : 'Demo application only. No real employer receives your details.'}
               </p>
             </div>
           </div>

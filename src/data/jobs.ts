@@ -38,6 +38,9 @@ export type Opportunity = {
   source?: string
   /** Link to the original posting on the source job board, when known. */
   sourceUrl?: string
+  /** Set when the listing came from a connected job portal API sync. */
+  portalId?: string
+  importedAt?: number
 }
 
 export const JOB_CATEGORIES = [

@@ -21,7 +21,7 @@ import { CareerDetailPage } from './pages/CareerDetail'
 import { ProfilePage } from './pages/Profile'
 import { LoginPage, RegisterPage } from './pages/Auth'
 import { AdminPage } from './pages/Admin'
-import { SearchPage } from './pages/Search'
+import { StudyRoomsPage, StudyRoomPage } from './pages/StudyRooms'
 
 const SHELL_ROUTES = [
   'skills',
@@ -36,6 +36,7 @@ const SHELL_ROUTES = [
   'jobs',
   'applications',
   'careers',
+  'study-rooms',
   'profile',
   'admin',
   'search',
@@ -65,24 +66,33 @@ function NotFound() {
 
 export default function App() {
   const route = useRoute()
+  const [first, second] = route.parts
+  const queryString = route.query.toString()
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [route.path])
 
-  const [first, second] = route.parts
+  // The old Search tab now lives inside Explore Courses (/courses).
+  useEffect(() => {
+    if (first !== 'search') return
+    window.history.replaceState(null, '', `#/courses${queryString ? `?${queryString}` : ''}`)
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+  }, [first, queryString])
 
   let page = <NotFound />
 
   if (route.path === '/') page = <Landing />
   else if (first === 'skills' || first === 'dashboard') page = <SkillDashboardPage />
-  else if (first === 'search') page = <SearchPage />
+  else if (first === 'search') page = <CoursesPage />
   else if (first === 'courses' && second) page = <CourseDetailPage id={second} />
   else if (first === 'courses') page = <CoursesPage />
   else if (first === 'local-skills') page = <LocalSkillsPage />
   else if (first === 'entrepreneurship') page = <EntrepreneurshipPage />
   else if (first === 'assessment' || first === 'assessments') page = <AssessmentPage />
   else if (first === 'learning') page = <LearningPage />
+  else if (first === 'study-rooms' && second) page = <StudyRoomPage id={second} />
+  else if (first === 'study-rooms') page = <StudyRoomsPage />
   else if (first === 'employment') page = <EmploymentPage />
   else if (first === 'jobs' && second) page = <JobDetailPage id={second} />
   else if (first === 'jobs') page = <JobsPage />

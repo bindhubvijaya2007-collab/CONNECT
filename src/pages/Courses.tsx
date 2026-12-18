@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CATEGORIES, CATEGORY_GROUPS, ELIGIBILITY_OPTIONS, courseSearchText } from '../data/courses'
 import { stateOfDistrict } from '../data/locations'
 import { useApp } from '../lib/store'
@@ -12,6 +12,7 @@ export function CoursesPage() {
   const { courses, user } = useApp()
   const route = useRoute()
   const params = route.query
+  const queryString = params.toString()
 
   const [q, setQ] = useState(params.get('q') ?? '')
   const [category, setCategory] = useState(params.get('category') ?? 'All')
@@ -29,14 +30,57 @@ export function CoursesPage() {
   const [sort, setSort] = useState<Sort>('local')
   const [showFilters, setShowFilters] = useState(false)
 
+  // Keep this page in sync when the top search bar, an old /search link or a
+  // link from another page opens Explore Courses with a new query.
+  useEffect(() => {
+    const next = new URLSearchParams(queryString)
+    setQ(next.get('q') ?? '')
+    setCategory(next.get('category') ?? 'All')
+    setStateFilter(next.get('state') ?? '')
+    setDistrict(next.get('district') ?? '')
+    setCity('')
+    setProvider('')
+    setMode(next.get('mode') ?? 'All')
+    setFee('All')
+    setDuration('All')
+    setLevel(next.get('level') ?? 'All')
+    setEligibility(next.get('eligibility') ?? 'All')
+    setCertificateOnly(false)
+    setLocalOnly(false)
+    setSort('local')
+  }, [queryString])
+
   const idsParam = params.get('ids')
   const ids = idsParam ? idsParam.split(',') : null
+
+  // Reflect the active search and filters in the URL without adding history
+  // entries, so a course visit and Back keep the same Explore Courses view.
+  useEffect(() => {
+    const next = new URLSearchParams()
+    if (idsParam) next.set('ids', idsParam)
+    if (q.trim()) next.set('q', q.trim())
+    if (category !== 'All') next.set('category', category)
+    if (stateFilter) next.set('state', stateFilter)
+    if (district) next.set('district', district)
+    if (mode !== 'All') next.set('mode', mode)
+    const query = next.toString()
+    const target = `#/courses${query ? `?${query}` : ''}`
+    if (window.location.hash !== target) {
+      window.history.replaceState(null, '', target)
+    }
+  }, [q, category, stateFilter, district, mode, idsParam])
 
   const published = courses.filter((c) => c.published)
   const activeDistrict = district || user?.district || ''
 
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase()
+    const words = needle.split(/\s+/).filter(Boolean)
+    const matchesQuery = (course: (typeof published)[number]) => {
+      if (words.length === 0) return true
+      const text = courseSearchText(course)
+      return words.every((word) => text.includes(word))
+    }
     const filtered = published.filter((course) => {
       if (ids && !ids.includes(course.id)) return false
       if (category !== 'All' && course.category !== category) return false
@@ -60,10 +104,8 @@ export function CoursesPage() {
       if (localOnly && course.mode === 'Online') return false
       const scope = district || (localOnly && user ? user.district : '')
       if (scope && course.mode !== 'Online' && course.district !== scope) return false
-      if (stateFilter && course.mode === 'Online') return true
 
-      if (!needle) return true
-      return courseSearchText(course).includes(needle)
+      return matchesQuery(course)
     })
 
     return [...filtered].sort((a, b) => {
@@ -72,7 +114,7 @@ export function CoursesPage() {
       if (sort === 'cheapest') return a.fee - b.fee
       if (sort === 'newest') return b.id.localeCompare(a.id)
       if (sort === 'beginner') {
-        const rank = (level: string) => (level === 'Beginner' ? 0 : level === 'Intermediate' ? 1 : 2)
+        const rank = (levelName: string) => (levelName === 'Beginner' ? 0 : levelName === 'Intermediate' ? 1 : 2)
         return rank(a.level) - rank(b.level) || b.rating - a.rating
       }
       const aLocal = activeDistrict && a.district === activeDistrict && a.mode !== 'Online' ? 1 : 0
@@ -181,13 +223,13 @@ export function CoursesPage() {
     <>
       <section className="page-head">
         <div className="wrap">
-          <p className="eyebrow">Objective 1 · Course discovery</p>
+          <p className="eyebrow">Skill development · Explore Courses</p>
           <div className="page-head-row">
             <div>
-              <h1 className="page-title">Find a course near you.</h1>
+              <h1 className="page-title">Explore Courses</h1>
               <p className="lede">
-                Search {published.length} local and online courses across {CATEGORIES.length} skill areas.
-                Filter by what you can reach, afford and study — including vocational and traditional skills.
+                Search all {published.length} local and online courses by name, category, skill or Indian district.
+                Filter by location, eligibility, fees, duration and difficulty level.
               </p>
             </div>
             <dl className="head-stats">
@@ -218,8 +260,8 @@ export function CoursesPage() {
                   type="search"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Search course name, skill, provider or district"
-                  aria-label="Search courses"
+                  placeholder="Search by course name, category, skill or Indian district"
+                  aria-label="Search courses by name, category, skill or Indian district"
                 />
               </div>
               <button
@@ -397,6 +439,7 @@ export function CoursesPage() {
           <div className="results-bar">
             <p>
               <strong>{results.length}</strong> {results.length === 1 ? 'course' : 'courses'}
+              {q.trim() ? ` matching “${q.trim()}”` : ''}
               {category !== 'All' ? ` in ${category}` : ''}
               {district ? ` · ${district}` : ''}
             </p>
@@ -435,8 +478,8 @@ export function CoursesPage() {
               <span className="empty-icon">
                 <Icon name="search" size={22} />
               </span>
-              <h2>No courses match those filters.</h2>
-              <p>Try another district, a wider duration, or remove the local-only filter.</p>
+              <h2>No courses match your search.</h2>
+              <p>Try another course name, category, skill or Indian district, or clear a filter.</p>
               <button type="button" className="btn btn-ghost" onClick={reset}>
                 Clear all filters
               </button>

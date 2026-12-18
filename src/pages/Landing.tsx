@@ -82,7 +82,7 @@ export function Landing() {
                 {t('action.exploreSkills')} <Icon name="arrow" size={16} />
               </button>
               <a className="portal-sub-link" href="#/courses">
-                Or browse the course catalogue first
+                Or explore courses first
               </a>
             </article>
 
